@@ -1,0 +1,10 @@
+{
+  "name": "My Water Dispenser & Co. ERP",
+  "short_name": "My Water ERP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fa",
+  "theme_color": "#0b6477",
+  "description": "Purchase, sales, rental, inventory and accounts management",
+  "icons": []
+}
