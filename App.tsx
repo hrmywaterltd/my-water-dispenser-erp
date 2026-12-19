@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { Activity, Banknote, Boxes, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, ClipboardList, CreditCard, LayoutDashboard, Menu, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X } from "lucide-react";
 import { isCloudConfigured, supabase } from "./lib/supabase";
 
@@ -79,7 +80,7 @@ function LoginScreen(){
   const [password,setPassword] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
-  const submit = async(e:React.FormEvent)=>{
+  const submit = async(e:FormEvent)=>{
     e.preventDefault(); setBusy(true); setError("");
     const {error} = await supabase!.auth.signInWithPassword({email:email.trim(),password});
     if(error) setError(error.message);
