@@ -13,8 +13,15 @@ This is a responsive Progressive Web App starter for iPad, Android and Windows. 
 - Employee profiles, attendance, advances and payroll
 - Returns and profit/loss reporting (module placeholders)
 
-## Important status
-This package is a **starter build**, not a completed production ERP. The dashboard and navigation run, and the SQL schema establishes the initial data model. Transaction entry screens, approval workflows, role permissions, automated stock posting, rental invoice generation, reports, backups and audit controls still need implementation and testing. Do not enter live financial data until those are completed.
+## Current feature-branch work
+This branch now includes:
+- Five-card minimal dashboard and removal of the dedicated Profit & Loss navigation.
+- Notification inbox with per-user in-app, email and WhatsApp preferences.
+- Event-triggered in-app alerts for new sales/purchases, attendance changes, rent collections and approval steps. Email/WhatsApp delivery requests are queued with `needs_configuration` until secure server-side providers are configured.
+- Multi-machine rental form entry, combined monthly rent, effective-dated rent history table, arrears allocation table, approval event history and role-gated accountant/owner approval actions.
+- Detailed report workspace with employee attendance month/year views, rental ledger, customer/supplier transaction ledgers, direct View Report actions and A4 print styles.
+
+**Not production-ready yet:** these additive migrations have not been applied to Supabase; no email or WhatsApp provider worker/credentials are configured; scheduled due-date reminders are not yet implemented; staff access policies for the full existing ERP need a complete role-by-role security review; the app build and end-to-end workflows still require testing. Do not use for live financial operations until the migrations are reviewed/applied in a staging environment, role access is validated, providers are configured and testing passes.
 
 ## Run locally
 1. Install Node.js LTS.
