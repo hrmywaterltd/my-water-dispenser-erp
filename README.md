@@ -13,8 +13,10 @@ This is a responsive Progressive Web App starter for iPad, Android and Windows. 
 - Employee profiles, attendance, advances and payroll
 - Returns and profit/loss reporting (module placeholders)
 
-## Important status
-This package is a **starter build**, not a completed production ERP. The dashboard and navigation run, and the SQL schema establishes the initial data model. Transaction entry screens, approval workflows, role permissions, automated stock posting, rental invoice generation, reports, backups and audit controls still need implementation and testing. Do not enter live financial data until those are completed.
+## Current feature-branch work
+This branch adds a notification inbox UI and an additive migration for multi-machine rental forms, effective-dated rent history, payment allocations for arrears, immutable rental approval events, and per-user notification records. The dashboard has been reduced to the five agreed financial cards and the dedicated Profit & Loss navigation has been removed.
+
+This is still an in-progress implementation, not a production-ready ERP. The migration has **not** been applied to the live Supabase database. Email and WhatsApp delivery are not active; they require server-side provider credentials and a secure delivery function. Rental/employee detailed reports, role-specific staff policies, end-to-end approval actions, automated notification generation, and complete testing remain outstanding. Do not enter live financial data until these are completed.
 
 ## Run locally
 1. Install Node.js LTS.
