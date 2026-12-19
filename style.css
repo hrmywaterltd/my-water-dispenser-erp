@@ -249,3 +249,9 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
  #employee-id-print .employee-id-heading h2{font-size:19px!important}
  #employee-id-print .employee-id-heading .employee-id-title{font-size:15px!important}
 }
+
+/* Employee employment status colors */
+.employee-status-badge{display:inline-flex!important;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:6px 11px!important;border-radius:999px!important;font-size:10px!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase}
+.employee-status-badge.status-active{background:#dcfce7!important;color:#166534!important}
+.employee-status-badge.status-inactive{background:#fef3c7!important;color:#92400e!important}
+.employee-status-badge.status-left{background:#fee2e2!important;color:#991b1b!important}
