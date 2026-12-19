@@ -8,21 +8,21 @@ drop policy if exists "accountant verify rental collections" on public.rental_ap
 create policy "accountant verify rental collections" on public.rental_approval_events
  for insert to authenticated
  with check (
-   actor_id=(select auth.uid()) and stage='accountant_verified'
+   actor_id=(select auth.uid()) and actor_role='accountant' and stage='accountant_verified'
    and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='accountant')
  );
 drop policy if exists "owner approve rental collections" on public.rental_approval_events;
 create policy "owner approve rental collections" on public.rental_approval_events
  for insert to authenticated
  with check (
-   actor_id=(select auth.uid()) and stage='owner_approved'
+   actor_id=(select auth.uid()) and actor_role='owner' and stage='owner_approved'
    and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role='owner')
  );
 drop policy if exists "collector record rental collection" on public.rental_approval_events;
 create policy "collector record rental collection" on public.rental_approval_events
  for insert to authenticated
  with check (
-   actor_id=(select auth.uid()) and stage='collected'
+   actor_id=(select auth.uid()) and actor_role in ('staff','sales','owner') and stage='collected'
    and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('collector','staff','sales','owner'))
  );
 commit;
