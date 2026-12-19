@@ -203,3 +203,34 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 .employee-id-qr svg{width:92px;height:92px;flex:none;background:#fff;padding:5px;border:1px solid #e5eaed;border-radius:8px}
 @media print{.employee-id-qr{break-inside:avoid}}
 @media(max-width:600px){.employee-id-qr{justify-content:flex-start}.employee-id-qr svg{width:82px;height:82px}}
+
+
+/* Public QR employee profile: standalone, read-only view */
+.employee-id-main{grid-template-columns:160px minmax(0,1fr) 112px!important;gap:24px!important}
+.employee-id-qr{display:flex;align-items:center;justify-content:center;margin:0!important;padding:0!important}
+.employee-id-qr svg{width:104px!important;height:104px!important}
+.public-employee-page{min-height:100vh;background:#f3f6f8;padding:36px 18px;display:flex;justify-content:center;align-items:flex-start}
+.public-employee-card{width:min(900px,100%);padding:34px;background:#fff;border:1px solid #e5ebef;border-radius:20px;box-shadow:0 16px 48px rgba(20,40,55,.08);color:#14232c}
+.public-employee-card .employee-id-main{padding:30px 0!important}
+.public-attendance{border-top:1px solid #edf0f2;padding:20px 0}
+.public-attendance h3{margin:0 0 14px;font-size:14px;color:#253943}
+.public-attendance>p{font-size:12px;color:#74818a}
+.public-attendance-list{display:grid;gap:8px}
+.public-attendance-list>div{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:10px 12px;border:1px solid #edf0f2;border-radius:9px;font-size:12px}
+.public-attendance-list span{text-transform:capitalize;font-weight:700;color:#176b86}
+.public-attendance-list small{color:#74818a}
+@media(max-width:650px){
+ .employee-id-main{grid-template-columns:88px minmax(0,1fr) 78px!important;gap:10px!important;padding:20px 0!important}
+ .premium-employee-id .employee-id-photo{width:88px;height:112px}
+ .employee-id-qr svg{width:76px!important;height:76px!important}
+ .premium-employee-id .employee-id-heading h2{font-size:19px}
+ .premium-employee-id .employee-id-heading .employee-id-title{font-size:15px}
+ .public-employee-page{padding:14px 8px}
+ .public-employee-card{padding:18px 14px}
+ .public-attendance-list>div{grid-template-columns:1fr auto;gap:6px 10px}
+ .public-attendance-list small{grid-column:1/-1}
+}
+@media print{
+ .employee-id-main{grid-template-columns:160px minmax(0,1fr) 112px!important}
+ .employee-id-qr svg{width:104px!important;height:104px!important}
+}
