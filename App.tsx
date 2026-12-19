@@ -162,18 +162,15 @@ function DataModule({def,user}:{def:ModuleDef;user:any}){
 <div className="employee-id-qr"><QRCodeSVG value={`${window.location.origin}/?employee=${encodeURIComponent(String(selectedRecord.id))}`} size={104} level="M" includeMargin/></div>
 </div>
 <div className="employee-id-details">
-<div><small>EMAIL</small><b>{selectedRecord.email?<a href={`mailto:${selectedRecord.email}`}>{selectedRecord.email}</a>:"—"}</b></div>
-
 <div><small>DEPARTMENT</small><b>{selectedRecord.department||"—"}</b></div>
-<div><small>JOINED</small><b>{selectedRecord.join_date||"—"}</b></div>
-<div><small>ADDRESS</small><b>{selectedRecord.address||"—"}</b></div>
-<div><small>NATIONAL ID</small><b>{selectedRecord.nid||"—"}</b></div>
 <div><small>CONTACT NUMBER</small><b>{selectedRecord.emergency_contact_number?<a href={`tel:${String(selectedRecord.emergency_contact_number).replace(/[^+\\d]/g,"")}`}>{selectedRecord.emergency_contact_number}</a>:"—"}</b></div>
 <div><small>OFFICIAL CONTACT NUMBER</small><b>{selectedRecord.emergency_official_number?<a href={`tel:${String(selectedRecord.emergency_official_number).replace(/[^+\\d]/g,"")}`}>{selectedRecord.emergency_official_number}</a>:"—"}</b></div>
+<div><small>EMAIL</small><b>{selectedRecord.email?<a href={`mailto:${selectedRecord.email}`}>{selectedRecord.email}</a>:"—"}</b></div>
+<div><small>JOINED</small><b>{selectedRecord.join_date||"—"}</b></div>
 <div><small>BLOOD GROUP</small><b>{selectedRecord.blood_group||"—"}</b></div>
-</div>
-<div className="employee-id-qr"><QRCodeSVG value={`${window.location.origin}/?employee=${encodeURIComponent(String(selectedRecord.id))}`} size={104} level="M" includeMargin/></div>
-<div className="employee-id-footer"><span>MY WATER DISPENSER &amp; CO.</span><span>BANGLADESH</span></div>
+<div><small>ADDRESS</small><b>{selectedRecord.address||"—"}</b></div>
+<div><small>NATIONAL ID</small><b>{selectedRecord.nid||"—"}</b></div>
+</div><div className="employee-id-footer"><span>MY WATER DISPENSER &amp; CO.</span><span>BANGLADESH</span></div>
 </div>}<div className={`record-detail-grid ${def.id==="employees"?"employee-extra-details":""}`}>{def.id!=="employees"&&Object.entries(selectedRecord).map(([key,value])=><div className="record-detail" key={key}><small>{key.replaceAll("_"," ")}</small><b>{value===null||value===undefined||value===""?"—":typeof value==="object"?JSON.stringify(value):String(value)}</b></div>)}</div>{recordExtras.party&&<div className="record-linked"><h4>{def.id==="purchase"?"Supplier":"Customer"}</h4><p>{recordExtras.party.name} · {recordExtras.party.phone||"No phone"} · {recordExtras.party.address||"No address"}</p></div>}{memoUrl&&<div className="record-linked"><h4>Attached memo / invoice photo</h4><a href={memoUrl} target="_blank" rel="noreferrer"><img className="memo-preview" src={memoUrl} alt="Attached memo"/></a></div>}{recordExtras.items&&<div className="record-linked"><h4>Products / Items</h4>{recordExtras.items.map((item:any)=><p key={item.id}>{item.product?.name||"Product"} — Qty: {item.quantity} × Rate: {money(item.rate)}</p>)}</div>}</div></div>}</>
 }
 export default App;
