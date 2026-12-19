@@ -159,6 +159,7 @@ function DataModule({def,user}:{def:ModuleDef;user:any}){
 <div className="employee-id-main">
 <div className="employee-id-photo-wrap"><div className="employee-id-photo">{selectedRecord.photo_path?<img src={supabase!.storage.from("employee-photos").getPublicUrl(selectedRecord.photo_path).data.publicUrl} alt={selectedRecord.full_name}/>:<span>{String(selectedRecord.full_name||"E").split(" ").map((x:string)=>x[0]).slice(0,2).join("").toUpperCase()}</span>}</div></div>
 <div className="employee-id-heading"><h2>{selectedRecord.full_name}</h2><b className="employee-id-title">{selectedRecord.job_title||"Team member"}</b><small>ID&nbsp;·&nbsp;{selectedRecord.employee_code||String(selectedRecord.id).slice(0,8).toUpperCase()}</small><em>{selectedRecord.employment_status||"active"}</em></div>
+<div className="employee-id-qr"><QRCodeSVG value={`${window.location.origin}/?employee=${encodeURIComponent(String(selectedRecord.id))}`} size={104} level="M" includeMargin/></div>
 </div>
 <div className="employee-id-details">
 <div><small>EMAIL</small><b>{selectedRecord.email?<a href={`mailto:${selectedRecord.email}`}>{selectedRecord.email}</a>:"—"}</b></div>
