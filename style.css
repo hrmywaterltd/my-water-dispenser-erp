@@ -20,3 +20,12 @@
 .user-email{font-size:10px;color:#607780;max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .logout-btn{border:1px solid #dce7e9;background:#fff;border-radius:8px;padding:7px 10px;font:inherit;font-size:10px;color:#45616a;cursor:pointer}
 @media(max-width:600px){.user-email{display:none}.auth-card{padding:26px 22px}}
+
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:9px 12px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.primary-btn{border:0;background:#0b7180;color:white}.secondary-btn{border:1px solid #dce7e9;background:white;color:#45616a}
+.wide-panel{max-width:100%}.entry-form{margin:18px 0;padding:18px;background:#f7fafb;border:1px solid #e3edef;border-radius:11px}
+.field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field-grid label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#36545d}.field-grid input,.field-grid select,.field-grid textarea{width:100%;min-height:39px;border:1px solid #d8e4e6;border-radius:8px;background:white;padding:8px 10px;font:inherit;font-size:12px;color:#243e47}.field-grid textarea{min-height:70px;resize:vertical}.entry-form .auth-submit{width:auto;min-width:160px;padding:0 20px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 12px}.searchbox{display:flex;align-items:center;gap:8px;border:1px solid #dce7e9;background:#fff;border-radius:8px;padding:0 10px;max-width:320px;flex:1;color:#80949a}.searchbox input{border:0;outline:0;height:36px;min-width:0;width:100%;font:inherit;font-size:11px}
+.table-wrap{width:100%;overflow:auto;border:1px solid #e4edef;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #edf1f2}th{background:#f6f9fa;color:#627b83;text-transform:capitalize;font-size:10px}td{color:#3e5962}tr:last-child td{border-bottom:0}.icon-btn{border:0;background:#fff0ef;color:#a23832;border-radius:6px;padding:6px;cursor:pointer}.success-msg{margin:12px 0;padding:10px;background:#e7f7ee;color:#176b48;border-radius:8px;font-size:11px}
+@media(max-width:900px){.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.field-grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.searchbox{max-width:none}.panel-head{gap:10px;align-items:flex-start}.panel-head h3{font-size:12px}}
