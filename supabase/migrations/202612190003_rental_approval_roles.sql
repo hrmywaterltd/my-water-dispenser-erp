@@ -1,6 +1,9 @@
 -- Role-gated approval actions for authenticated staff.
 begin;
 grant select, insert on public.rental_approval_events to authenticated;
+drop policy if exists "read rental approval history" on public.rental_approval_events;
+create policy "read rental approval history" on public.rental_approval_events
+ for select to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','accountant')));
 drop policy if exists "accountant verify rental collections" on public.rental_approval_events;
 create policy "accountant verify rental collections" on public.rental_approval_events
  for insert to authenticated
