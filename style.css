@@ -72,3 +72,15 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 [data-theme="dark"] .field-grid input,[data-theme="dark"] .field-grid select,[data-theme="dark"] .field-grid textarea,[data-theme="dark"] .report-controls input,[data-theme="dark"] .report-controls select,[data-theme="dark"] .return-editor input,[data-theme="dark"] .searchbox,[data-theme="dark"] .secondary-btn,[data-theme="dark"] .theme-toggle{background:#172a3b;border-color:#30465a;color:var(--mw-ink)}
 [data-theme="dark"] .table-wrap,[data-theme="dark"] .rental-machine-row{border-color:var(--mw-line);background:#142333}[data-theme="dark"] th{background:#1b3042;color:#b7c8d6}[data-theme="dark"] td{color:#d3dee8;border-color:#263a4d}[data-theme="dark"] tbody tr:hover{background:#1b3042}
 [data-theme="dark"] .rental-machine-meta small{color:#9aabba}[data-theme="dark"] .report-party{border-color:var(--mw-line)}[data-theme="dark"] .report-party span{color:#9aabba}[data-theme="dark"] .logout-btn{background:#172a3b;border-color:#30465a;color:#d7e2eb}
+
+/* Company logo settings */
+.brand-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;background:#fff;padding:3px}
+.header-logo{width:34px;height:34px;object-fit:contain;border-radius:7px;background:#fff;padding:2px}
+.logo-settings{max-width:760px}
+.logo-preview{display:flex;align-items:center;gap:16px;padding:18px;margin:18px 0;border:1px solid var(--mw-line);border-radius:12px;background:var(--mw-bg)}
+.logo-preview img{width:88px;height:72px;object-fit:contain;background:#fff;border:1px solid #e5ebf1;border-radius:10px;padding:7px}
+.logo-preview .brand-mark{width:64px;height:64px;flex:none}
+.logo-preview b,.logo-preview small{display:block}.logo-preview b{font-size:13px}.logo-preview small{font-size:11px;color:var(--mw-muted);margin-top:6px}
+.logo-upload-label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;color:var(--mw-ink);max-width:420px}
+.logo-upload-label input{border:1px dashed #b9cbd6;border-radius:9px;padding:12px;background:var(--mw-bg);font:inherit;font-size:11px}
+.logo-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
