@@ -91,6 +91,10 @@ create policy "mark own notifications read" on public.notifications
   for update to authenticated using (recipient_id = (select auth.uid()))
   with check (recipient_id = (select auth.uid()));
 
+grant select, insert, update, delete on public.rental_contract_assets, public.rental_rate_history, public.rental_payment_allocations to authenticated;
+grant select, insert on public.rental_approval_events to authenticated;
+grant select, update on public.notifications to authenticated;
+
 -- Owner-only access for new operational tables until role-specific policies are reviewed.
 do $$
 declare t text;
