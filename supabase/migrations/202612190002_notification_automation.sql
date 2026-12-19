@@ -39,9 +39,11 @@ returns void language plpgsql security definer set search_path=public,pg_temp as
 declare u record; pref public.notification_preferences%rowtype;
 begin
  for u in select id from public.profiles where role=any(p_roles) loop
-   insert into public.notifications(recipient_id,title,message,category,entity_table,entity_id)
-   values(u.id,p_title,p_message,p_category,p_table,p_record);
    select * into pref from public.notification_preferences where user_id=u.id;
+   if coalesce(pref.in_app_enabled,true) then
+     insert into public.notifications(recipient_id,title,message,category,entity_table,entity_id)
+     values(u.id,p_title,p_message,p_category,p_table,p_record);
+   end if;
    if coalesce(pref.email_enabled,false) then
      insert into public.notification_delivery_queue(recipient_id,channel,title,message,status)
      values(u.id,'email',p_title,p_message,'needs_configuration');
