@@ -84,3 +84,41 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 .logo-upload-label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:700;color:var(--mw-ink);max-width:420px}
 .logo-upload-label input{border:1px dashed #b9cbd6;border-radius:9px;padding:12px;background:var(--mw-bg);font:inherit;font-size:11px}
 .logo-actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+
+
+/* Complete dark theme coverage */
+[data-theme="dark"] body{background:var(--mw-bg);color:var(--mw-ink)}
+[data-theme="dark"] .welcome h2,[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3,[data-theme="dark"] h4{color:var(--mw-ink)}
+[data-theme="dark"] .date,[data-theme="dark"] .quick,[data-theme="dark"] .record-modal,[data-theme="dark"] .line-item-row,[data-theme="dark"] .memo-upload,[data-theme="dark"] .notification-item,[data-theme="dark"] .logo-preview{background:var(--mw-surface);border-color:var(--mw-line);color:var(--mw-ink)}
+[data-theme="dark"] .quick{color:#d4e1eb}
+[data-theme="dark"] .quick:hover{background:#1b3042;border-color:#47758a}
+[data-theme="dark"] .steps,[data-theme="dark"] .feature-list div,[data-theme="dark"] .empty-state,[data-theme="dark"] .empty-state b,[data-theme="dark"] .date,[data-theme="dark"] .user-email{color:var(--mw-muted)}
+[data-theme="dark"] .note,[data-theme="dark"] .record-linked{background:#1a3443;border-color:#29495b;color:#c7d8e4}
+[data-theme="dark"] .record-detail{background:#192d3e;border-color:var(--mw-line)}
+[data-theme="dark"] .record-detail small,[data-theme="dark"] .record-modal-head small,[data-theme="dark"] .record-linked p{color:var(--mw-muted)}
+[data-theme="dark"] .record-detail b,[data-theme="dark"] .record-linked h4{color:var(--mw-ink)}
+[data-theme="dark"] .field-grid label,[data-theme="dark"] .line-item-row label,[data-theme="dark"] .memo-upload,[data-theme="dark"] .report-controls label,[data-theme="dark"] .return-editor label{color:#c8d6e2}
+[data-theme="dark"] .field-grid input,[data-theme="dark"] .field-grid select,[data-theme="dark"] .field-grid textarea,[data-theme="dark"] .line-item-row input,[data-theme="dark"] .memo-upload input,[data-theme="dark"] .notification-preferences input:not([type=checkbox]),[data-theme="dark"] .logo-upload-label input{background:#172a3b;border-color:#30465a;color:var(--mw-ink);color-scheme:dark}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#8295a7}
+[data-theme="dark"] .searchbox input{background:transparent;color:var(--mw-ink)}
+[data-theme="dark"] .searchbox input::placeholder{color:#91a2b2}
+[data-theme="dark"] .secondary-btn,[data-theme="dark"] .logout-btn{background:#172a3b;border-color:#30465a;color:var(--mw-ink)}
+[data-theme="dark"] .secondary-btn:hover,[data-theme="dark"] .logout-btn:hover{background:#20384c}
+[data-theme="dark"] .table-wrap{background:var(--mw-surface)}
+[data-theme="dark"] th,[data-theme="dark"] td{border-color:var(--mw-line)}
+[data-theme="dark"] .notification-item b,[data-theme="dark"] .notification-item p{color:var(--mw-ink)}
+[data-theme="dark"] .notification-item small,[data-theme="dark"] .notification-preferences small{color:var(--mw-muted)}
+[data-theme="dark"] .notification-item.unread{background:#183342;border-left-color:#65b9cb}
+[data-theme="dark"] .notification-preferences{background:#101e2b;border-color:var(--mw-line)}
+[data-theme="dark"] .rental-customer-info{border-color:var(--mw-line)}
+[data-theme="dark"] .rental-customer-info b{color:var(--mw-muted)}
+[data-theme="dark"] .rental-machine-row{background:#142333;border-color:var(--mw-line)}
+[data-theme="dark"] .machine-active{background:#4a3a1c;color:#f5d28a}
+[data-theme="dark"] .machine-returned{background:#173d32;color:#8bd6ad}
+[data-theme="dark"] .tag{background:#173d32;color:#8bd6ad}
+[data-theme="dark"] .success-msg{background:#173d32;color:#a1e0bd}
+[data-theme="dark"] .auth-error{background:#482725;color:#ffc0b8}
+[data-theme="dark"] .empty-state{border-color:#34495b}
+[data-theme="dark"] .logo-preview img{border-color:var(--mw-line)}
+[data-theme="dark"] .logo-upload-label{color:var(--mw-ink)}
+[data-theme="dark"] .brand-logo{background:#fff}
