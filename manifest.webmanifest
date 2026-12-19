@@ -2,9 +2,23 @@
   "name": "My Water Dispenser & Co. ERP",
   "short_name": "My Water ERP",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f4f8fa",
   "theme_color": "#0b6477",
-  "description": "Purchase, sales, rental, inventory and accounts management",
-  "icons": []
+  "description": "My Water Dispenser & Co. business management",
+  "icons": [
+    {
+      "src": "https://ftytphhrzzfkppfzdeoo.supabase.co/storage/v1/object/public/company-assets/company/app-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://ftytphhrzzfkppfzdeoo.supabase.co/storage/v1/object/public/company-assets/company/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
