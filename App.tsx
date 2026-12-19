@@ -31,13 +31,22 @@ const modules:ModuleDef[]=[
 const groups=["Overview","Accounts","Rental","People"];
 const money=(v:any)=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",maximumFractionDigits:0}).format(Number(v||0));
 function App(){
+ const employeeId=new URLSearchParams(window.location.search).get("employee");
+ const [publicEmployee,setPublicEmployee]=useState<any>(null),[publicLoading,setPublicLoading]=useState(Boolean(employeeId)),[publicError,setPublicError]=useState("");
  const [session,setSession]=useState<any>(null),[checking,setChecking]=useState(true);
- useEffect(()=>{if(!supabase){setChecking(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setChecking(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
+ useEffect(()=>{if(!employeeId)return;let alive=true;(async()=>{const {data,error}=await supabase!.rpc("get_employee_qr_profile",{p_employee_id:employeeId});if(!alive)return;if(error)setPublicError(error.message);else setPublicEmployee(data);setPublicLoading(false)})();return()=>{alive=false}},[employeeId]);
+ useEffect(()=>{if(employeeId)return;if(!supabase){setChecking(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setChecking(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[employeeId]);
  const signOut=async()=>{await supabase?.auth.signOut()};
+ if(employeeId)return <PublicEmployeeProfile employee={publicEmployee} loading={publicLoading} error={publicError}/>;
  if(checking)return <div className="auth-screen"><div className="auth-card">Checking secure session…</div></div>;
  if(!isCloudConfigured)return <div className="auth-screen"><div className="auth-card"><div className="brand-mark">MW</div><h1>My Water ERP</h1><p>Cloud configuration missing.</p></div></div>;
  if(!session)return <Login/>;
  return <Workspace user={session.user} signOut={signOut}/>;
+}
+function PublicEmployeeProfile({employee,loading,error}:{employee:any;loading:boolean;error:string}){
+ if(loading)return <div className="auth-screen"><div className="auth-card">Loading employee profile…</div></div>;
+ if(error||!employee)return <div className="auth-screen"><div className="auth-card"><h1>Employee record unavailable</h1><p>This QR code is invalid or the record is not available.</p></div></div>;
+ return <main className="public-employee-page"><article className="public-employee-card"><div className="employee-id-brand"><span>MY WATER DISPENSER &amp; CO.</span><span>EMPLOYEE PROFILE</span></div><div className="employee-id-main"><div className="employee-id-photo-wrap"><div className="employee-id-photo">{employee.photo_url?<img src={employee.photo_url} alt={employee.full_name}/>:<span>{String(employee.full_name||"E").split(" ").map((x:string)=>x[0]).slice(0,2).join("").toUpperCase()}</span>}</div></div><div className="employee-id-heading"><h2>{employee.full_name}</h2><b className="employee-id-title">{employee.job_title||"Team member"}</b><small>ID · {employee.employee_code||"—"}</small><em>{employee.employment_status||"active"}</em></div></div><div className="employee-id-details"><div><small>DEPARTMENT</small><b>{employee.department||"—"}</b></div><div><small>JOINED</small><b>{employee.join_date||"—"}</b></div><div><small>EMAIL</small><b>{employee.email||"—"}</b></div><div><small>CONTACT NUMBER</small><b>{employee.contact_number||"—"}</b></div><div><small>OFFICIAL CONTACT NUMBER</small><b>{employee.official_contact_number||"—"}</b></div><div><small>BLOOD GROUP</small><b>{employee.blood_group||"—"}</b></div></div><section className="public-attendance"><h3>Attendance record</h3>{(employee.attendance||[]).length?<div className="public-attendance-list">{employee.attendance.map((a:any)=><div key={a.id}><b>{a.attendance_date}</b><span>{a.status}</span><small>{a.check_in||"—"} – {a.check_out||"—"}</small></div>)}</div>:<p>No attendance records available.</p>}</section><div className="employee-id-footer"><span>MY WATER DISPENSER &amp; CO.</span><span>EMPLOYEE VERIFICATION</span></div></article></main>;
 }
 function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const submit=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError("");const{error}=await supabase!.auth.signInWithPassword({email:email.trim(),password});if(error)setError(error.message);setBusy(false)};
@@ -162,7 +171,7 @@ function DataModule({def,user}:{def:ModuleDef;user:any}){
 <div><small>OFFICIAL CONTACT NUMBER</small><b>{selectedRecord.emergency_official_number?<a href={`tel:${String(selectedRecord.emergency_official_number).replace(/[^+\\d]/g,"")}`}>{selectedRecord.emergency_official_number}</a>:"—"}</b></div>
 <div><small>BLOOD GROUP</small><b>{selectedRecord.blood_group||"—"}</b></div>
 </div>
-<div className="employee-id-qr"><QRCodeSVG value={`${window.location.origin}/?employee=${encodeURIComponent(String(selectedRecord.id))}`} size={104} level="M" includeMargin/><span>SCAN TO OPEN EMPLOYEE RECORD</span></div>
+<div className="employee-id-qr"><QRCodeSVG value={`${window.location.origin}/?employee=${encodeURIComponent(String(selectedRecord.id))}`} size={104} level="M" includeMargin/></div>
 <div className="employee-id-footer"><span>MY WATER DISPENSER &amp; CO.</span><span>BANGLADESH</span></div>
 </div>}<div className={`record-detail-grid ${def.id==="employees"?"employee-extra-details":""}`}>{def.id!=="employees"&&Object.entries(selectedRecord).map(([key,value])=><div className="record-detail" key={key}><small>{key.replaceAll("_"," ")}</small><b>{value===null||value===undefined||value===""?"—":typeof value==="object"?JSON.stringify(value):String(value)}</b></div>)}</div>{recordExtras.party&&<div className="record-linked"><h4>{def.id==="purchase"?"Supplier":"Customer"}</h4><p>{recordExtras.party.name} · {recordExtras.party.phone||"No phone"} · {recordExtras.party.address||"No address"}</p></div>}{memoUrl&&<div className="record-linked"><h4>Attached memo / invoice photo</h4><a href={memoUrl} target="_blank" rel="noreferrer"><img className="memo-preview" src={memoUrl} alt="Attached memo"/></a></div>}{recordExtras.items&&<div className="record-linked"><h4>Products / Items</h4>{recordExtras.items.map((item:any)=><p key={item.id}>{item.product?.name||"Product"} — Qty: {item.quantity} × Rate: {money(item.rate)}</p>)}</div>}</div></div>}</>
 }
