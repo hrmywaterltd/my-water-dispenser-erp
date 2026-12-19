@@ -255,3 +255,5 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 .employee-status-badge.status-active{background:#dcfce7!important;color:#166534!important}
 .employee-status-badge.status-inactive{background:#fef3c7!important;color:#92400e!important}
 .employee-status-badge.status-left{background:#fee2e2!important;color:#991b1b!important}
+
+.qr-settings{margin-top:18px}.qr-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:18px 0}.qr-setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--border,#e5e7eb);border-radius:10px;background:var(--surface,#fff);font-size:13px}.qr-setting-row small{display:block;color:#b45309;font-size:10px;margin-top:3px}.qr-setting-row input{width:18px;height:18px;accent-color:#0d9488;flex:none}.qr-setting-row span{min-width:0}@media(max-width:650px){.qr-settings-grid{grid-template-columns:1fr}}
