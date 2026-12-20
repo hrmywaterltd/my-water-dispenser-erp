@@ -71,28 +71,31 @@ Deno.serve(async (req: Request) => {
           !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Active Technician employee not found." }, 404);
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const pinHash = await hashPin(pin, hex(salt));
+      const portalKey = hex(crypto.getRandomValues(new Uint8Array(24)));
+      const portalKeyHash = await sha256(portalKey);
       const { error } = await db.from("technician_attendance_credentials").upsert({
-        employee_id: employeeId, pin_hash: pinHash, pin_salt: hex(salt),
+        employee_id: employeeId, pin_hash: pinHash, pin_salt: hex(salt), portal_key_hash: portalKeyHash,
         failed_attempts: 0, locked_until: null, session_hash: null, session_expires_at: null,
         updated_at: new Date().toISOString(),
       }, { onConflict: "employee_id" });
       if (error) throw error;
-      return json({ ok: true, message: "Technician Attendance PIN saved." });
+      return json({ ok: true, portal_key: portalKey, message: "Technician personal attendance link created." });
     }
     if (action === "verify") {
-      const code = String(body.employee_code || "").trim();
+      const portalKey = String(body.portal_key || "");
       const pin = String(body.pin || "");
-      if (!/^[A-Za-z0-9_-]{2,32}$/.test(code) || !/^\d{4,8}$/.test(pin)) return json({ error: "Employee ID or PIN is incorrect." }, 401);
+      if (!/^[a-f0-9]{48}$/.test(portalKey) || !/^\\d{4,8}$/.test(pin)) return json({ error: "Password is incorrect or this link is invalid." }, 401);
+      const portalKeyHash = await sha256(portalKey);
+      const { data: credential } = await db.from("technician_attendance_credentials")
+        .select("employee_id,pin_hash,pin_salt,failed_attempts,locked_until").eq("portal_key_hash", portalKeyHash).maybeSingle();
+      if (!credential) return json({ error: "Password is incorrect or this link is invalid." }, 401);
       const { data: employee, error: employeeError } = await db.from("employees")
         .select("id,full_name,employee_code,job_title,employment_status,deleted_at")
-        .ilike("employee_code", code).eq("employment_status", "active").is("deleted_at", null).maybeSingle();
+        .eq("id", credential.employee_id).eq("employment_status", "active").is("deleted_at", null).maybeSingle();
       if (employeeError || !employee || !String(employee.job_title || "").toLowerCase().includes("technician"))
-        return json({ error: "Employee ID or PIN is incorrect." }, 401);
-      const { data: credential } = await db.from("technician_attendance_credentials")
-        .select("pin_hash,pin_salt,failed_attempts,locked_until").eq("employee_id", employee.id).maybeSingle();
-      if (!credential) return json({ error: "Employee ID or PIN is incorrect." }, 401);
+        return json({ error: "Password is incorrect or this link is invalid." }, 401);
       if (credential.locked_until && new Date(credential.locked_until).getTime() > Date.now())
-        return json({ error: "Too many incorrect PIN attempts. Please try again later." }, 429);
+        return json({ error: "Too many incorrect password attempts. Please try again later." }, 429);
       const candidate = await hashPin(pin, credential.pin_salt);
       if (!secureEqual(candidate, credential.pin_hash)) {
         const attempts = Number(credential.failed_attempts || 0) + 1;
@@ -100,7 +103,7 @@ Deno.serve(async (req: Request) => {
           failed_attempts: attempts >= 5 ? 0 : attempts,
           locked_until: attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
         }).eq("employee_id", employee.id);
-        return json({ error: attempts >= 5 ? "Too many incorrect PIN attempts. Locked for 15 minutes." : "Employee ID or PIN is incorrect." }, 401);
+        return json({ error: attempts >= 5 ? "Too many incorrect password attempts. Locked for 15 minutes." : "Password is incorrect." }, 401);
       }
       const raw = crypto.getRandomValues(new Uint8Array(32));
       const sessionToken = hex(raw);
@@ -110,7 +113,7 @@ Deno.serve(async (req: Request) => {
         failed_attempts: 0, locked_until: null, session_hash: sessionHash, session_expires_at: expires,
       }).eq("employee_id", employee.id);
       if (updateError) throw updateError;
-      const { data: requests, error: historyError } = await db.from("attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
+      const { data: requests, error: historyError } = await db.from("technician_attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
         .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(30);
       if (historyError) throw historyError;
       return json({ session_token: sessionToken, employee, requests: requests || [] });
@@ -119,7 +122,7 @@ Deno.serve(async (req: Request) => {
       const employee = await employeeForSession(String(body.session_token || ""));
       if (!employee) return json({ error: "Session expired. Please sign in again with your Employee ID and PIN." }, 401);
       if (action === "history") {
-        const { data, error } = await db.from("attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
+        const { data, error } = await db.from("technician_attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
           .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(30);
         if (error) throw error;
         return json({ employee, requests: data || [] });
@@ -132,7 +135,7 @@ Deno.serve(async (req: Request) => {
       if (latitude != null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90)) return json({ error: "Invalid GPS latitude." }, 400);
       if (longitude != null && (!Number.isFinite(longitude) || longitude < -180 || longitude > 180)) return json({ error: "Invalid GPS longitude." }, 400);
       if (accuracy != null && (!Number.isFinite(accuracy) || accuracy < 0)) return json({ error: "Invalid GPS accuracy." }, 400);
-      const { error } = await db.from("attendance_requests").insert({
+      const { error } = await db.from("technician_attendance_requests").insert({
         employee_id: employee.id, employee_name: employee.full_name, submitted_by: null,
         attendance_date: date, check_in: time, note: note || null, latitude, longitude,
         location_accuracy_m: accuracy, status: "pending",
