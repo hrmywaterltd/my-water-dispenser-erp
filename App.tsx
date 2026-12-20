@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, CalendarDays, ClipboardList, CreditCard, LayoutDashboard, Menu, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2, Pencil, Printer } from "lucide-react";
+import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, Building2, CalendarDays, ClipboardList, CreditCard, LayoutDashboard, Menu, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2, Pencil, Printer } from "lucide-react";
 import { isCloudConfigured, supabase } from "./lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
 
