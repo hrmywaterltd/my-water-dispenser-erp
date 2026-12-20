@@ -948,3 +948,57 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  .members-page .member-card-badges{gap:5px!important}
  .members-page .member-mini-badge{font-size:8.5px!important;padding:4px 7px!important}
 }
+
+
+/* Technician online attendance + approval workflow */
+.field-attendance-page{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px;align-items:start}
+.field-attendance-card,.field-attendance-history,.field-approval-panel{background:var(--panel,#fff);border:1px solid var(--border,#e5eaf0);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(15,35,55,.045)}
+.field-attendance-kicker{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--accent,#168b83)}
+.field-attendance-card h2{font-size:27px;margin:8px 0 6px;color:var(--text,#183044)}
+.field-attendance-card>p{font-size:13px;line-height:1.6;color:var(--muted,#718096);margin:0 0 18px}
+.field-employee-chip{display:flex;align-items:center;gap:11px;padding:12px;background:var(--surface,#f6f8fa);border:1px solid var(--border,#e5eaf0);border-radius:13px}
+.field-employee-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e0f2ef;color:#087e74;font-weight:800}
+.field-employee-chip>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.field-employee-chip b{font-size:13px;color:var(--text,#183044)}
+.field-employee-chip small{font-size:11px;color:var(--muted,#718096)}
+.field-verified{margin-left:auto;color:#16845f;font-size:11px;font-weight:800}
+.field-attendance-clock{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.field-attendance-clock>div{padding:13px;border-radius:12px;background:var(--surface,#f6f8fa);display:grid;gap:5px}
+.field-attendance-clock small{font-size:11px;color:var(--muted,#718096)}
+.field-attendance-clock b{font-size:15px;color:var(--text,#183044)}
+.field-note-label{display:grid;gap:7px;font-size:12px;font-weight:700;color:var(--text,#183044)}
+.field-note-label span{font-weight:400;color:var(--muted,#718096)}
+.field-note-label textarea{width:100%;box-sizing:border-box;border:1px solid var(--border,#dce3e9);border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;resize:vertical;background:var(--input-bg,#fff);color:var(--text,#183044)}
+.field-attendance-submit,.field-approve-btn{border:0;border-radius:10px;background:#087f74;color:#fff;padding:12px 16px;font-weight:800;cursor:pointer}
+.field-attendance-submit{width:100%;margin-top:14px}
+.field-attendance-submit:disabled,.field-approve-btn:disabled,.field-reject-btn:disabled{opacity:.55;cursor:not-allowed}
+.field-gps-hint{display:block;margin-top:12px;font-size:11px;line-height:1.5;color:var(--muted,#718096)}
+.field-request-status{display:grid;gap:5px;padding:13px;border-radius:12px;margin-top:14px;font-size:12px}
+.field-request-status b{font-size:13px}
+.field-request-status.status-pending{background:#fff7e6;color:#946200}
+.field-request-status.status-approved{background:#e8f7ef;color:#13764d}
+.field-request-status.status-rejected{background:#fff0f0;color:#b33a3a}
+.field-attendance-history .panel-head,.field-approval-panel .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.field-attendance-history .panel-head h3,.field-approval-panel .panel-head h3{margin:0;font-size:16px}
+.field-history-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border,#e5eaf0)}
+.field-history-row>div{display:grid;gap:4px;min-width:0}
+.field-history-row b{font-size:12px;color:var(--text,#183044)}
+.field-history-row small{font-size:11px;color:var(--muted,#718096);overflow-wrap:anywhere}
+.field-status-pill,.field-pending-count{font-size:10px;font-weight:800;border-radius:30px;padding:6px 9px;text-transform:capitalize;white-space:nowrap}
+.field-status-pill.status-pending,.field-pending-count{background:#fff4d9;color:#946200}
+.field-status-pill.status-approved{background:#e6f6ed;color:#13764d}
+.field-status-pill.status-rejected{background:#fff0f0;color:#b33a3a}
+.field-approval-panel{margin-bottom:18px}
+.field-approval-panel .panel-head p{font-size:12px;color:var(--muted,#718096);margin:5px 0 0}
+.field-approval-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--border,#e5eaf0)}
+.field-approval-main{display:grid;gap:5px;min-width:0}
+.field-approval-main>b{font-size:13px;color:var(--text,#183044)}
+.field-approval-main>small,.field-approval-main>a{font-size:11px;color:var(--muted,#718096)}
+.field-approval-main>p{font-size:12px;margin:2px 0;color:var(--text,#405466);overflow-wrap:anywhere}
+.field-approval-main>a{color:#087f74;font-weight:700;text-decoration:none}
+.field-approval-actions{display:flex;gap:7px;flex-shrink:0}
+.field-reject-btn{border:1px solid #e7b8b8;border-radius:10px;background:transparent;color:#b33a3a;padding:10px 13px;font-weight:700;cursor:pointer}
+.field-approval-empty{padding:18px 0;color:var(--muted,#718096);font-size:13px}
+.field-refresh-btn{margin-top:13px}
+@media(max-width:850px){.field-attendance-page{grid-template-columns:1fr}.field-attendance-card,.field-attendance-history,.field-approval-panel{padding:17px}}
+@media(max-width:520px){.field-approval-row{align-items:flex-start;flex-direction:column}.field-approval-actions{width:100%}.field-approval-actions button{flex:1}.field-attendance-clock b{font-size:13px}}
