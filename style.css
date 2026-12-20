@@ -555,7 +555,7 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 
 /* Global font preference selected in Settings applies throughout the ERP UI. */
 :root{--mw-app-font:Inter,Arial,sans-serif}
-body,.app-shell,.app-shell button,.app-shell input,.app-shell select,.app-shell textarea,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important}
+body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important}
 
 /* Board of Directors directory card: clean white profile look with a subtle teal accent. */
 .management-member-card{background:#fff!important;border:1px solid #c9dfe5!important;box-shadow:0 5px 18px rgba(20,65,82,.07)!important;color:#183b56!important}
