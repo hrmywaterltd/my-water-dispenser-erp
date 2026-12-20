@@ -852,24 +852,23 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  .attendance-print-summary b{color:#0b7784!important}
  .attendance-print-sheet table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;font-size:7px!important;page-break-inside:avoid!important}
  .attendance-print-sheet thead{display:table-header-group!important}
- .attendance-print-sheet tr{height:5.5mm!important;page-break-inside:avoid!important;break-inside:avoid!important}
- .attendance-print-sheet th,.attendance-print-sheet td{height:5.5mm!important;box-sizing:border-box!important;padding:2px 4px!important;border:1px solid #cbd5dc!important;text-align:left!important;vertical-align:middle!important;color:#243746!important;background:#fff!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
- .attendance-print-sheet th{height:6mm!important;background:#edf4f6!important;color:#123b4b!important;font-size:6.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+ .attendance-print-sheet tr{height:4.5mm!important;page-break-inside:avoid!important;break-inside:avoid!important}
+ .attendance-print-sheet th,.attendance-print-sheet td{height:4.5mm!important;box-sizing:border-box!important;padding:2px 4px!important;border:1px solid #cbd5dc!important;text-align:left!important;vertical-align:middle!important;color:#243746!important;background:#fff!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .attendance-print-sheet th{height:5mm!important;background:#edf4f6!important;color:#123b4b!important;font-size:6.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important}
  .attendance-print-sheet th:nth-child(1),.attendance-print-sheet td:nth-child(1){width:17%!important}
  .attendance-print-sheet th:nth-child(2),.attendance-print-sheet td:nth-child(2){width:15%!important}
  .attendance-print-sheet th:nth-child(3),.attendance-print-sheet td:nth-child(3){width:16%!important}
  .attendance-print-sheet th:nth-child(4),.attendance-print-sheet td:nth-child(4),.attendance-print-sheet th:nth-child(5),.attendance-print-sheet td:nth-child(5){width:12%!important}
  .attendance-print-sheet th:nth-child(6),.attendance-print-sheet td:nth-child(6){width:9%!important}
  .attendance-print-sheet th:nth-child(7),.attendance-print-sheet td:nth-child(7){width:19%!important}
- .attendance-print-authorization{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:24px!important;min-height:27mm!important;margin:5mm 2px 0!important;padding-top:3mm!important;border-top:1px solid #cbd5dc!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .attendance-print-authorization{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:24px!important;min-height:22mm!important;margin:3mm 2px 0!important;padding-top:2mm!important;border-top:1px solid #cbd5dc!important;break-inside:avoid!important;page-break-inside:avoid!important;break-before:auto!important;break-after:avoid!important}
   .attendance-authorized-sign{display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important;max-width:75mm!important;color:#243746!important}
-  .attendance-authorization-kicker{margin-bottom:11mm!important;color:#0b7784!important;font-size:6px!important;font-weight:800!important;letter-spacing:.12em!important}
+  .attendance-authorization-kicker{margin-bottom:7mm!important;color:#0b7784!important;font-size:6px!important;font-weight:800!important;letter-spacing:.12em!important}
   .attendance-sign-line{width:100%!important;height:1px!important;border-top:1px solid #334b59!important}
-  .attendance-authorized-sign>b{margin-top:2mm!important;font-size:8px!important}
+  .attendance-authorized-sign>b{margin-top:1.5mm!important;font-size:8px!important}
   .attendance-authorized-sign>small{margin-top:1mm!important;color:#657784!important;font-size:6px!important}
-  .attendance-company-seal{display:flex!important;width:27mm!important;height:27mm!important;flex:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1mm!important;border:1.5px dashed #80939d!important;border-radius:50%!important;color:#647783!important;text-align:center!important}
-  .attendance-company-seal>span{font-size:5px!important;font-weight:800!important;letter-spacing:.12em!important}
-  .attendance-company-seal>b{font-size:8px!important;line-height:1.15!important;letter-spacing:.06em!important}
-  .attendance-company-seal>small{font-size:4px!important;letter-spacing:.03em!important}
-  .attendance-print-footer{margin:5mm 0 0!important;padding-top:2mm!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
+  .attendance-seal-wrap{display:flex!important;flex:none!important;flex-direction:column!important;align-items:center!important;gap:1mm!important;color:#657784!important}
+  .attendance-company-seal{display:block!important;width:22mm!important;height:22mm!important;box-sizing:border-box!important;border:1px solid #9aaab4!important;border-radius:50%!important;background:transparent!important}
+  .attendance-seal-wrap>small{font-size:6px!important;color:#657784!important}
+  .attendance-print-footer{margin:3mm 0 0!important;padding-top:1.5mm!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
 }
