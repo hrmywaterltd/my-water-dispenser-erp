@@ -215,17 +215,17 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
  const days=Array.from({length:7},(_,i)=>shift(start,i));
  const minutes=(value:string)=>{if(!value)return 0;const parts=value.slice(0,5).split(":").map(Number);return parts[0]*60+(parts[1]||0)};
  const hours=(row:any)=>{if(!row||!row.check_in||!row.check_out)return 0;let diff=minutes(row.check_out)-minutes(row.check_in);if(diff<0)diff+=1440;return Math.max(0,diff/60)};
- const statusLabel=(s:string)=>({present:"PRESENT",absent:"ABSENT",late:"LATE",leave:"LEAVE",half_day:"HALF DAY"}[s]||String(s||"").replaceAll("_"," ").toUpperCase());
- const statusShort=(s:string)=>({present:"P",absent:"A",late:"L",leave:"LV",half_day:"½"}[s]||"·");
+ const statusLabel=(s:string)=>(({present:"PRESENT",absent:"ABSENT",late:"LATE",leave:"LEAVE",half_day:"HALF DAY"} as Record<string,string>)[s]||String(s||"").replaceAll("_"," ").toUpperCase());
+ const statusShort=(s:string)=>(({present:"P",absent:"A",late:"L",leave:"LV",half_day:"½"} as Record<string,string>)[s]||"·");
  const recordFor=(personId:string,day:string)=>rows.find(x=>x.employee_id===personId&&x.attendance_date===day);
  const query=search.trim().toLowerCase();
  let visiblePeople=people.filter(p=>[p.full_name,p.job_title,p.employee_code].some(v=>String(v||"").toLowerCase().includes(query)));
- if(filter!=="all")visiblePeople=visiblePeople.filter(p=>days.some(d=>(recordFor(p.id,dateKey(d))||{}).status===filter));
- const presentToday=people.filter(p=>(recordFor(p.id,todayKey)||{}).status==="present").length;
+ if(filter!=="all")visiblePeople=visiblePeople.filter(p=>days.some(d=>{const status=(recordFor(p.id,dateKey(d))||{}).status;return filter==="present"?["present","late","half_day"].includes(status):status===filter}));
+ const presentToday=people.filter(p=>["present","late","half_day"].includes((recordFor(p.id,todayKey)||{}).status)).length;
  const absentToday=people.filter(p=>(recordFor(p.id,todayKey)||{}).status==="absent").length;
- const weeklyRecords=rows.filter(r=>r.status==="present"||r.status==="late"||r.status==="half_day"||r.status==="absent"||r.status==="leave");
+ const weeklyRecords=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
  const worked=rows.reduce((sum,r)=>sum+hours(r),0);
- const attendanceRate=weeklyRecords.length?Math.round(rows.filter(r=>r.status==="present"||r.status==="late"||r.status==="half_day").length/weeklyRecords.length*100):0;
+ const attendanceRate=weeklyRecords.length?Math.round(weeklyRecords.filter(r=>["present","late","half_day"].includes(r.status)).length/weeklyRecords.length*100):0;
  const rangeLabel=days[0].getDate()+" "+days[0].toLocaleString("en",{month:"short"})+" – "+days[6].getDate()+" "+days[6].toLocaleString("en",{month:"short",year:"numeric"});
  const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(""),2300)};
  const openForm=(personId:string,day:string)=>{
@@ -272,12 +272,13 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
    <div className="attendance-table-scroll"><table className="attendance-table"><thead><tr><th>Person</th>{days.map(d=><th key={dateKey(d)} className={dateKey(d)===todayKey?"today":""}>{d.toLocaleDateString("en",{weekday:"short"})}<small>{d.getDate()}</small></th>)}<th>Week</th></tr></thead>
    <tbody>{visiblePeople.map(person=>{
     const personRows=days.map(d=>recordFor(person.id,dateKey(d))).filter(Boolean);
-    const present=personRows.filter(r=>["present","late","half_day"].includes(r.status)).length;
+    const countedRows=personRows.filter(r=>r.status!=="leave");
+    const present=countedRows.filter(r=>["present","late","half_day"].includes(r.status)).length;
     const totalHours=personRows.reduce((sum,r)=>sum+hours(r),0);
-    const pct=personRows.length?Math.round(present/personRows.length*100):0;
+    const pct=countedRows.length?Math.round(present/countedRows.length*100):0;
     return <tr key={person.id}><td className="attendance-person-cell"><div className="attendance-person"><span className="attendance-avatar">{String(person.full_name||"E").split(" ").map((w:string)=>w[0]).slice(0,2).join("").toUpperCase()}</span><span><b>{person.full_name}</b><small>{person.job_title||"Employee"} · ID {person.employee_code||String(person.id).slice(0,8).toUpperCase()}</small></span></div></td>
      {days.map(d=>{const dayKey=dateKey(d),r=recordFor(person.id,dayKey);return <td key={dayKey} className={dayKey===todayKey?"today":""}><button className={"attendance-cell "+(r?("status-"+r.status):"no-record")} onClick={()=>openForm(person.id,dayKey)} title={r?statusLabel(r.status):"Add attendance record"}><span className="attendance-cell-tag">{r?statusShort(r.status):"·"}</span><small>{r&&(r.check_in||r.check_out)?(r.check_in||"—")+" – "+(r.check_out||"—"):"—"}</small></button></td>})}
-     <td className="attendance-week-total"><b>{present} of {personRows.length} days</b><small>{totalHours.toFixed(1)} hrs</small><span className="attendance-progress"><i style={{width:pct+"%"}}/></span></td>
+     <td className="attendance-week-total"><b>{present} of {countedRows.length} days</b><small>{totalHours.toFixed(1)} hrs</small><span className="attendance-progress"><i style={{width:pct+"%"}}/></span></td>
     </tr>
    })}</tbody></table></div>
    {!loading&&!visiblePeople.length&&<div className="attendance-empty">{people.length?"No one matches your search.":"No active employees found. Add an employee profile first."}</div>}
