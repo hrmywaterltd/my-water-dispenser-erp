@@ -472,3 +472,6 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 .required-field{color:#b91c1c;font-size:11px;font-weight:700}
 @media(max-width:680px){.member-choice-grid{grid-template-columns:1fr}.members-heading{align-items:flex-start;flex-direction:column}.members-tools{width:100%;flex-wrap:wrap}.members-search{flex:1;min-width:180px}}
 @media print{body:has(.member-id-modal) *{visibility:hidden!important}body:has(.member-id-modal) #employee-id-print,body:has(.member-id-modal) #employee-id-print *{visibility:visible!important}body:has(.member-id-modal) #employee-id-print{position:absolute;left:0;top:0;width:100%;margin:0}}
+
+.management-member-card{border-color:#bca878!important;background:linear-gradient(145deg,#fffdf7,#f5f0e3)!important;box-shadow:0 12px 28px #8c75401a!important}.management-member-card .member-avatar{background:#e9dfc4!important;color:#755a25!important}.management-member-card .member-card-info b{color:#24344a}.management-member-card .member-card-footer{border-color:#e4dac0}.management-member-card .member-card-footer strong{color:#775c29}
+[data-theme="dark"] .management-member-card{background:linear-gradient(145deg,#29364a,#1d2a3b)!important;border-color:#806e48!important}.management-member-card .employee-status-badge{box-shadow:0 0 0 1px #d5b96b55}
