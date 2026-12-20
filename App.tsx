@@ -68,7 +68,7 @@ function Workspace({user,signOut}:{user:any;signOut:()=>void}){
  useEffect(()=>{let alive=true;supabase!.from("employee_qr_settings").select("management_visible_fields").eq("id",true).maybeSingle().then(({data})=>{if(!alive)return;const font=data?.management_visible_fields?.__app_font_family||"Inter";document.documentElement.style.setProperty("--mw-app-font",font)});return()=>{alive=false}},[]);
  useEffect(()=>{(async()=>{const {data}=await supabase!.storage.from("company-assets").list("company",{limit:20});if((data||[]).some(x=>x.name==="logo"))setLogoUrl(supabase!.storage.from("company-assets").getPublicUrl("company/logo").data.publicUrl+"?v="+Date.now());else setLogoUrl("")})()},[]);
  useEffect(()=>{const h=(e:any)=>setActive(e.detail);window.addEventListener("erp:navigate",h);return()=>window.removeEventListener("erp:navigate",h)},[]);
- const bn=language==="bn";const labels:any={Dashboard:"ড্যাশবোর্ড",Notifications:"নোটিফিকেশন",Settings:"সেটিংস","Trash Box":"ট্র্যাশ বক্স","Record Management":"রেকর্ড ব্যবস্থাপনা","Detailed Reports":"বিস্তারিত রিপোর্ট","Daily Purchase":"দৈনিক ক্রয়","Daily Sales":"দৈনিক বিক্রয়","Monthly Rent":"মাসিক ভাড়া",Employees:"কর্মচারী",Members:"সদস্য",Attendance:"উপস্থিতি",Payroll:"বেতন",Overview:"সারসংক্ষেপ",Accounts:"হিসাব",Rental:"ভাড়া",People:"জনবল"};return <div className="app-shell"><aside className={`sidebar ${menu?"open":""}`}><div className="brand">{logoUrl?<img className="brand-logo" src={logoUrl} alt="Company logo"/>:<div className="brand-mark">MW</div>}<div><b>My Water ERP</b><small>Dispenser & Co.</small></div><button className="close-menu" onClick={()=>setMenu(false)}><X/></button></div><nav>{groups.map(g=><section key={g}><label>{bn?(labels[g]||g):g}</label>{modules.filter(m=>m.group===g&&m.id!=="employees").map(m=>{const I=m.icon;return <button key={m.id} className={`nav-item ${active===m.id?"selected":""}`} onClick={()=>{setActive(m.id);setMenu(false)}}><I size={18}/><span>{bn?(labels[m.name]||m.name):m.name}</span></button>})}</section>)}</nav><div className="sidebar-foot"><Settings size={16}/> {profile?.role||"user"} <span>v0.2</span></div></aside>{menu&&<div className="scrim" onClick={()=>setMenu(false)}/>}<main className="main"><header><button className="menu-btn" onClick={()=>setMenu(true)}><Menu/></button><div><small>MY WATER DISPENSER & CO.</small><h1>{bn?(labels[current.name]||current.name):current.name}</h1></div><div className="header-right"><button className="theme-toggle" onClick={()=>{const next=bn?"en":"bn";setLanguage(next);localStorage.setItem("mw-language",next)}}>{bn?"English":"বাংলা"}</button><button className="theme-toggle" onClick={()=>setTheme(v=>v==="dark"?"light":"dark")}>{theme==="dark"?"Light mode":"Dark mode"}</button><span className="user-email">{user.email}</span><button className="logout-btn" onClick={signOut}>Sign out</button></div></header><div className="content">{active==="dashboard"?<Dashboard/>:active==="members"?<MembersModule/>:active==="notifications"?<NotificationCenter user={user}/>:active==="settings"?<><LogoSettings role={profile?.role||"staff"} logoUrl={logoUrl} onSaved={setLogoUrl}/><AppIconSettings role={profile?.role||"staff"}/><EmployeeQrSettings role={profile?.role||"staff"}/><ManagementIdAppearanceSettings role={profile?.role||"staff"}/></>:active==="trash"?<TrashBox role={profile?.role||"staff"}/>:active==="manage"?<RecordManagement user={user}/>:active==="attendance"?<AttendanceModule user={user} userRole={profile?.role||"staff"} logoUrl={logoUrl}/>:active==="detailedreports"?<DetailedReports user={user}/>:<DataModule key={active} def={current} user={user} userRole={profile?.role||"staff"} logoUrl={logoUrl}/>}</div><footer>My Water Dispenser & Co. · Cloud ERP · BDT</footer></main></div>
+ const bn=language==="bn";const labels:any={Dashboard:"ড্যাশবোর্ড",Notifications:"নোটিফিকেশন",Settings:"সেটিংস","Trash Box":"ট্র্যাশ বক্স","Record Management":"রেকর্ড ব্যবস্থাপনা","Detailed Reports":"বিস্তারিত রিপোর্ট","Daily Purchase":"দৈনিক ক্রয়","Daily Sales":"দৈনিক বিক্রয়","Monthly Rent":"মাসিক ভাড়া",Employees:"কর্মচারী",Members:"সদস্য",Attendance:"উপস্থিতি",Payroll:"বেতন",Overview:"সারসংক্ষেপ",Accounts:"হিসাব",Rental:"ভাড়া",People:"জনবল"};return <div className="app-shell"><aside className={`sidebar ${menu?"open":""}`}><div className="brand">{logoUrl?<img className="brand-logo" src={logoUrl} alt="Company logo"/>:<div className="brand-mark">MW</div>}<div><b>My Water ERP</b><small>Dispenser & Co.</small></div><button className="close-menu" onClick={()=>setMenu(false)}><X/></button></div><nav>{groups.map(g=><section key={g}><label>{bn?(labels[g]||g):g}</label>{modules.filter(m=>m.group===g&&m.id!=="employees").map(m=>{const I=m.icon;return <button key={m.id} className={`nav-item ${active===m.id?"selected":""}`} onClick={()=>{setActive(m.id);setMenu(false)}}><I size={18}/><span>{bn?(labels[m.name]||m.name):m.name}</span></button>})}</section>)}</nav><div className="sidebar-foot"><Settings size={16}/> {profile?.role||"user"} <span>v0.2</span></div></aside>{menu&&<div className="scrim" onClick={()=>setMenu(false)}/>}<main className="main"><header><button className="menu-btn" onClick={()=>setMenu(true)}><Menu/></button><div><small>MY WATER DISPENSER & CO.</small><h1>{bn?(labels[current.name]||current.name):current.name}</h1></div><div className="header-right"><button className="theme-toggle" onClick={()=>{const next=bn?"en":"bn";setLanguage(next);localStorage.setItem("mw-language",next)}}>{bn?"English":"বাংলা"}</button><button className="theme-toggle" onClick={()=>setTheme(v=>v==="dark"?"light":"dark")}>{theme==="dark"?"Light mode":"Dark mode"}</button><span className="user-email">{user.email}</span><button className="logout-btn" onClick={signOut}>Sign out</button></div></header><div className="content">{active==="dashboard"?<Dashboard/>:active==="members"?<MembersModule/>:active==="notifications"?<NotificationCenter user={user}/>:active==="settings"?<><LogoSettings role={profile?.role||"staff"} logoUrl={logoUrl} onSaved={setLogoUrl}/><AppIconSettings role={profile?.role||"staff"}/><EmployeeQrSettings role={profile?.role||"staff"}/><ManagementIdAppearanceSettings role={profile?.role||"staff"}/></>:active==="trash"?<TrashBox role={profile?.role||"staff"}/>:active==="manage"?<RecordManagement user={user}/>:active==="attendance"?(profile?.role==="technician"?<TechnicianAttendance user={user} profile={profile}/>:<AttendanceModule user={user} userRole={profile?.role||"staff"} logoUrl={logoUrl}/>):active==="detailedreports"?<DetailedReports user={user}/>:<DataModule key={active} def={current} user={user} userRole={profile?.role||"staff"} logoUrl={logoUrl}/>}</div><footer>My Water Dispenser & Co. · Cloud ERP · BDT</footer></main></div>
 }
 
 function LogoSettings({role,logoUrl,onSaved}:{role:string;logoUrl:string;onSaved:(url:string)=>void}){
@@ -189,6 +189,111 @@ function TrashBox({role}:{role:string}){
 }
 function RecordManagement({user}:{user:any}){const choices=modules.filter(m=>m.table&&m.id!=="employees");const [target,setTarget]=useState(choices[0]?.id||"employees");return <><section className="module-landing"><div className="module-landing-copy"><div className="module-icon"><Settings size={25}/></div><div><span className="landing-kicker">MY WATER ERP / ADMINISTRATION</span><h2>Record Management</h2><p>Open a module workspace to review and edit its records. Deletion remains in Trash Box workflows.</p></div></div><div className="landing-metrics"><div><b>{choices.length}</b><span>Managed modules</span></div><div><b>Separate workspace</b><span>Not in reports</span></div></div></section><div className="panel wide-panel"><div className="panel-head"><h3>Select module to manage</h3></div><div className="management-grid">{choices.map(m=>{const I=m.icon;return <button key={m.id} className="management-card" onClick={()=>window.dispatchEvent(new CustomEvent("erp:navigate",{detail:m.id}))}><I size={20}/><b>{m.name}</b><small>{m.desc}</small><span>Open workspace →</span></button>})}</div></div></>}
 
+
+function TechnicianAttendance({user,profile}:{user:any;profile:any}){
+ const [employee,setEmployee]=useState<any>(null),[requests,setRequests]=useState<any[]>([]);
+ const [note,setNote]=useState(""),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false);
+ const [error,setError]=useState(""),[notice,setNotice]=useState(""),[location,setLocation]=useState<any>(null);
+ const localDate=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+ const localTime=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+ const load=useCallback(async()=>{
+  setLoading(true);setError("");
+  const [employeeResult,requestResult]=await Promise.all([
+   supabase!.from("employees").select("id,full_name,employee_code,job_title").ilike("full_name",String(profile?.full_name||"")).eq("employment_status","active").is("deleted_at",null).limit(2),
+   supabase!.from("attendance_requests").select("*").eq("submitted_by",user.id).order("submitted_at",{ascending:false}).limit(20)
+  ]);
+  if(employeeResult.error)setError(employeeResult.error.message);
+  else if((employeeResult.data||[]).length===1)setEmployee(employeeResult.data![0]);
+  else if((employeeResult.data||[]).length===0)setError("আপনার ERP Profile-এর Full Name-এর সঙ্গে মিলে এমন Active Employee পাওয়া যায়নি। Admin-কে Profile ও Employee Name একই করতে বলুন।");
+  else setError("একই নামে একাধিক Employee পাওয়া গেছে। Admin-কে Employee Name আলাদা করে ঠিক করতে বলুন।");
+  if(requestResult.error)setError(v=>v?v+" · "+requestResult.error!.message:requestResult.error!.message);
+  else setRequests(requestResult.data||[]);
+  setLoading(false);
+ },[profile?.full_name,user.id]);
+ useEffect(()=>{load()},[load]);
+ const todayRequest=requests.find(r=>r.attendance_date===localDate());
+ const captureLocation=()=>new Promise<any>(resolve=>{
+  if(!navigator.geolocation){resolve(null);return;}
+  navigator.geolocation.getCurrentPosition(
+   p=>resolve({latitude:p.coords.latitude,longitude:p.coords.longitude,location_accuracy_m:p.coords.accuracy}),
+   ()=>resolve(null),
+   {enableHighAccuracy:true,timeout:12000,maximumAge:0}
+  );
+ });
+ const submit=async()=>{
+  if(!employee||saving||todayRequest)return;
+  setSaving(true);setError("");setNotice("");
+  const gps=await captureLocation();
+  setLocation(gps);
+  const payload={employee_id:employee.id,employee_name:employee.full_name,submitted_by:user.id,attendance_date:localDate(),check_in:localTime(),note:note.trim()||null,latitude:gps?.latitude??null,longitude:gps?.longitude??null,location_accuracy_m:gps?.location_accuracy_m??null,status:"pending"};
+  const {error}=await supabase!.from("attendance_requests").insert(payload);
+  if(error)setError(error.code==="23505"?"আজকের জন্য আপনার Attendance Request আগেই জমা হয়েছে।":error.message);
+  else{setNotice("Attendance request জমা হয়েছে। Admin/Owner Approve করলে Attendance Register-এ যুক্ত হবে।");setNote("");await load();}
+  setSaving(false);
+ };
+ return <div className="field-attendance-page">
+  <section className="field-attendance-card">
+   <span className="field-attendance-kicker">MY WATER ERP / FIELD TEAM</span>
+   <h2>Online Attendance</h2>
+   <p>নিজ এলাকা থেকে Duty শুরু করার সময় Attendance জমা দিন। Approval না হওয়া পর্যন্ত এটি Attendance Register-এ যোগ হবে না।</p>
+   {loading?<p className="muted">আপনার Employee Profile যাচাই হচ্ছে…</p>:employee&&<div className="field-employee-chip"><span className="field-employee-avatar">{String(employee.full_name||"T").split(" ").map((x:string)=>x[0]).slice(0,2).join("").toUpperCase()}</span><span><b>{employee.full_name}</b><small>{employee.job_title||"Technician"} · {employee.employee_code||"Employee"}</small></span><span className="field-verified">Verified</span></div>}
+   <div className="field-attendance-clock"><div><small>আজকের তারিখ</small><b>{new Date().toLocaleDateString("en-BD",{day:"2-digit",month:"long",year:"numeric"})}</b></div><div><small>Current time</small><b>{new Date().toLocaleTimeString("en-BD",{hour:"2-digit",minute:"2-digit"})}</b></div></div>
+   <label className="field-note-label">Note <span>(কোথায় যাচ্ছেন / কী কাজে যাচ্ছেন)</span><textarea rows={3} value={note} onChange={e=>setNote(e.target.value)} placeholder="যেমন: কুমিল্লা কাস্টমার সার্ভিস / চট্টগ্রাম সাইট ভিজিট"/></label>
+   {todayRequest?<div className={"field-request-status status-"+todayRequest.status}><b>{todayRequest.status==="pending"?"Pending Approval":todayRequest.status==="approved"?"Approved":"Rejected"}</b><span>{todayRequest.check_in?.slice(0,5)||"—"} · {todayRequest.note||"No note"}</span>{todayRequest.rejection_note&&<small>কারণ: {todayRequest.rejection_note}</small>}</div>:<button className="field-attendance-submit" disabled={!employee||saving||loading} onClick={submit}>{saving?"Submitting…":"Submit Online Attendance"}</button>}
+   {error&&<div className="auth-error">{error}</div>}{notice&&<div className="success-msg">{notice}</div>}
+   <small className="field-gps-hint">GPS permission দিলে Location-ও জমা হবে। GPS বন্ধ থাকলেও Note ও সময়সহ Attendance Request জমা দেওয়া যাবে।</small>
+  </section>
+  <section className="field-attendance-history"><div className="panel-head"><h3>My Attendance Requests</h3><button className="secondary-btn" onClick={load}>Refresh</button></div>{requests.length===0&&!loading?<p className="muted">এখনও কোনো Attendance Request নেই।</p>:requests.map(r=><div className="field-history-row" key={r.id}><div><b>{new Date(r.attendance_date+"T00:00:00").toLocaleDateString("en-BD",{day:"2-digit",month:"short",year:"numeric"})} · {r.check_in?.slice(0,5)||"—"}</b><small>{r.note||"No note"}</small></div><span className={"field-status-pill status-"+r.status}>{r.status}</span></div>)}</section>
+ </div>;
+}
+
+function FieldAttendanceApprovals({user,userRole}:{user:any;userRole:string}){
+ const [requests,setRequests]=useState<any[]>([]),[loading,setLoading]=useState(true),[busyId,setBusyId]=useState<string|null>(null);
+ const [error,setError]=useState(""),[notice,setNotice]=useState("");
+ const load=useCallback(async()=>{
+  setLoading(true);setError("");
+  const {data,error}=await supabase!.from("attendance_requests").select("*").eq("status","pending").order("submitted_at",{ascending:true}).limit(200);
+  if(error)setError(error.message);else setRequests(data||[]);
+  setLoading(false);
+ },[]);
+ useEffect(()=>{load()},[load]);
+ const approve=async(r:any)=>{
+  if(!["owner","admin"].includes(userRole))return;
+  setBusyId(r.id);setError("");setNotice("");
+  const {data:existing,error:readError}=await supabase!.from("attendance").select("id,status,check_in,notes").eq("employee_id",r.employee_id).eq("attendance_date",r.attendance_date).maybeSingle();
+  if(readError){setError(readError.message);setBusyId(null);return;}
+  const expectedNote=r.note||"Field duty attendance";
+  if(existing&&!(existing.status==="present"&&String(existing.check_in||"").slice(0,5)===String(r.check_in||"").slice(0,5)&&String(existing.notes||"")===expectedNote)){
+   setError(r.employee_name+"-এর "+r.attendance_date+" তারিখে Attendance আগে থেকেই আছে। Register-এর record যাচাই করে তারপর approve করুন।");setBusyId(null);return;
+  }
+  if(!existing){
+   const {error:insertError}=await supabase!.from("attendance").insert({employee_id:r.employee_id,attendance_date:r.attendance_date,status:"present",check_in:r.check_in,check_out:null,notes:expectedNote});
+   if(insertError){setError(insertError.message);setBusyId(null);return;}
+  }
+  const {error:updateError}=await supabase!.from("attendance_requests").update({status:"approved",reviewed_by:user.id,reviewed_at:new Date().toISOString(),rejection_note:null}).eq("id",r.id).eq("status","pending");
+  if(updateError)setError(updateError.message);else{setNotice(r.employee_name+"-এর Attendance Approve হয়েছে এবং Register-এ Entry হয়েছে।");await load();}
+  setBusyId(null);
+ };
+ const reject=async(r:any)=>{
+  if(!["owner","admin"].includes(userRole))return;
+  const reason=window.prompt("Reject করার কারণ লিখুন:");if(reason===null)return;
+  setBusyId(r.id);setError("");setNotice("");
+  const {error}=await supabase!.from("attendance_requests").update({status:"rejected",reviewed_by:user.id,reviewed_at:new Date().toISOString(),rejection_note:reason.trim()||"Rejected by Admin"}).eq("id",r.id).eq("status","pending");
+  if(error)setError(error.message);else{setNotice(r.employee_name+"-এর request reject করা হয়েছে।");await load();}
+  setBusyId(null);
+ };
+ if(!["owner","admin"].includes(userRole))return null;
+ return <section className="field-approval-panel">
+  <div className="panel-head"><div><h3>Field Attendance Approval</h3><p>Approve করলে existing Attendance Register-এ Present entry হবে।</p></div><span className="field-pending-count">{requests.length} Pending</span></div>
+  {error&&<div className="auth-error">{error}</div>}{notice&&<div className="success-msg">{notice}</div>}
+  {loading?<p className="muted">Loading pending requests…</p>:requests.length===0?<div className="field-approval-empty">কোনো Pending Attendance Request নেই।</div>:requests.map(r=><article className="field-approval-row" key={r.id}>
+   <div className="field-approval-main"><b>{r.employee_name}</b><small>{r.attendance_date} · Check-in {String(r.check_in||"").slice(0,5)}</small><p>{r.note||"No note provided"}</p>{r.latitude!=null&&r.longitude!=null?<a href={"https://maps.google.com/?q="+r.latitude+","+r.longitude} target="_blank" rel="noreferrer">View GPS Location · ±{Math.round(r.location_accuracy_m||0)}m</a>:<small>GPS location not available</small>}</div>
+   <div className="field-approval-actions"><button className="field-approve-btn" disabled={busyId===r.id} onClick={()=>approve(r)}>{busyId===r.id?"Please wait…":"Approve"}</button><button className="field-reject-btn" disabled={busyId===r.id} onClick={()=>reject(r)}>Reject</button></div>
+  </article>)}
+  <button className="secondary-btn field-refresh-btn" onClick={load}>Refresh requests</button>
+ </section>;
+}
+
 function AttendanceModule({user,userRole,logoUrl}:{user:any;userRole:string;logoUrl:string}){
  const dateKey=(d:Date)=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
  const shiftMonth=(d:Date,n:number)=>new Date(d.getFullYear(),d.getMonth()+n,1);
@@ -288,6 +393,7 @@ function AttendanceModule({user,userRole,logoUrl}:{user:any;userRole:string;logo
  },[printPersonId]);
  return <div className="attendance-page">
   <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Monthly attendance and work hours, organised by department.</p></div><div className="attendance-heading-actions"><button className="attendance-secondary" onClick={()=>setManageOpen(true)}><Settings size={15}/> Manage</button><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,month.getFullYear()===new Date().getFullYear()&&month.getMonth()===new Date().getMonth()?todayKey:monthStart)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div></div>
+  {(userRole==="owner"||userRole==="admin")&&<FieldAttendanceApprovals user={user} userRole={userRole}/>}
   {error&&<div className="auth-error attendance-error">{error}</div>}
   <div className="attendance-stats">
    <div className="attendance-stat featured"><small>Present days</small><strong>{presentMonth}</strong><em>this month</em></div>
