@@ -873,3 +873,78 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
   .attendance-seal-wrap>small{font-size:6px!important;color:#657784!important}
   .attendance-print-footer{margin:3mm 0 0!important;padding-top:1.5mm!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
 }
+
+/* Members directory refresh — light, open layout; no dark hero banner */
+.members-page{max-width:1180px!important;padding:10px 0 44px!important;color:#061b2e!important}
+.members-page .members-heading{align-items:center!important;margin-bottom:28px!important;gap:20px!important}
+.members-eyebrow{display:block;color:#8796a5;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.members-page .members-heading h2{font-size:32px!important;font-weight:650!important;letter-spacing:-.035em!important;margin:0 0 6px!important;color:#061b2e!important}
+.members-page .members-heading p{font-size:13.5px!important;color:#6b7b89!important;margin:0!important}
+.members-page .members-tools{gap:9px!important}
+.members-page .members-search{height:42px!important;min-width:245px!important;border:1px solid #e2e8ee!important;border-radius:12px!important;background:#fff!important;padding:0 13px!important;color:#93a1ae!important}
+.members-page .members-search input{font-size:12.5px!important;color:#203247!important}
+.members-page .members-add-btn,.members-page .members-manage-btn{height:42px!important;border-radius:12px!important;padding:0 16px!important;font-size:12.5px!important;font-weight:650!important}
+.members-page .members-add-btn{background:#087bb1!important;border:1px solid #087bb1!important;color:#fff!important}
+.members-page .members-add-btn:hover{background:#066b9b!important}
+.members-page .members-manage-btn{background:#fff!important;border:1px solid #dfe6ec!important;color:#34495a!important}
+.members-page .members-summary{grid-template-columns:repeat(4,minmax(0,1fr))!important;border:1px solid #e5ebf0!important;border-radius:16px!important;background:#fff!important;margin-bottom:24px!important}
+.members-page .members-summary>div{min-height:96px!important;padding:20px 24px!important;border-right:1px solid #e9eef2!important;gap:10px!important;background:#fff!important}
+.members-page .members-summary>div:first-child{background:#f0f8fc!important}
+.members-page .members-summary>div:last-child{border-right:0!important}
+.members-page .members-summary span{font-size:11px!important;color:#758493!important}
+.members-page .members-summary strong{font-size:27px!important;font-weight:650!important;color:#122b40!important}
+.members-page .members-summary .members-total strong,.members-page .members-summary>div:first-child strong{color:#0876a5!important}
+.members-filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 30px}
+.members-filter{display:inline-flex;gap:4px;padding:4px;border:1px solid #e1e7ed;border-radius:999px;background:#fff}
+.members-filter button{border:0;background:transparent;padding:7px 16px;border-radius:999px;color:#637487;font-size:12px;font-weight:600;cursor:pointer}
+.members-filter button[aria-pressed=true]{background:#102b40;color:#fff}
+.members-filter-hint{font-size:11.5px;color:#99a5b0}
+.members-page .members-group{margin:0 0 38px!important}
+.members-page .members-group-heading{align-items:baseline!important;gap:10px!important;margin-bottom:15px!important}
+.members-page .members-group-heading h3{font-size:18px!important;font-weight:650!important;color:#10283c!important;margin:0!important}
+.members-page .members-group-heading span{font-size:11.5px!important;color:#98a5b1!important}
+.members-page .members-grid{display:grid!important;gap:14px!important}
+.members-page .management-grid{grid-template-columns:minmax(0,1fr)!important}
+.members-page .employee-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.members-page .member-card{min-height:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:20px!important;padding:20px 23px!important;border:1px solid #e1e7ed!important;border-radius:17px!important;background:#fff!important;box-shadow:0 2px 8px rgba(18,43,64,.025)!important;color:#10283c!important}
+.members-page .member-card:hover,.members-page .member-card:focus-visible{border-color:#a8c7d9!important;box-shadow:0 9px 24px rgba(18,43,64,.07)!important;transform:translateY(-1px)!important}
+.members-page .member-card-top{position:relative!important;display:block!important;flex:none!important;margin:0!important}
+.members-page .member-avatar{width:70px!important;height:70px!important;border-radius:50%!important;background:#eaf5fb!important;color:#0874a5!important;font-size:19px!important;font-weight:650!important;box-shadow:inset 0 0 0 3px #f4f9fc!important}
+.members-page .member-card-compact .member-avatar{width:54px!important;height:54px!important;font-size:15px!important;box-shadow:none!important}
+.members-page .member-card-body{min-width:0!important;flex:1!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+.members-page .member-card-info{min-width:0!important;display:flex!important;flex-direction:column!important;gap:2px!important;margin:0!important}
+.members-page .member-card-info b{font-size:16px!important;font-weight:650!important;color:#10283c!important;line-height:1.3!important}
+.members-page .member-card-compact .member-card-info b{font-size:14px!important}
+.members-page .member-card-info small{font-size:12px!important;color:#687b8b!important}
+.members-page .member-card-badges{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+.members-page .member-mini-badge{display:inline-flex!important;align-items:center!important;min-height:23px!important;padding:4px 9px!important;border-radius:999px!important;background:#f1f5f8!important;color:#647687!important;font-size:9.5px!important;font-weight:700!important;letter-spacing:.045em!important;text-transform:uppercase!important}
+.members-page .member-mini-badge.active{background:#e8f6ef!important;color:#1d8a5b!important}
+.members-page .member-mini-badge.inactive{background:#fbf3e4!important;color:#a76b19!important}
+.members-page .member-mini-badge.neutral{background:#f3f6f8!important;color:#758493!important}
+.members-page .member-status-dot{position:absolute!important;right:2px!important;bottom:3px!important;width:13px!important;height:13px!important;border-radius:50%!important;border:2px solid #fff!important;background:#1d8a5b!important}
+.members-page .member-status-dot.off{background:#b4bec8!important}
+.members-page .member-photo{object-fit:cover!important}
+.members-page .management-member-card{background:#fff!important;border-color:#e1e7ed!important;box-shadow:0 2px 8px rgba(18,43,64,.025)!important}
+.members-page .management-member-card .member-avatar{background:#eaf5fb!important;color:#0874a5!important}
+.members-page .members-empty{min-height:130px!important;border:1px dashed #dce5ec!important;background:#fff!important;border-radius:16px!important}
+@media(max-width:760px){
+ .members-page .members-heading{align-items:stretch!important;flex-direction:column!important;margin-bottom:22px!important}
+ .members-page .members-heading h2{font-size:28px!important}
+ .members-page .members-tools{width:100%!important;flex-wrap:wrap!important}
+ .members-page .members-search{min-width:0!important;flex:1 1 190px!important}
+ .members-page .members-add-btn,.members-page .members-manage-btn{padding:0 12px!important}
+ .members-page .members-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-bottom:20px!important}
+ .members-page .members-summary>div{min-height:82px!important;padding:15px 17px!important;border-bottom:1px solid #e9eef2!important}
+ .members-page .members-summary>div:nth-child(2){border-right:0!important}
+ .members-page .members-summary>div:nth-child(3),.members-page .members-summary>div:nth-child(4){border-bottom:0!important}
+ .members-page .employee-grid{grid-template-columns:minmax(0,1fr)!important}
+ .members-page .members-group{margin-bottom:30px!important}
+}
+@media(max-width:420px){
+ .members-page .member-card{gap:13px!important;padding:16px!important}
+ .members-page .member-avatar{width:58px!important;height:58px!important}
+ .members-page .member-card-compact .member-avatar{width:48px!important;height:48px!important}
+ .members-page .member-card-info b{font-size:14px!important}
+ .members-page .member-card-badges{gap:5px!important}
+ .members-page .member-mini-badge{font-size:8.5px!important;padding:4px 7px!important}
+}
