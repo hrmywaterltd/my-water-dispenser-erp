@@ -584,6 +584,6 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .management-form-grid>label{min-width:0}
 .management-form-grid>label input,.management-form-grid>label textarea{box-sizing:border-box;min-width:0;width:100%}
 
-/* Keep every member ID profile name on a single line. */
-.employee-id-heading{min-width:0;}
-.employee-id-heading h2{display:block;max-width:100%;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;}
+/* Fit the complete member name on one line by reducing font size as needed. */
+.employee-id-heading{min-width:0;container-type:inline-size;}
+.employee-id-heading h2{display:block;width:100%;max-width:100%;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(9px,calc(180cqw / var(--id-name-length, 20)),20px)!important;letter-spacing:-.035em!important;line-height:1.12!important;}
