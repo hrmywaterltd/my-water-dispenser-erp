@@ -1002,3 +1002,52 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .field-refresh-btn{margin-top:13px}
 @media(max-width:850px){.field-attendance-page{grid-template-columns:1fr}.field-attendance-card,.field-attendance-history,.field-approval-panel{padding:17px}}
 @media(max-width:520px){.field-approval-row{align-items:flex-start;flex-direction:column}.field-approval-actions{width:100%}.field-approval-actions button{flex:1}.field-attendance-clock b{font-size:13px}}
+
+/* Technician-only report register */
+.technician-register-panel{border:1px solid #e1eaf0;border-radius:18px;padding:22px;background:var(--panel,#fff)}
+.technician-register-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.technician-register-head h3{margin:0;color:var(--text,#17324d)}
+.technician-register-head p{margin:5px 0 0;color:var(--muted,#73869a);font-size:13px}
+.technician-register-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.technician-register-tools input{padding:9px 11px;border:1px solid var(--border,#dce6ed);border-radius:9px;background:var(--surface,#fff);color:var(--text,#17324d)}
+.technician-register-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.technician-register-stat{border:1px solid var(--border,#e3ebf1);border-radius:13px;padding:13px;background:var(--surface,#f8fafc)}
+.technician-register-stat small{display:block;color:var(--muted,#718397);font-size:11px}
+.technician-register-stat b{display:block;font-size:23px;margin-top:5px;color:var(--text,#17324d)}
+.technician-register-body{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:14px;margin-top:16px}
+.technician-register-side{display:grid;align-content:start;gap:9px}
+.technician-register-side button{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border,#e2eaf0);background:var(--surface,#fff);border-radius:11px;padding:13px;font-weight:800;color:var(--text,#17324d);cursor:pointer}
+.technician-register-side button.selected{border-color:#0b86c6;background:#eaf5ff;color:#0875b4}
+.technician-register-side small{border-radius:99px;background:#edf2f6;padding:3px 8px}
+.technician-register-side button.selected small{background:#d3eaff}
+.technician-register-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border:1px solid var(--border,#e2eaf0);border-radius:13px;padding:14px;margin:10px 0}
+.technician-report-main b{display:block}
+.technician-report-main small{display:block;color:var(--muted,#718397);font-size:12px;margin-top:4px}
+.technician-report-main p{margin:7px 0;color:var(--text,#354d60);font-size:13px;white-space:pre-wrap}
+.technician-rejection-note{color:#bd4239!important}
+.technician-register-actions{display:flex;gap:8px;flex-wrap:wrap}
+.technician-register-actions button{border:0;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}
+.technician-register-actions .approve{background:#e4f7ef;color:#087a5a}
+.technician-register-actions .reject{background:#fff0ee;color:#bd4239}
+.technician-register-status{display:inline-block;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;text-transform:capitalize;background:#fff4dc;color:#966400}
+.technician-register-status.approved{background:#e4f7ef;color:#087a5a}
+.technician-register-status.rejected{background:#fff0ee;color:#bd4239}
+.technician-monthly{border:1px solid var(--border,#e2eaf0);border-radius:12px;margin-top:16px;overflow:hidden}
+.technician-monthly h4{margin:0;padding:13px 15px;border-bottom:1px solid var(--border,#e2eaf0)}
+.technician-monthly-scroll{overflow:auto}
+.technician-monthly table,.technician-detail-table{width:100%;border-collapse:collapse;min-width:760px}
+.technician-monthly th,.technician-monthly td,.technician-detail-table th,.technician-detail-table td{padding:9px 10px;border-bottom:1px solid var(--border,#e8eef2);text-align:center;font-size:11px}
+.technician-monthly th:first-child,.technician-monthly td:first-child{text-align:left;position:sticky;left:0;background:var(--panel,#fff);z-index:1;min-width:165px}
+.technician-monthly th{background:var(--surface,#f7fafc);color:var(--muted,#718397)}
+.technician-r{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#e4f2ff;color:#087ac1;font-weight:900}
+.technician-nr{display:inline-grid;place-items:center;min-width:25px;height:23px;border-radius:7px;background:#f0f3f6;color:#8996a3;font-size:9px;font-weight:800}
+.technician-monthly-legend{padding:11px 13px;color:var(--muted,#718397);font-size:11px}
+.technician-detail-table{min-width:680px}
+.technician-detail-table th{text-align:left;background:var(--surface,#f7fafc);color:var(--muted,#718397)}
+.technician-print-heading{display:none}
+.tech-portal-avatar img{width:100%;height:100%;object-fit:cover}
+.tech-portal-company-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff}
+.tech-portal-install{margin-left:auto;padding:10px 13px;font-size:12px}
+@media(max-width:800px){.technician-register-body{grid-template-columns:1fr}.technician-register-side{grid-template-columns:repeat(3,minmax(0,1fr))}.technician-register-side button{padding:10px 8px;font-size:11px;display:grid;justify-items:center}.technician-register-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.technician-register-panel{padding:14px}.technician-register-row{display:block}.technician-register-actions{margin-top:10px}.technician-register-side{grid-template-columns:1fr 1fr 1fr}}
+@media print{body.print-technician-report *{visibility:hidden!important}body.print-technician-report .technician-register-panel,body.print-technician-report .technician-register-panel *{visibility:visible!important}body.print-technician-report .technician-register-panel{position:absolute;left:0;top:0;width:100%;border:0!important;box-shadow:none!important;padding:0!important}body.print-technician-report .technician-register-tools,body.print-technician-report .technician-register-side,body.print-technician-report .technician-register-actions{display:none!important}body.print-technician-report .technician-register-body{display:block!important}body.print-technician-report .technician-register-panel{background:#fff!important;color:#111!important}body.print-technician-report .technician-monthly{display:block!important;break-after:page}body.print-technician-report .technician-monthly table{min-width:0!important}body.print-technician-report .technician-monthly th:first-child,body.print-technician-report .technician-monthly td:first-child{position:static!important}.technician-print-heading{display:block!important;text-align:center;margin:10px 0}.technician-register-row{break-inside:avoid}.technician-register-panel .technician-register-status{color:#111!important;background:#fff!important;border:1px solid #bbb}}
