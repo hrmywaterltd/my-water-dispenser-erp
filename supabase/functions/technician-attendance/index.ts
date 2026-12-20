@@ -174,7 +174,6 @@ Deno.serve(async (req: Request) => {
         attendance_date: date, check_in: time, note: note || null, latitude, longitude,
         location_accuracy_m: accuracy, status: "pending",
       });
-      if (error?.code === "23505") return json({ error: "আজকের Attendance Request ইতিমধ্যে জমা হয়েছে।" }, 409);
       if (error) throw error;
       return json({ ok: true, message: "Attendance request জমা হয়েছে। Owner/Admin Approve করলে Register-এ যুক্ত হবে।" });
     }
