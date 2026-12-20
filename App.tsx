@@ -46,12 +46,11 @@ function App(){
 }
 function humanDate(value:any){if(!value)return "—";const d=new Date(String(value).slice(0,10)+"T00:00:00");if(Number.isNaN(d.getTime()))return String(value);const n=d.getDate(),suffix=n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th";return `${n}${suffix} ${d.toLocaleString("en",{month:"short"}).toUpperCase()}, ${d.getFullYear()}`}
 function PublicEmployeeProfile({employee,loading,error}:{employee:any;loading:boolean;error:string}){
- const [design,setDesign]=useState<any>({});
- useEffect(()=>{if(employee?.member_type!=="management"||!supabase)return;supabase.from("employee_qr_settings").select("management_visible_fields").eq("id",true).maybeSingle().then(({data})=>setDesign(data?.management_visible_fields||{}))},[employee?.member_type]);
+ const design=employee?.id_design||{};
  if(loading)return <div className="auth-screen"><div className="auth-card">Loading employee profile…</div></div>;
  if(error||!employee)return <div className="auth-screen"><div className="auth-card"><h1>Employee record unavailable</h1><p>This QR code is invalid or the record is not available.</p></div></div>;
  const isManagement=employee.member_type==="management";
- const managementRows=[["department","DEPARTMENT"],["job_title","DESIGNATION"],["phone","PHONE NUMBER"],["emergency_contact_number","CONTACT NUMBER"],["emergency_official_number","OFFICIAL CONTACT NUMBER"],["email","EMAIL"],["nid","NID"],["blood_group","BLOOD GROUP"],["address","ADDRESS"],["join_date","DATE"]];
+ const managementRows=[["department","DEPARTMENT"],["job_title","DESIGNATION"],["contact_number","CONTACT NUMBER"],["official_contact_number","OFFICIAL CONTACT NUMBER"],["email","EMAIL"],["nid","NID"],["blood_group","BLOOD GROUP"],["address","ADDRESS"],["join_date","DATE"]];
  const employeeRows=[["department","DEPARTMENT"],["join_date","JOINED"],...(employee.employment_status==="active"?[]:[["left_date","LEFT DATE"],["inactive_date","INACTIVE FROM"]]),["email","EMAIL"],["contact_number","CONTACT NUMBER"],["official_contact_number","OFFICIAL CONTACT NUMBER"],["blood_group","BLOOD GROUP"],["address","ADDRESS"],["nid","NATIONAL ID"],["salary","SALARY"]];
  const rows=(isManagement?managementRows:employeeRows).filter(([key])=>employee[key]!=null&&employee[key]!=="");
  const font=design.__font_family||"Inter",color=design.__font_color||"#183b56";
