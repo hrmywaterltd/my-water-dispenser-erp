@@ -817,11 +817,13 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 
 
 /* Premium single-page attendance print layout and stable time-field sizing */
-.attendance-time-fields{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;gap:12px}
-.attendance-time-fields label{min-width:0;width:100%}
-.attendance-time-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+.attendance-time-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;width:100%;min-width:0;gap:10px}
+.attendance-time-fields>label{display:flex;flex-direction:column;min-width:0;width:100%;gap:6px}
+.attendance-time-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:9px 6px;font-variant-numeric:tabular-nums}
 .attendance-form,.attendance-drawer{min-width:0}
-@media(max-width:380px){.attendance-time-fields{grid-template-columns:minmax(0,1fr)}}
+.attendance-form{width:100%}
+.attendance-form>*{min-width:0}
+.attendance-time-fields>*{min-width:0;max-width:100%}
 .attendance-print-brand{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
 .attendance-print-brand img{display:block;width:54px;height:54px;object-fit:contain;flex:none}
 .attendance-print-brand span{display:block;margin-bottom:4px;color:#0b7784;font-size:7px;font-weight:800;letter-spacing:.2em}
@@ -859,5 +861,15 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  .attendance-print-sheet th:nth-child(4),.attendance-print-sheet td:nth-child(4),.attendance-print-sheet th:nth-child(5),.attendance-print-sheet td:nth-child(5){width:12%!important}
  .attendance-print-sheet th:nth-child(6),.attendance-print-sheet td:nth-child(6){width:9%!important}
  .attendance-print-sheet th:nth-child(7),.attendance-print-sheet td:nth-child(7){width:19%!important}
- .attendance-print-footer{margin:7px 0 0!important;padding-top:4px!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
+ .attendance-print-authorization{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:24px!important;min-height:27mm!important;margin:5mm 2px 0!important;padding-top:3mm!important;border-top:1px solid #cbd5dc!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .attendance-authorized-sign{display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important;max-width:75mm!important;color:#243746!important}
+  .attendance-authorization-kicker{margin-bottom:11mm!important;color:#0b7784!important;font-size:6px!important;font-weight:800!important;letter-spacing:.12em!important}
+  .attendance-sign-line{width:100%!important;height:1px!important;border-top:1px solid #334b59!important}
+  .attendance-authorized-sign>b{margin-top:2mm!important;font-size:8px!important}
+  .attendance-authorized-sign>small{margin-top:1mm!important;color:#657784!important;font-size:6px!important}
+  .attendance-company-seal{display:flex!important;width:27mm!important;height:27mm!important;flex:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1mm!important;border:1.5px dashed #80939d!important;border-radius:50%!important;color:#647783!important;text-align:center!important}
+  .attendance-company-seal>span{font-size:5px!important;font-weight:800!important;letter-spacing:.12em!important}
+  .attendance-company-seal>b{font-size:8px!important;line-height:1.15!important;letter-spacing:.06em!important}
+  .attendance-company-seal>small{font-size:4px!important;letter-spacing:.03em!important}
+  .attendance-print-footer{margin:5mm 0 0!important;padding-top:2mm!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
 }
