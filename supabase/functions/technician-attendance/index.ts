@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
       if (!profile || !["owner", "admin"].includes(profile.role)) return json({ error: "Only Owner/Admin can set a Technician PIN." }, 403);
       const employeeId = String(body.employee_id || "");
       const pin = String(body.pin || "");
-      if (!/^[0-9a-f-]{36}$/i.test(employeeId) || !/^\d{4,8}$/.test(pin)) return json({ error: "Employee ID or PIN format is invalid." }, 400);
+      if (!/^[0-9a-f-]{36}$/i.test(employeeId) || pin.length < 4 || pin.length > 64) return json({ error: "Employee ID or PIN format is invalid." }, 400);
       const { data: employee } = await db.from("employees").select("id,job_title,employment_status,deleted_at").eq("id", employeeId).maybeSingle();
       if (!employee || employee.employment_status !== "active" || employee.deleted_at ||
           !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Active Technician employee not found." }, 404);
