@@ -31,11 +31,12 @@ const modules:ModuleDef[]=[
 const groups=["Overview","Accounts","Rental","People"];
 const money=(v:any)=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",maximumFractionDigits:0}).format(Number(v||0));
 function App(){
- const employeeId=new URLSearchParams(window.location.search).get("employee");\n const managementId=new URLSearchParams(window.location.search).get("management");
+ const employeeId=new URLSearchParams(window.location.search).get("employee");
+ const managementId=new URLSearchParams(window.location.search).get("management");
  const [publicEmployee,setPublicEmployee]=useState<any>(null),[publicLoading,setPublicLoading]=useState(Boolean(employeeId||managementId)),[publicError,setPublicError]=useState("");
  const [session,setSession]=useState<any>(null),[checking,setChecking]=useState(true);
  useEffect(()=>{if(!employeeId&&!managementId)return;let alive=true;(async()=>{const {data,error}=managementId?await supabase!.rpc("get_management_qr_profile",{p_management_id:managementId}):await supabase!.rpc("get_employee_qr_profile",{p_employee_id:employeeId});if(!alive)return;if(error)setPublicError(error.message);else setPublicEmployee(data);setPublicLoading(false)})();return()=>{alive=false}},[employeeId,managementId]);
- useEffect(()=>{if(employeeId||managementId)return;if(!supabase){setChecking(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setChecking(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[employeeId]);
+ useEffect(()=>{if(employeeId||managementId)return;if(!supabase){setChecking(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setChecking(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[employeeId,managementId]);
  const signOut=async()=>{await supabase?.auth.signOut()};
  if(employeeId||managementId)return <PublicEmployeeProfile employee={publicEmployee} loading={publicLoading} error={publicError}/>;
  if(checking)return <div className="auth-screen"><div className="auth-card">Checking secure session…</div></div>;
