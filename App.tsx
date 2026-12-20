@@ -239,7 +239,7 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
   e.preventDefault();if(userRole!=="owner"){setError("Only the ERP owner can add or edit attendance records.");return}
   setSaving(true);setError("");setNotice("");
   const timed=["present","late","half_day"].includes(form.status);
-  const payload={employee_id:form.employee_id,attendance_date:form.attendance_date,status:form.status,check_in:timed&&form.check_in?form.check_in:null,check_out:timed&&form.check_out?form.check_out:null,notes:form.notes||null};
+  const payload={employee_id:form.employee_id,attendance_date:form.attendance_date,status:form.status,check_in:timed&&form.check_in?form.check_in:null,check_out:timed&&form.check_out?form.check_out:null,notes:form.notes||null,deleted_at:null,deleted_by:null};
   const {error}=await supabase!.from("attendance").upsert(payload,{onConflict:"employee_id,attendance_date"});
   if(error)setError(error.message);
   else{setDrawer(false);await load();showToast(editing?"Attendance record updated":"Attendance record saved")}
