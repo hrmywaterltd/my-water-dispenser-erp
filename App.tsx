@@ -356,11 +356,12 @@ function AttendanceModule({user,userRole,logoUrl}:{user:any;userRole:string;logo
  const monthLabel=month.toLocaleString("en",{month:"long",year:"numeric"});
  const load=useCallback(async()=>{
   setLoading(true);setError("");
+  const canReviewTechnicians=["owner","admin"].includes(userRole);
   const [employees,attendance,techPeople,techReports]=await Promise.all([
    supabase!.from("employees").select("id,full_name,job_title,employee_code,employment_status,department,photo_path").is("deleted_at",null).order("department").order("full_name"),
    supabase!.from("attendance").select("*").is("deleted_at",null).gte("attendance_date",monthStart).lte("attendance_date",monthEnd).order("attendance_date").limit(5000),
-   supabase!.from("employees").select("id,full_name,job_title,employee_code,employment_status,department,photo_path").is("deleted_at",null).ilike("job_title","%technician%").order("department").order("full_name"),
-   supabase!.from("technician_attendance_requests").select("*").gte("attendance_date",monthStart).lte("attendance_date",monthEnd).order("attendance_date").order("check_in").limit(10000)
+   canReviewTechnicians?supabase!.from("employees").select("id,full_name,job_title,employee_code,employment_status,department,photo_path").is("deleted_at",null).ilike("job_title","%technician%").order("department").order("full_name"):Promise.resolve({data:[],error:null}),
+   canReviewTechnicians?supabase!.from("technician_attendance_requests").select("*").gte("attendance_date",monthStart).lte("attendance_date",monthEnd).order("attendance_date").order("check_in").limit(10000):Promise.resolve({data:[],error:null})
   ]);
   const employeeRows=(employees.data||[]).filter((person:any)=>!String(person.job_title||"").toLowerCase().includes("technician"));
   if(employees.error)setError(employees.error.message);else setPeople(employeeRows);
@@ -368,7 +369,7 @@ function AttendanceModule({user,userRole,logoUrl}:{user:any;userRole:string;logo
   if(techPeople.error)setError(v=>v?v+" · "+techPeople.error!.message:techPeople.error!.message);else setTechnicians(techPeople.data||[]);
   if(techReports.error)setError(v=>v?v+" · "+techReports.error!.message:techReports.error!.message);else setTechnicianReports(techReports.data||[]);
   setLoading(false);
- },[monthStart,monthEnd]);
+ },[monthStart,monthEnd,userRole]);
  useEffect(()=>{load()},[load]);
  useEffect(()=>{const refresh=()=>load();window.addEventListener("erp:technician-reports-updated",refresh);return()=>window.removeEventListener("erp:technician-reports-updated",refresh)},[load]);
  const minutes=(value:string)=>{if(!value)return 0;const parts=value.slice(0,5).split(":").map(Number);return parts[0]*60+(parts[1]||0)};
