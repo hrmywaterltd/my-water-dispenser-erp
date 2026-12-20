@@ -220,8 +220,8 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
  const query=search.trim().toLowerCase();
  let visiblePeople=people.filter(p=>[p.full_name,p.job_title,p.employee_code].some(v=>String(v||"").toLowerCase().includes(query)));
  if(filter!=="all")visiblePeople=visiblePeople.filter(p=>days.some(d=>{const status=(recordFor(p.id,dateKey(d))||{}).status;return filter==="present"?["present","late","half_day"].includes(status):status===filter}));
- const presentToday=people.filter(p=>["present","late","half_day"].includes((recordFor(p.id,todayKey)||{}).status)).length;
- const absentToday=people.filter(p=>(recordFor(p.id,todayKey)||{}).status==="absent").length;
+ const presentMonth=monthCounted.filter(r=>["present","late","half_day"].includes(r.status)).length;
+ const absentMonth=monthCounted.filter(r=>r.status==="absent").length;
  const monthCounted=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
  const worked=rows.reduce((sum,r)=>sum+hours(r),0);
  const attendanceRate=monthCounted.length?Math.round(monthCounted.filter(r=>["present","late","half_day"].includes(r.status)).length/monthCounted.length*100):0;
@@ -266,8 +266,8 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
   <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Monthly attendance and work hours, organised by employee.</p></div><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,todayKey)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div>
   {error&&<div className="auth-error attendance-error">{error}</div>}
   <div className="attendance-stats">
-   <div className="attendance-stat featured"><small>Present today</small><strong>{presentToday}</strong><em>of {people.length} employees</em></div>
-   <div className="attendance-stat"><small>Absent today</small><strong>{absentToday}</strong></div>
+   <div className="attendance-stat featured"><small>Present days</small><strong>{presentMonth}</strong><em>this month</em></div>
+   <div className="attendance-stat"><small>Absent days</small><strong>{absentMonth}</strong><em>this month</em></div>
    <div className="attendance-stat"><small>Hours this month</small><strong>{worked.toFixed(1)}<em>hrs</em></strong></div>
    <div className="attendance-stat"><small>Attendance rate</small><strong>{attendanceRate}%<em>this month</em></strong></div>
   </div>
