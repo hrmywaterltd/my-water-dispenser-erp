@@ -81,6 +81,18 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return json({ ok: true, portal_key: portalKey, message: "Technician personal attendance link created." });
     }
+    if (action === "portal_info") {
+      const portalKey = String(body.portal_key || "");
+      if (!/^[a-f0-9]{48}$/.test(portalKey)) return json({ error: "Invalid personal link." }, 400);
+      const { data: credential } = await db.from("technician_attendance_credentials")
+        .select("employee_id").eq("portal_key_hash", await sha256(portalKey)).maybeSingle();
+      if (!credential) return json({ error: "Personal link not found." }, 404);
+      const { data: employee } = await db.from("employees").select("id,full_name,job_title,employment_status,deleted_at")
+        .eq("id", credential.employee_id).maybeSingle();
+      if (!employee || employee.employment_status !== "active" || employee.deleted_at ||
+          !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Technician is inactive." }, 404);
+      return json({ employee: { full_name: employee.full_name } });
+    }
     if (action === "verify") {
       const portalKey = String(body.portal_key || "");
       const pin = String(body.pin || "");
