@@ -551,3 +551,35 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 .management-id-modal .employee-id-details small,.management-public-id .employee-id-details small{color:#078b88!important}
 .management-id-modal .employee-id-details b,.management-public-id .employee-id-details b{color:inherit!important}
 .management-id-modal .employee-id-qr{border:2px solid #11a6a0!important;background:#fff!important}
+
+
+/* Global font preference selected in Settings applies throughout the ERP UI. */
+:root{--mw-app-font:Inter,Arial,sans-serif}
+body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important}
+
+/* Board of Directors directory card: clean white profile look with a subtle teal accent. */
+.management-member-card{background:#fff!important;border:1px solid #c9dfe5!important;box-shadow:0 5px 18px rgba(20,65,82,.07)!important;color:#183b56!important}
+.management-member-card .member-avatar{background:#eaf5f6!important;color:#087f8c!important}
+.management-member-card .member-card-info b{color:#183b56!important}
+.management-member-card .member-card-info small,.management-member-card .member-card-footer span{color:#657b89!important}
+.management-member-card .member-card-footer{border-color:#e2edf0!important}
+.management-member-card .member-card-footer strong{color:#087f8c!important}
+.management-member-card[role=button]:hover,.management-member-card[role=button]:focus-visible{border-color:#55aeb4!important;box-shadow:0 10px 26px rgba(20,100,112,.14)!important}
+[data-theme="dark"] .management-member-card{background:var(--mw-surface)!important;border-color:#456273!important}
+[data-theme="dark"] .management-member-card .member-card-info b,[data-theme="dark"] .management-member-card .member-card-footer strong{color:var(--mw-ink)!important}
+
+/* Keep the clickable Board ID profile white, matching its original clean card design. */
+.management-id-modal .employee-id-card{background:#fff!important;border:1px solid #dce5ed!important;color:#183b56!important;box-shadow:0 12px 30px rgba(20,45,65,.09)!important}
+.management-id-modal .employee-id-brand{background:#fff!important;border-bottom:1px solid #e4edf1!important}
+.management-id-modal .employee-id-brand>span,.management-id-modal .employee-id-company span{color:#183b56!important}
+.management-id-modal .employee-id-company img{filter:none!important}
+.management-id-modal .employee-id-details{background:#fff!important;border-top:1px solid #e4edf1!important}
+.management-id-modal .employee-id-details small{color:#087f8c!important}
+.management-id-modal .employee-id-details b{color:#183b56!important}
+.management-id-modal .employee-id-photo{border:2px solid #d5e8eb!important;background:#f4f9fa!important}
+
+/* Employee status and conditional date controls must occupy normal, separate grid cells. */
+.management-form-grid .employee-status-field{grid-column:1/-1;min-width:0}
+.management-form-grid .employee-status-field select{display:block;width:100%;min-width:0;min-height:42px;height:42px;box-sizing:border-box;padding:9px 12px;border:1px solid var(--mw-line);border-radius:9px;background:var(--mw-surface);color:var(--mw-ink);font:inherit;line-height:1.3;appearance:auto}
+.management-form-grid>label{min-width:0}
+.management-form-grid>label input,.management-form-grid>label textarea{box-sizing:border-box;min-width:0;width:100%}
