@@ -587,3 +587,11 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 /* Fit the complete member name on one line by reducing font size as needed. */
 .employee-id-heading{min-width:0;container-type:inline-size;}
 .employee-id-heading h2{display:block;width:100%;max-width:100%;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(9px,calc(180cqw / var(--id-name-length, 20)),20px)!important;letter-spacing:-.035em!important;line-height:1.12!important;}
+
+
+/* Keep ID designation visually subordinate to the member name, even when the name scales down. */
+.employee-id-heading .employee-id-title{display:block;max-width:100%;font-size:clamp(7px,calc(75cqw / var(--id-name-length, 20)),9px)!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.manage-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.manage-delete-btn{border-color:#efcaca!important;color:#a52b2b!important;background:#fffafa!important}
+.manage-delete-btn:hover{background:#fff0f0!important}
+@media(max-width:680px){.manage-row-actions{width:100%}.manage-row-actions button{flex:1;justify-content:center}}
