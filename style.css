@@ -684,3 +684,54 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 @media(max-width:1050px){.attendance-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.attendance-stat:nth-child(2){border-right:0}.attendance-stat:nth-child(-n+2){border-bottom:1px solid var(--mw-line)}}
 @media(max-width:760px){.attendance-heading h2{font-size:26px}.attendance-toolbar{align-items:flex-start}.attendance-tools{width:100%;justify-content:flex-start}.attendance-search{flex:1;min-width:145px}}
 @media(max-width:520px){.attendance-stats{grid-template-columns:1fr}.attendance-stat{border-right:0;border-bottom:1px solid var(--mw-line)}.attendance-stat:last-child{border-bottom:0}.attendance-toolbar{padding:17px 14px}.attendance-tools{gap:7px}.attendance-search{order:3;flex-basis:100%}.attendance-week span{min-width:118px;font-size:10px}.attendance-foot{padding:13px 14px}.attendance-key{flex-wrap:wrap}.attendance-drawer{padding:38px 20px 22px}}
+
+
+/* Monthly attendance register */
+.attendance-month-table{min-width:2450px}
+.attendance-month-table th:first-child,.attendance-month-table td:first-child{position:sticky;left:0;z-index:2;background:var(--mw-surface)}
+.attendance-month-table th:first-child{z-index:4;background:var(--mw-bg)}
+.attendance-month-table th:not(:first-child):not(:last-child),.attendance-month-table td:not(:first-child):not(:last-child){min-width:68px;padding-left:3px;padding-right:3px}
+.attendance-month-table th:last-child,.attendance-month-table td:last-child{min-width:190px}
+.attendance-month-table th small{font-size:13px}
+.attendance-month-table th span{display:block;margin-top:2px;font-size:8px;font-weight:600;letter-spacing:0;text-transform:none}
+.attendance-day-entry{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.attendance-day-entry>small{font-size:8px;color:var(--mw-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.attendance-day-entry .attendance-cell-tag{min-width:26px;padding:3px 6px;font-size:8px}
+.attendance-day-entry .attendance-cell-tag.status-present{background:#e5f5ec;color:#18744a}
+.attendance-day-entry .attendance-cell-tag.status-absent{background:#fbe9e9;color:#bd3b3b}
+.attendance-day-entry .attendance-cell-tag.status-late{background:#fff3dc;color:#9a650d}
+.attendance-day-entry .attendance-cell-tag.status-leave,.attendance-day-entry .attendance-cell-tag.status-half_day{background:#eaf1fb;color:#42669a}
+.attendance-day-actions{display:flex;align-items:center;justify-content:center;gap:4px}
+.attendance-day-actions button,.attendance-add-day{display:grid;place-items:center;width:23px;height:22px;padding:0;border:1px solid var(--mw-line);border-radius:6px;background:var(--mw-surface);color:var(--mw-muted);cursor:pointer}
+.attendance-day-actions button:hover,.attendance-add-day:hover{border-color:#4d9bb2;color:#176b87}
+.attendance-day-actions button.delete{border-color:#f1cccc;color:#bd3b3b}
+.attendance-day-actions button:disabled,.attendance-add-day:disabled{opacity:.35;cursor:not-allowed}
+.attendance-add-day{width:27px;height:27px;border-style:dashed}
+.attendance-month-total{vertical-align:middle}
+.attendance-print-button{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;padding:6px 9px;border:1px solid var(--mw-line);border-radius:999px;background:var(--mw-surface);color:var(--mw-ink);font:inherit;font-size:9px;font-weight:700;white-space:nowrap;cursor:pointer}
+.attendance-print-button:hover{border-color:#4d9bb2;color:#176b87}
+.attendance-print-sheet{display:none}
+[data-theme="dark"] .attendance-month-table th:first-child{background:var(--mw-bg)}
+[data-theme="dark"] .attendance-month-table td:first-child{background:var(--mw-surface)}
+[data-theme="dark"] .attendance-day-entry .attendance-cell-tag.status-present{background:#173d32;color:#8bd6ad}
+[data-theme="dark"] .attendance-day-entry .attendance-cell-tag.status-absent{background:#482725;color:#ffc0b8}
+[data-theme="dark"] .attendance-day-entry .attendance-cell-tag.status-late{background:#4a3a1c;color:#f5d28a}
+[data-theme="dark"] .attendance-day-entry .attendance-cell-tag.status-leave,[data-theme="dark"] .attendance-day-entry .attendance-cell-tag.status-half_day{background:#243a59;color:#b9d2f4}
+@media(max-width:760px){.attendance-month-table{min-width:2250px}.attendance-month-table th:first-child,.attendance-month-table td:first-child{min-width:205px}.attendance-month-total{min-width:180px}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body *{visibility:hidden!important}
+ .attendance-print-sheet,.attendance-print-sheet *{visibility:visible!important}
+ .attendance-print-sheet{display:block!important;position:absolute!important;inset:0!important;width:100%!important;padding:0!important;background:#fff!important;color:#111!important;font-family:Arial,sans-serif!important}
+ .attendance-print-header{text-align:center;margin-bottom:18px}
+ .attendance-print-header h1{font-size:18px;margin:0 0 5px}
+ .attendance-print-header h2{font-size:16px;margin:0 0 4px}
+ .attendance-print-header p{font-size:12px;margin:0}
+ .attendance-print-person{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #bbb}
+ .attendance-print-person b{font-size:14px}
+ .attendance-print-person span{font-size:11px}
+ .attendance-print-summary{display:flex;gap:28px;padding:12px 0;font-size:11px}
+ .attendance-print-sheet table{width:100%;min-width:0;border-collapse:collapse;font-size:9px}
+ .attendance-print-sheet th,.attendance-print-sheet td{border:1px solid #bbb;padding:6px 5px;text-align:left;color:#111;background:#fff}
+ .attendance-print-footer{margin-top:15px;text-align:right;font-size:8px;color:#555}
+}
