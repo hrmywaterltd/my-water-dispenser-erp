@@ -263,7 +263,7 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
   return()=>{window.clearTimeout(timer);window.removeEventListener("afterprint",finish)};
  },[printPersonId]);
  return <div className="attendance-page">
-  <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Monthly attendance and work hours, organised by employee.</p></div><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,todayKey)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div>
+  <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Monthly attendance and work hours, organised by employee.</p></div><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,month.getFullYear()===new Date().getFullYear()&&month.getMonth()===new Date().getMonth()?todayKey:monthStart)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div>
   {error&&<div className="auth-error attendance-error">{error}</div>}
   <div className="attendance-stats">
    <div className="attendance-stat featured"><small>Present days</small><strong>{presentMonth}</strong><em>this month</em></div>
