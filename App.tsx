@@ -220,9 +220,9 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
  const query=search.trim().toLowerCase();
  let visiblePeople=people.filter(p=>[p.full_name,p.job_title,p.employee_code].some(v=>String(v||"").toLowerCase().includes(query)));
  if(filter!=="all")visiblePeople=visiblePeople.filter(p=>days.some(d=>{const status=(recordFor(p.id,dateKey(d))||{}).status;return filter==="present"?["present","late","half_day"].includes(status):status===filter}));
+ const monthCounted=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
  const presentMonth=monthCounted.filter(r=>["present","late","half_day"].includes(r.status)).length;
  const absentMonth=monthCounted.filter(r=>r.status==="absent").length;
- const monthCounted=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
  const worked=rows.reduce((sum,r)=>sum+hours(r),0);
  const attendanceRate=monthCounted.length?Math.round(monthCounted.filter(r=>["present","late","half_day"].includes(r.status)).length/monthCounted.length*100):0;
  const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(""),2300)};
