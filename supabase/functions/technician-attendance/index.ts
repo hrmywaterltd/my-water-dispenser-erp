@@ -71,7 +71,9 @@ Deno.serve(async (req: Request) => {
           !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Active Technician employee not found." }, 404);
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const pinHash = await hashPin(pin, hex(salt));
-      const portalKey = hex(crypto.getRandomValues(new Uint8Array(24)));
+      const { data: existingCredential, error: existingCredentialError } = await db.from("technician_attendance_credentials").select("portal_key").eq("employee_id", employeeId).maybeSingle();
+      if (existingCredentialError) throw existingCredentialError;
+      const portalKey = existingCredential?.portal_key || hex(crypto.getRandomValues(new Uint8Array(24)));
       const portalKeyHash = await sha256(portalKey);
       const { error } = await db.from("technician_attendance_credentials").upsert({
         employee_id: employeeId, pin_hash: pinHash, pin_salt: hex(salt), portal_key_hash: portalKeyHash, portal_key: portalKey,
@@ -157,7 +159,7 @@ Deno.serve(async (req: Request) => {
       if (!employee) return json({ error: "Session expired. Please sign in again with your personal link and password." }, 401);
       if (action === "history") {
         const { data, error } = await db.from("technician_attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
-          .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(30);
+          .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(1000);
         if (error) throw error;
         return json({ employee, requests: data || [] });
       }
