@@ -453,3 +453,5 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 [data-theme="dark"] .member-card-info small,[data-theme="dark"] .member-card-footer span{color:var(--mw-muted)}
 [data-theme="dark"] .member-card-footer{border-color:var(--mw-line)}
 .attendance-status{border-radius:999px!important;padding:5px 11px!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;line-height:1.2;font-weight:700}
+
+.member-id-link{cursor:pointer;text-decoration:underline;text-decoration-color:#a8bdcc;text-underline-offset:3px}.member-id-link:hover{color:#0875a8}
