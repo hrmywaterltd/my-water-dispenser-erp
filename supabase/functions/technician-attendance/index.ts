@@ -42,7 +42,7 @@ async function employeeForSession(token: string) {
     .select("employee_id,session_expires_at").eq("session_hash", digest).maybeSingle();
   if (!credential || !credential.session_expires_at || new Date(credential.session_expires_at).getTime() <= Date.now()) return null;
   const { data: employee } = await db.from("employees")
-    .select("id,full_name,employee_code,job_title,employment_status,deleted_at")
+    .select("id,full_name,employee_code,job_title,employment_status,deleted_at,photo_path")
     .eq("id", credential.employee_id).maybeSingle();
   if (!employee || employee.employment_status !== "active" || employee.deleted_at ||
       !String(employee.job_title || "").toLowerCase().includes("technician")) return null;
@@ -85,7 +85,7 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "get_link") {
       const authHeader = req.headers.get("Authorization") || "";
-      const accessToken = authHeader.replace(/^Bearer\\s+/i, "");
+      const accessToken = authHeader.replace(/^Bearer\s+/i, "");
       if (!accessToken) return json({ error: "Admin sign-in required." }, 401);
       const authClient = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
       const { data: authData, error: authError } = await authClient.auth.getUser(accessToken);
@@ -112,11 +112,11 @@ Deno.serve(async (req: Request) => {
       const { data: credential } = await db.from("technician_attendance_credentials")
         .select("employee_id").eq("portal_key_hash", await sha256(portalKey)).maybeSingle();
       if (!credential) return json({ error: "Personal link not found." }, 404);
-      const { data: employee } = await db.from("employees").select("id,full_name,job_title,employment_status,deleted_at")
+      const { data: employee } = await db.from("employees").select("id,full_name,job_title,employment_status,deleted_at,photo_path")
         .eq("id", credential.employee_id).maybeSingle();
       if (!employee || employee.employment_status !== "active" || employee.deleted_at ||
           !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Technician is inactive." }, 404);
-      return json({ employee: { full_name: employee.full_name } });
+      return json({ employee: { full_name: employee.full_name, photo_path: employee.photo_path || null } });
     }
     if (action === "verify") {
       const portalKey = String(body.portal_key || "");
