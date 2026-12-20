@@ -814,3 +814,50 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  .attendance-manage-record{align-items:flex-start;flex-direction:column}
  .attendance-manage-record>div{width:100%}.attendance-manage-record button{flex:1;justify-content:center}
 }
+
+
+/* Premium single-page attendance print layout and stable time-field sizing */
+.attendance-time-fields{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;gap:12px}
+.attendance-time-fields label{min-width:0;width:100%}
+.attendance-time-fields input{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+.attendance-form,.attendance-drawer{min-width:0}
+@media(max-width:380px){.attendance-time-fields{grid-template-columns:minmax(0,1fr)}}
+.attendance-print-brand{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.attendance-print-brand img{display:block;width:54px;height:54px;object-fit:contain;flex:none}
+.attendance-print-brand span{display:block;margin-bottom:4px;color:#0b7784;font-size:7px;font-weight:800;letter-spacing:.2em}
+.attendance-print-brand h1{margin:0;color:#102c40;font-size:19px;font-weight:800;letter-spacing:.055em}
+.attendance-print-title{margin-top:10px;padding:8px 0;border-top:2px solid #0b7784;border-bottom:1px solid #cbd5dc;text-align:center}
+.attendance-print-title h2{margin:0 0 3px;color:#102c40;font-size:14px;font-weight:700}
+.attendance-print-title p{margin:0;color:#536574;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+@media print{
+ @page{size:A4 portrait;margin:7mm 8mm}
+ html,body{width:100%!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ body *{visibility:hidden!important}
+ .attendance-print-sheet,.attendance-print-sheet *{visibility:visible!important}
+ .attendance-print-sheet{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:0!important;margin:0!important;background:#fff!important;color:#172b3a!important;font-family:Arial,Helvetica,sans-serif!important}
+ .attendance-print-header{margin:0 0 7px!important;padding:0 0 5px!important}
+ .attendance-print-brand img{width:46px!important;height:46px!important}
+ .attendance-print-brand span{font-size:6px!important;letter-spacing:.18em!important}
+ .attendance-print-brand h1{font-size:16px!important;letter-spacing:.04em!important}
+ .attendance-print-title{margin-top:7px!important;padding:5px 0!important}
+ .attendance-print-title h2{font-size:11px!important}
+ .attendance-print-title p{font-size:7px!important}
+ .attendance-print-person{padding:6px 2px!important;border-bottom:1px solid #9aaab4!important}
+ .attendance-print-person b{font-size:10px!important;color:#102c40!important}
+ .attendance-print-person span{font-size:7px!important;color:#536574!important}
+ .attendance-print-summary{display:flex!important;justify-content:space-between!important;gap:8px!important;padding:7px 2px!important;font-size:8px!important;color:#344b5a!important}
+ .attendance-print-summary span{white-space:nowrap!important}
+ .attendance-print-summary b{color:#0b7784!important}
+ .attendance-print-sheet table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important;font-size:7px!important;page-break-inside:avoid!important}
+ .attendance-print-sheet thead{display:table-header-group!important}
+ .attendance-print-sheet tr{height:5.5mm!important;page-break-inside:avoid!important;break-inside:avoid!important}
+ .attendance-print-sheet th,.attendance-print-sheet td{height:5.5mm!important;box-sizing:border-box!important;padding:2px 4px!important;border:1px solid #cbd5dc!important;text-align:left!important;vertical-align:middle!important;color:#243746!important;background:#fff!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ .attendance-print-sheet th{height:6mm!important;background:#edf4f6!important;color:#123b4b!important;font-size:6.5px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important}
+ .attendance-print-sheet th:nth-child(1),.attendance-print-sheet td:nth-child(1){width:17%!important}
+ .attendance-print-sheet th:nth-child(2),.attendance-print-sheet td:nth-child(2){width:15%!important}
+ .attendance-print-sheet th:nth-child(3),.attendance-print-sheet td:nth-child(3){width:16%!important}
+ .attendance-print-sheet th:nth-child(4),.attendance-print-sheet td:nth-child(4),.attendance-print-sheet th:nth-child(5),.attendance-print-sheet td:nth-child(5){width:12%!important}
+ .attendance-print-sheet th:nth-child(6),.attendance-print-sheet td:nth-child(6){width:9%!important}
+ .attendance-print-sheet th:nth-child(7),.attendance-print-sheet td:nth-child(7){width:19%!important}
+ .attendance-print-footer{margin:7px 0 0!important;padding-top:4px!important;border-top:1px solid #d8e0e5!important;text-align:right!important;font-size:6px!important;color:#6b7b86!important}
+}
