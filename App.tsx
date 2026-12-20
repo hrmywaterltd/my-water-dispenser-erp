@@ -33,7 +33,7 @@ const money=(v:any)=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"B
 function App(){
  const employeeId=new URLSearchParams(window.location.search).get("employee");
  const managementId=new URLSearchParams(window.location.search).get("management");
- const technicianPortal=new URLSearchParams(window.location.search).get("technician")==="1";
+ const technicianPortal=new URLSearchParams(window.location.search).has("technician");
  const [publicEmployee,setPublicEmployee]=useState<any>(null),[publicLoading,setPublicLoading]=useState(Boolean(employeeId||managementId)),[publicError,setPublicError]=useState("");
  const [session,setSession]=useState<any>(null),[checking,setChecking]=useState(true);
  useEffect(()=>{if(!employeeId&&!managementId)return;let alive=true;(async()=>{const {data,error}=managementId?await supabase!.rpc("get_management_qr_profile",{p_management_id:managementId}):await supabase!.rpc("get_employee_qr_profile",{p_employee_id:employeeId});if(!alive)return;if(error)setPublicError(error.message);else setPublicEmployee(data);setPublicLoading(false)})();return()=>{alive=false}},[employeeId,managementId]);
