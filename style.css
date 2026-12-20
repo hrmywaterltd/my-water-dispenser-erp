@@ -406,3 +406,50 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 [data-theme="dark"] .members-summary .members-total strong{color:#70c5e8}
 [data-theme="dark"] .member-card-footer{border-color:var(--mw-line)}
 [data-theme="dark"] .member-avatar{background:#20384c;color:#9ed5e8}
+
+
+/* Member directory layout based on the supplied reference */
+.members-page{width:100%;max-width:1120px;margin:0 auto}
+.members-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.members-heading h2{font-size:34px;letter-spacing:-.04em;margin:12px 0 8px;color:#10243a}
+.members-heading p{font-size:14px;color:#63758a;margin:0}
+.members-tools{display:flex;align-items:center;gap:10px}
+.members-search{height:42px;min-width:275px;display:flex;align-items:center;gap:10px;border:1px solid #dce5ed;border-radius:24px;padding:0 14px;color:#91a1b2;background:#fff}
+.members-search input{border:0!important;outline:0;background:transparent!important;color:#203247!important;width:100%;font:inherit;font-size:13px}
+.members-add-btn{height:42px;border:0;border-radius:22px;padding:0 17px;background:#0c6e9f;color:white;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer}
+.members-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dce5ed;border-radius:20px;overflow:hidden;background:#fff;margin-bottom:64px}
+.members-summary>div{min-height:116px;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px;border-right:1px solid #dce5ed}
+.members-summary>div:last-child{border-right:0}
+.members-summary>div:first-child{background:#eaf5fb}
+.members-summary span{font-size:12px;color:#60748a}
+.members-summary strong{font-size:29px;line-height:1;color:#10243a}
+.members-summary>div:first-child strong{color:#0875a8}
+.members-group{margin:0 0 72px}
+.members-group-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
+.members-group-heading h3{font-size:19px;margin:0;color:#10243a}
+.members-group-heading span{font-size:12px;color:#9aabba}
+.members-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,314px));gap:16px}
+.member-card{min-height:222px;border:1px solid #dce5ed;border-radius:20px;background:#fff;padding:23px;display:flex;flex-direction:column;text-align:left;box-shadow:none}
+.member-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.member-avatar{width:52px;height:52px;border-radius:17px;background:#eaf5fb;color:#09648e;display:grid;place-items:center;font-size:15px;font-weight:700;overflow:hidden;flex:none}
+.member-avatar.member-photo{object-fit:cover;background:#edf2f6}
+.employee-status-badge{border-radius:999px;padding:5px 11px;font-size:10px;line-height:1.2;font-style:normal;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.member-card-info{display:flex;flex-direction:column;gap:7px;margin-bottom:19px}
+.member-card-info b{font-size:14px;color:#10243a}
+.member-card-info small{font-size:12px;color:#63758a}
+.member-card-footer{margin-top:auto;padding-top:17px;border-top:1px solid #edf1f5;display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.member-card-footer span{color:#9aabba}
+.member-card-footer strong{color:#10243a;font-size:12px}
+[data-theme="dark"] .members-heading h2,[data-theme="dark"] .members-group-heading h3{color:var(--mw-ink)}
+[data-theme="dark"] .members-heading p,[data-theme="dark"] .members-group-heading span{color:var(--mw-muted)}
+[data-theme="dark"] .members-search{background:var(--mw-surface);border-color:var(--mw-line)}
+[data-theme="dark"] .members-search input{color:var(--mw-ink)!important}
+[data-theme="dark"] .members-summary{background:var(--mw-surface);border-color:var(--mw-line)}
+[data-theme="dark"] .members-summary>div{border-color:var(--mw-line)}
+[data-theme="dark"] .members-summary>div:first-child{background:#19384a}
+[data-theme="dark"] .members-summary span{color:var(--mw-muted)}
+[data-theme="dark"] .members-summary strong,[data-theme="dark"] .member-card-info b,[data-theme="dark"] .member-card-footer strong{color:var(--mw-ink)}
+[data-theme="dark"] .member-card{background:var(--mw-surface);border-color:var(--mw-line)}
+[data-theme="dark"] .member-card-info small,[data-theme="dark"] .member-card-footer span{color:var(--mw-muted)}
+[data-theme="dark"] .member-card-footer{border-color:var(--mw-line)}
+.attendance-status{border-radius:999px!important;padding:5px 11px!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;line-height:1.2;font-weight:700}
