@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
     if (action === "verify") {
       const portalKey = String(body.portal_key || "");
       const pin = String(body.pin || "");
-      if (!/^[a-f0-9]{48}$/.test(portalKey) || !/^\\d{4,8}$/.test(pin)) return json({ error: "Password is incorrect or this link is invalid." }, 401);
+      if (!/^[a-f0-9]{48}$/.test(portalKey) || pin.length < 4 || pin.length > 64) return json({ error: "Password is incorrect or this link is invalid." }, 401);
       const portalKeyHash = await sha256(portalKey);
       const { data: credential } = await db.from("technician_attendance_credentials")
         .select("employee_id,pin_hash,pin_salt,failed_attempts,locked_until").eq("portal_key_hash", portalKeyHash).maybeSingle();
