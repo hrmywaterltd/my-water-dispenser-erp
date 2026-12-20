@@ -97,7 +97,8 @@ Deno.serve(async (req: Request) => {
       if (!employee || employee.deleted_at || !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Technician employee not found." }, 404);
       const { data: credential, error: credentialError } = await db.from("technician_attendance_credentials").select("portal_key").eq("employee_id", employeeId).maybeSingle();
       if (credentialError) throw credentialError;
-      let portalKey = credential?.portal_key || "";
+      if (!credential) return json({ error: "Set and save a Technician password first to generate the personal link." }, 409);
+      let portalKey = credential.portal_key || "";
       if (!portalKey) {
         portalKey = hex(crypto.getRandomValues(new Uint8Array(24)));
         const { error: updateError } = await db.from("technician_attendance_credentials").update({ portal_key: portalKey, portal_key_hash: await sha256(portalKey), updated_at: new Date().toISOString() }).eq("employee_id", employeeId);
