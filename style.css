@@ -475,3 +475,30 @@ header{position:sticky;top:0;z-index:3;box-shadow:0 2px 10px rgba(20,43,62,.035)
 
 .management-member-card{border-color:#bca878!important;background:linear-gradient(145deg,#fffdf7,#f5f0e3)!important;box-shadow:0 12px 28px #8c75401a!important}.management-member-card .member-avatar{background:#e9dfc4!important;color:#755a25!important}.management-member-card .member-card-info b{color:#24344a}.management-member-card .member-card-footer{border-color:#e4dac0}.management-member-card .member-card-footer strong{color:#775c29}
 [data-theme="dark"] .management-member-card{background:linear-gradient(145deg,#29364a,#1d2a3b)!important;border-color:#806e48!important}.management-member-card .employee-status-badge{box-shadow:0 0 0 1px #d5b96b55}
+
+
+.members-manage-btn{height:42px;border:1px solid #b9a77c;border-radius:22px;padding:0 17px;background:linear-gradient(135deg,#24364e,#15263b);color:#f4dfad;font-weight:750;font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 5px 14px #182b401c;transition:transform .16s,box-shadow .16s}
+.members-add-btn,.members-manage-btn{white-space:nowrap;justify-content:center;transition:transform .16s,box-shadow .16s,filter .16s}
+.members-add-btn:hover,.members-manage-btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #152b3d22;filter:brightness(1.04)}
+.member-card[role=button]{cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.member-card[role=button]:hover,.member-card[role=button]:focus-visible{transform:translateY(-2px);border-color:#7ca9c3;box-shadow:0 10px 25px #17334a16;outline:none}
+.management-member-card[role=button]:hover,.management-member-card[role=button]:focus-visible{border-color:#b89a56;box-shadow:0 12px 28px #9a7c3c24}
+.management-editor,.member-manage-modal{max-width:850px}
+.management-editor .record-modal-head,.member-manage-modal .record-modal-head{margin-bottom:18px}
+.management-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.management-form-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:650;color:var(--mw-ink)}
+.management-form-grid input{width:100%;min-height:40px;border:1px solid var(--mw-line);border-radius:9px;padding:9px 11px;background:var(--mw-surface);color:var(--mw-ink)}
+.member-manage-modal section{padding:16px 0;border-bottom:1px solid var(--mw-line)}
+.member-manage-modal section h4{margin:0 0 12px;color:var(--mw-ink)}
+.manage-member-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--mw-line)}
+.manage-member-row span{display:flex;flex-direction:column;gap:3px;color:var(--mw-ink)}
+.manage-member-row small{font-size:11px;color:var(--mw-muted)}
+.qr-field-group{padding:12px;border:1px solid var(--mw-line);border-radius:12px;margin:12px 0}
+.qr-field-group>b{display:block;margin-bottom:10px;color:var(--mw-ink)}
+.qr-field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.qr-field-grid label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mw-ink)}
+.management-id-modal .employee-id-card{background:linear-gradient(145deg,#fffdf7,#f3ecd9);border-color:#b99b5b}
+.management-id-modal .employee-id-brand>span{color:#80652e}
+.management-id-modal .employee-id-heading h2{color:#25364d}
+.management-id-modal .employee-id-details>div{border-color:#e5d9bb}
+@media(max-width:680px){.members-tools{gap:7px}.members-add-btn,.members-manage-btn{padding:0 11px;font-size:12px}.management-form-grid{grid-template-columns:1fr}.qr-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.manage-member-row{align-items:flex-start;flex-direction:column}}
