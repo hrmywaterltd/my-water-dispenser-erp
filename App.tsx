@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, CalendarDays, ClipboardList, CreditCard, LayoutDashboard, Menu, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2 } from "lucide-react";
+import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, CalendarDays, ClipboardList, CreditCard, LayoutDashboard, Menu, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2, Pencil, Printer } from "lucide-react";
 import { isCloudConfigured, supabase } from "./lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
 
@@ -191,28 +191,27 @@ function RecordManagement({user}:{user:any}){const choices=modules.filter(m=>m.t
 
 function AttendanceModule({user,userRole}:{user:any;userRole:string}){
  const dateKey=(d:Date)=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
- const shift=(d:Date,n:number)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
- const [start,setStart]=useState(()=>{const d=new Date();d.setDate(d.getDate()-6);return d});
+ const shiftMonth=(d:Date,n:number)=>new Date(d.getFullYear(),d.getMonth()+n,1);
+ const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const [people,setPeople]=useState<any[]>([]),[rows,setRows]=useState<any[]>([]);
- const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState("");
  const [filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[drawer,setDrawer]=useState(false),[editing,setEditing]=useState<any>(null);
  const [form,setForm]=useState<any>({employee_id:"",attendance_date:dateKey(new Date()),status:"present",check_in:"09:00",check_out:"17:00",notes:""});
- const [toast,setToast]=useState("");
- const startKey=dateKey(start),endKey=dateKey(shift(start,6)),todayKey=dateKey(new Date());
+ const [toast,setToast]=useState(""),[printPersonId,setPrintPersonId]=useState<string|null>(null);
+ const monthStart=dateKey(month),monthEnd=dateKey(new Date(month.getFullYear(),month.getMonth()+1,0)),todayKey=dateKey(new Date());
+ const days=Array.from({length:new Date(month.getFullYear(),month.getMonth()+1,0).getDate()},(_,i)=>new Date(month.getFullYear(),month.getMonth(),i+1));
+ const monthLabel=month.toLocaleString("en",{month:"long",year:"numeric"});
  const load=useCallback(async()=>{
   setLoading(true);setError("");
   const [employees,attendance]=await Promise.all([
-   supabase!.from("employees").select("id,full_name,job_title,employee_code,employment_status").is("deleted_at",null).eq("employment_status","active").order("full_name"),
-   supabase!.from("attendance").select("*").is("deleted_at",null).gte("attendance_date",startKey).lte("attendance_date",endKey).order("attendance_date")
+   supabase!.from("employees").select("id,full_name,job_title,employee_code,employment_status").is("deleted_at",null).order("full_name"),
+   supabase!.from("attendance").select("*").is("deleted_at",null).gte("attendance_date",monthStart).lte("attendance_date",monthEnd).order("attendance_date").limit(5000)
   ]);
-  if(employees.error)setError(employees.error.message);
-  else setPeople(employees.data||[]);
-  if(attendance.error)setError(v=>v?v+" · "+attendance.error!.message:attendance.error!.message);
-  else setRows(attendance.data||[]);
+  if(employees.error)setError(employees.error.message);else setPeople(employees.data||[]);
+  if(attendance.error)setError(v=>v?v+" · "+attendance.error!.message:attendance.error!.message);else setRows(attendance.data||[]);
   setLoading(false);
- },[startKey,endKey]);
+ },[monthStart,monthEnd]);
  useEffect(()=>{load()},[load]);
- const days=Array.from({length:7},(_,i)=>shift(start,i));
  const minutes=(value:string)=>{if(!value)return 0;const parts=value.slice(0,5).split(":").map(Number);return parts[0]*60+(parts[1]||0)};
  const hours=(row:any)=>{if(!row||!row.check_in||!row.check_out)return 0;let diff=minutes(row.check_out)-minutes(row.check_in);if(diff<0)diff+=1440;return Math.max(0,diff/60)};
  const statusLabel=(s:string)=>(({present:"PRESENT",absent:"ABSENT",late:"LATE",leave:"LEAVE",half_day:"HALF DAY"} as Record<string,string>)[s]||String(s||"").replaceAll("_"," ").toUpperCase());
@@ -223,67 +222,76 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
  if(filter!=="all")visiblePeople=visiblePeople.filter(p=>days.some(d=>{const status=(recordFor(p.id,dateKey(d))||{}).status;return filter==="present"?["present","late","half_day"].includes(status):status===filter}));
  const presentToday=people.filter(p=>["present","late","half_day"].includes((recordFor(p.id,todayKey)||{}).status)).length;
  const absentToday=people.filter(p=>(recordFor(p.id,todayKey)||{}).status==="absent").length;
- const weeklyRecords=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
+ const monthCounted=rows.filter(r=>["present","late","half_day","absent"].includes(r.status));
  const worked=rows.reduce((sum,r)=>sum+hours(r),0);
- const attendanceRate=weeklyRecords.length?Math.round(weeklyRecords.filter(r=>["present","late","half_day"].includes(r.status)).length/weeklyRecords.length*100):0;
- const rangeLabel=days[0].getDate()+" "+days[0].toLocaleString("en",{month:"short"})+" – "+days[6].getDate()+" "+days[6].toLocaleString("en",{month:"short",year:"numeric"});
+ const attendanceRate=monthCounted.length?Math.round(monthCounted.filter(r=>["present","late","half_day"].includes(r.status)).length/monthCounted.length*100):0;
  const showToast=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(""),2300)};
  const openForm=(personId:string,day:string)=>{
   const existing=recordFor(personId,day);
   setEditing(existing||null);
   setForm(existing?{employee_id:existing.employee_id,attendance_date:existing.attendance_date,status:existing.status,check_in:existing.check_in||"",check_out:existing.check_out||"",notes:existing.notes||""}:{employee_id:personId,attendance_date:day,status:"present",check_in:"09:00",check_out:"17:00",notes:""});
-  setDrawer(true);setError("");setNotice("");
+  setDrawer(true);setError("");
  };
  const closeForm=()=>setDrawer(false);
  const save=async(e:FormEvent)=>{
   e.preventDefault();if(userRole!=="owner"){setError("Only the ERP owner can add or edit attendance records.");return}
-  setSaving(true);setError("");setNotice("");
+  setSaving(true);setError("");
   const timed=["present","late","half_day"].includes(form.status);
   const payload={employee_id:form.employee_id,attendance_date:form.attendance_date,status:form.status,check_in:timed&&form.check_in?form.check_in:null,check_out:timed&&form.check_out?form.check_out:null,notes:form.notes||null,deleted_at:null,deleted_by:null};
   const {error}=await supabase!.from("attendance").upsert(payload,{onConflict:"employee_id,attendance_date"});
-  if(error)setError(error.message);
-  else{setDrawer(false);await load();showToast(editing?"Attendance record updated":"Attendance record saved")}
+  if(error)setError(error.message);else{setDrawer(false);await load();showToast(editing?"Attendance record updated":"Attendance record saved")}
   setSaving(false);
  };
- const remove=async()=>{
-  if(!editing||userRole!=="owner")return;
+ const removeRecord=async(record:any)=>{
+  if(!record||userRole!=="owner")return;
   if(!window.confirm("Move this attendance record to Trash Box?"))return;
   setSaving(true);setError("");
-  const {error}=await supabase!.from("attendance").update({deleted_at:new Date().toISOString(),deleted_by:user.id}).eq("id",editing.id);
-  if(error)setError(error.message);
-  else{setDrawer(false);await load();showToast("Attendance record moved to Trash Box")}
+  const {error}=await supabase!.from("attendance").update({deleted_at:new Date().toISOString(),deleted_by:user.id}).eq("id",record.id);
+  if(error)setError(error.message);else{await load();showToast("Attendance record moved to Trash Box")}
   setSaving(false);
  };
+ const printPerson=people.find(p=>p.id===printPersonId);
+ const printRows=printPerson?days.map(d=>({date:dateKey(d),record:recordFor(printPerson.id,dateKey(d))})): [];
+ const printPresent=printRows.filter(x=>x.record&&["present","late","half_day"].includes(x.record.status)).length;
+ const printAbsent=printRows.filter(x=>x.record&&x.record.status==="absent").length;
+ const printHours=printRows.reduce((sum,x)=>sum+hours(x.record),0);
+ useEffect(()=>{
+  if(!printPersonId)return;
+  const finish=()=>setPrintPersonId(null);
+  const timer=window.setTimeout(()=>window.print(),180);
+  window.addEventListener("afterprint",finish);
+  return()=>{window.clearTimeout(timer);window.removeEventListener("afterprint",finish)};
+ },[printPersonId]);
  return <div className="attendance-page">
-  <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Daily attendance and work hours, organised by person.</p></div><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,todayKey)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div>
+  <div className="attendance-heading"><div><span className="attendance-kicker">MY WATER ERP / PEOPLE</span><h2>Attendance</h2><p>Monthly attendance and work hours, organised by employee.</p></div><button className="attendance-primary" onClick={()=>openForm(people[0]?.id,todayKey)} disabled={!people.length||userRole!=="owner"}><Plus size={16}/> Add attendance record</button></div>
   {error&&<div className="auth-error attendance-error">{error}</div>}
   <div className="attendance-stats">
    <div className="attendance-stat featured"><small>Present today</small><strong>{presentToday}</strong><em>of {people.length} employees</em></div>
    <div className="attendance-stat"><small>Absent today</small><strong>{absentToday}</strong></div>
-   <div className="attendance-stat"><small>Hours this week</small><strong>{worked.toFixed(1)}<em>hrs</em></strong></div>
-   <div className="attendance-stat"><small>Attendance rate</small><strong>{attendanceRate}%<em>this week</em></strong></div>
+   <div className="attendance-stat"><small>Hours this month</small><strong>{worked.toFixed(1)}<em>hrs</em></strong></div>
+   <div className="attendance-stat"><small>Attendance rate</small><strong>{attendanceRate}%<em>this month</em></strong></div>
   </div>
   <section className="attendance-register">
-   <div className="attendance-toolbar"><div><h3>Weekly register</h3><p>One row per person. Select any day to view or edit it.</p></div><div className="attendance-tools">
-    <div className="attendance-week"><button aria-label="Previous week" onClick={()=>setStart(d=>shift(d,-7))}>‹</button><span>{rangeLabel}</span><button aria-label="Next week" onClick={()=>setStart(d=>shift(d,7))}>›</button></div>
+   <div className="attendance-toolbar"><div><h3>Monthly register</h3><p>Use the separate Edit and Delete actions for each date.</p></div><div className="attendance-tools">
+    <div className="attendance-week"><button aria-label="Previous month" onClick={()=>setMonth(d=>shiftMonth(d,-1))}>‹</button><span>{monthLabel}</span><button aria-label="Next month" onClick={()=>setMonth(d=>shiftMonth(d,1))}>›</button></div>
     <div className="attendance-segment">{[["all","All"],["present","Present"],["absent","Absent"]].map(([value,label])=><button key={value} aria-pressed={filter===value} onClick={()=>setFilter(value)}>{label}</button>)}</div>
-    <label className="attendance-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search person"/></label>
+    <label className="attendance-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search employee"/></label>
    </div></div>
-   <div className="attendance-table-scroll"><table className="attendance-table"><thead><tr><th>Person</th>{days.map(d=><th key={dateKey(d)} className={dateKey(d)===todayKey?"today":""}>{d.toLocaleDateString("en",{weekday:"short"})}<small>{d.getDate()}</small></th>)}<th>Week</th></tr></thead>
+   <div className="attendance-table-scroll"><table className="attendance-table attendance-month-table"><thead><tr><th>Employee</th>{days.map(d=><th key={dateKey(d)} className={dateKey(d)===todayKey?"today":""}><small>{d.getDate()}</small><span>{d.toLocaleDateString("en",{weekday:"short"})}</span></th>)}<th>Monthly summary</th></tr></thead>
    <tbody>{visiblePeople.map(person=>{
     const personRows=days.map(d=>recordFor(person.id,dateKey(d))).filter(Boolean);
     const countedRows=personRows.filter(r=>r.status!=="leave");
     const present=countedRows.filter(r=>["present","late","half_day"].includes(r.status)).length;
     const totalHours=personRows.reduce((sum,r)=>sum+hours(r),0);
     const pct=countedRows.length?Math.round(present/countedRows.length*100):0;
-    return <tr key={person.id}><td className="attendance-person-cell"><div className="attendance-person"><span className="attendance-avatar">{String(person.full_name||"E").split(" ").map((w:string)=>w[0]).slice(0,2).join("").toUpperCase()}</span><span><b>{person.full_name}</b><small>{person.job_title||"Employee"} · ID {person.employee_code||String(person.id).slice(0,8).toUpperCase()}</small></span></div></td>
-     {days.map(d=>{const dayKey=dateKey(d),r=recordFor(person.id,dayKey);return <td key={dayKey} className={dayKey===todayKey?"today":""}><button className={"attendance-cell "+(r?("status-"+r.status):"no-record")} onClick={()=>openForm(person.id,dayKey)} title={r?statusLabel(r.status):"Add attendance record"}><span className="attendance-cell-tag">{r?statusShort(r.status):"·"}</span><small>{r&&(r.check_in||r.check_out)?(r.check_in||"—")+" – "+(r.check_out||"—"):"—"}</small></button></td>})}
-     <td className="attendance-week-total"><b>{present} of {countedRows.length} days</b><small>{totalHours.toFixed(1)} hrs</small><span className="attendance-progress"><i style={{width:pct+"%"}}/></span></td>
+    return <tr key={person.id}><td className="attendance-person-cell"><div className="attendance-person"><span className="attendance-avatar">{String(person.full_name||"E").split(" ").map((w:string)=>w[0]).slice(0,2).join("").toUpperCase()}</span><span><b>{person.full_name}</b><small>{person.job_title||"Employee"} · {person.employment_status||"active"} · ID {person.employee_code||String(person.id).slice(0,8).toUpperCase()}</small></span></div></td>
+     {days.map(d=>{const dayKey=dateKey(d),r=recordFor(person.id,dayKey);return <td key={dayKey} className={dayKey===todayKey?"today":""}><div className="attendance-day-entry">{r?<><span className={"attendance-cell-tag status-"+r.status}>{statusShort(r.status)}</span><small>{(r.check_in||r.check_out)?(r.check_in||"—")+" – "+(r.check_out||"—"):"—"}</small><div className="attendance-day-actions"><button type="button" aria-label={"Edit "+person.full_name+" "+dayKey} title="Edit" disabled={saving||userRole!=="owner"} onClick={()=>openForm(person.id,dayKey)}><Pencil size={12}/></button><button type="button" className="delete" aria-label={"Delete "+person.full_name+" "+dayKey} title="Delete" disabled={saving||userRole!=="owner"} onClick={()=>removeRecord(r)}><Trash2 size={12}/></button></div></>:<button type="button" className="attendance-add-day" disabled={userRole!=="owner"} onClick={()=>openForm(person.id,dayKey)} aria-label={"Add attendance "+person.full_name+" "+dayKey}><Plus size={13}/></button>}</div></td>})}
+     <td className="attendance-week-total attendance-month-total"><b>{present} of {countedRows.length} days</b><small>{totalHours.toFixed(1)} hrs</small><span className="attendance-progress"><i style={{width:pct+"%"}}/></span><button type="button" className="attendance-print-button" onClick={()=>setPrintPersonId(person.id)}><Printer size={13}/> Print monthly report</button></td>
     </tr>
    })}</tbody></table></div>
-   {!loading&&!visiblePeople.length&&<div className="attendance-empty">{people.length?"No one matches your search.":"No active employees found. Add an employee profile first."}</div>}
-   {loading&&<div className="attendance-loading">Loading attendance register…</div>}
-   <div className="attendance-foot"><span>Showing records for the selected week. Changes save to the cloud database.</span><span className="attendance-key"><i className="key-present"/> Present / Late / Half day <i className="key-absent"/> Absent <i className="key-none"/> No record</span></div>
+   {!loading&&!visiblePeople.length&&<div className="attendance-empty">{people.length?"No one matches your search.":"No employees found in Members → Employees. Add an employee profile first."}</div>}
+   {loading&&<div className="attendance-loading">Loading monthly attendance…</div>}
+   <div className="attendance-foot"><span>Showing all calendar days for {monthLabel}. Changes save to the cloud database.</span><span className="attendance-key"><i className="key-present"/> Present / Late / Half day <i className="key-absent"/> Absent <i className="key-none"/> No record</span></div>
   </section>
   {drawer&&<><button className="attendance-scrim" aria-label="Close attendance editor" onClick={closeForm}/><aside className="attendance-drawer"><button className="attendance-close" onClick={closeForm} aria-label="Close">×</button><div><h3>{editing?"Edit record":"Add attendance record"}</h3><p>{editing?"Update this day.":"Log a day for a team member."}</p></div>
    <form onSubmit={save} className="attendance-form">
@@ -293,14 +301,14 @@ function AttendanceModule({user,userRole}:{user:any;userRole:string}){
     {["present","late","half_day"].includes(form.status)&&<div className="attendance-time-fields"><label>Check in<input type="time" value={form.check_in||""} onChange={e=>setForm((v:any)=>({...v,check_in:e.target.value}))}/></label><label>Check out<input type="time" value={form.check_out||""} onChange={e=>setForm((v:any)=>({...v,check_out:e.target.value}))}/></label></div>}
     <label>Notes<textarea rows={3} value={form.notes||""} onChange={e=>setForm((v:any)=>({...v,notes:e.target.value}))}/></label>
     {error&&<div className="auth-error">{error}</div>}
-    <div className="attendance-form-actions">{editing&&<button type="button" className="attendance-delete" disabled={saving||userRole!=="owner"} onClick={remove}><Trash2 size={15}/> Delete</button>}<button type="submit" className="attendance-primary" disabled={saving||userRole!=="owner"}>{saving?"Saving…":"Save record"}</button></div>
-    {userRole!=="owner"&&<small className="attendance-permission-note">Only the ERP owner can add, edit or delete attendance records.</small>}
+    <div className="attendance-form-actions"><button type="submit" className="attendance-primary" disabled={saving||userRole!=="owner"}>{saving?"Saving…":"Save record"}</button></div>
+    {userRole!=="owner"&&<small className="attendance-permission-note">Only the ERP owner can add or edit attendance records.</small>}
    </form>
   </aside></>}
+  {printPerson&&<section className="attendance-print-sheet"><div className="attendance-print-header"><h1>MY WATER DISPENSER &amp; CO.</h1><h2>Monthly Attendance Report</h2><p>{monthLabel}</p></div><div className="attendance-print-person"><b>{printPerson.full_name}</b><span>{printPerson.job_title||"Employee"} · ID {printPerson.employee_code||String(printPerson.id).slice(0,8).toUpperCase()}</span></div><div className="attendance-print-summary"><span>Present: <b>{printPresent}</b></span><span>Absent: <b>{printAbsent}</b></span><span>Total hours: <b>{printHours.toFixed(1)}</b></span></div><table><thead><tr><th>Date</th><th>Day</th><th>Status</th><th>Check in</th><th>Check out</th><th>Hours</th><th>Notes</th></tr></thead><tbody>{printRows.map(x=><tr key={x.date}><td>{x.date}</td><td>{new Date(x.date+"T00:00:00").toLocaleDateString("en",{weekday:"long"})}</td><td>{x.record?statusLabel(x.record.status):"No record"}</td><td>{x.record?.check_in||"—"}</td><td>{x.record?.check_out||"—"}</td><td>{hours(x.record).toFixed(2)}</td><td>{x.record?.notes||"—"}</td></tr>)}</tbody></table><p className="attendance-print-footer">Generated from My Water ERP · {new Date().toLocaleString()}</p></section>}
   {toast&&<div className="attendance-toast">{toast}</div>}
  </div>;
 }
-
 function DataModule({def,user,userRole,logoUrl}:{def:ModuleDef;user:any;userRole:string;logoUrl:string}){
  const[rows,setRows]=useState<any[]>([]),[lookups,setLookups]=useState<Record<string,any[]>>({}),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[search,setSearch]=useState(""),[show,setShow]=useState(false),[values,setValues]=useState<Record<string,any>>({}),[editingId,setEditingId]=useState<string|null>(null),[selectedRecord,setSelectedRecord]=useState<any>(null),[recordExtras,setRecordExtras]=useState<any>({}),[items,setItems]=useState<any[]>([{product_name:"",quantity:"1",rate:""}]),[memoFile,setMemoFile]=useState<File|null>(null),[employeePhoto,setEmployeePhoto]=useState<File|null>(null),[memoUrl,setMemoUrl]=useState(""),[selectedAssets,setSelectedAssets]=useState<string[]>([]),[newMachineNames,setNewMachineNames]=useState("");
  const fields=def.fields||[];
