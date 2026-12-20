@@ -74,12 +74,34 @@ Deno.serve(async (req: Request) => {
       const portalKey = hex(crypto.getRandomValues(new Uint8Array(24)));
       const portalKeyHash = await sha256(portalKey);
       const { error } = await db.from("technician_attendance_credentials").upsert({
-        employee_id: employeeId, pin_hash: pinHash, pin_salt: hex(salt), portal_key_hash: portalKeyHash,
+        employee_id: employeeId, pin_hash: pinHash, pin_salt: hex(salt), portal_key_hash: portalKeyHash, portal_key: portalKey,
         failed_attempts: 0, locked_until: null, session_hash: null, session_expires_at: null,
         updated_at: new Date().toISOString(),
       }, { onConflict: "employee_id" });
       if (error) throw error;
       return json({ ok: true, portal_key: portalKey, message: "Technician personal attendance link created." });
+    }
+    if (action === "get_link") {
+      const authHeader = req.headers.get("Authorization") || "";
+      const accessToken = authHeader.replace(/^Bearer\\s+/i, "");
+      if (!accessToken) return json({ error: "Admin sign-in required." }, 401);
+      const authClient = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
+      const { data: authData, error: authError } = await authClient.auth.getUser(accessToken);
+      if (authError || !authData.user) return json({ error: "Admin session is invalid." }, 401);
+      const { data: profile } = await db.from("profiles").select("role").eq("id", authData.user.id).maybeSingle();
+      if (!profile || !["owner", "admin"].includes(profile.role)) return json({ error: "Only Owner/Admin can retrieve a Technician link." }, 403);
+      const employeeId = String(body.employee_id || "");
+      const { data: employee } = await db.from("employees").select("id,job_title,employment_status,deleted_at").eq("id", employeeId).maybeSingle();
+      if (!employee || employee.deleted_at || !String(employee.job_title || "").toLowerCase().includes("technician")) return json({ error: "Technician employee not found." }, 404);
+      const { data: credential, error: credentialError } = await db.from("technician_attendance_credentials").select("portal_key").eq("employee_id", employeeId).maybeSingle();
+      if (credentialError) throw credentialError;
+      let portalKey = credential?.portal_key || "";
+      if (!portalKey) {
+        portalKey = hex(crypto.getRandomValues(new Uint8Array(24)));
+        const { error: updateError } = await db.from("technician_attendance_credentials").update({ portal_key: portalKey, portal_key_hash: await sha256(portalKey), updated_at: new Date().toISOString() }).eq("employee_id", employeeId);
+        if (updateError) throw updateError;
+      }
+      return json({ ok: true, portal_key: portalKey });
     }
     if (action === "portal_info") {
       const portalKey = String(body.portal_key || "");
@@ -126,13 +148,13 @@ Deno.serve(async (req: Request) => {
       }).eq("employee_id", employee.id);
       if (updateError) throw updateError;
       const { data: requests, error: historyError } = await db.from("technician_attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
-        .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(30);
+        .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(1000);
       if (historyError) throw historyError;
       return json({ session_token: sessionToken, employee, requests: requests || [] });
     }
     if (action === "history" || action === "submit") {
       const employee = await employeeForSession(String(body.session_token || ""));
-      if (!employee) return json({ error: "Session expired. Please sign in again with your Employee ID and PIN." }, 401);
+      if (!employee) return json({ error: "Session expired. Please sign in again with your personal link and password." }, 401);
       if (action === "history") {
         const { data, error } = await db.from("technician_attendance_requests").select("id,attendance_date,check_in,note,status,rejection_note")
           .eq("employee_id", employee.id).order("submitted_at", { ascending: false }).limit(30);
@@ -152,7 +174,6 @@ Deno.serve(async (req: Request) => {
         attendance_date: date, check_in: time, note: note || null, latitude, longitude,
         location_accuracy_m: accuracy, status: "pending",
       });
-      if (error?.code === "23505") return json({ error: "আজকের Attendance Request ইতিমধ্যে জমা হয়েছে।" }, 409);
       if (error) throw error;
       return json({ ok: true, message: "Attendance request জমা হয়েছে। Owner/Admin Approve করলে Register-এ যুক্ত হবে।" });
     }
