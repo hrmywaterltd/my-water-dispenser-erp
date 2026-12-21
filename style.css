@@ -1254,3 +1254,21 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .erp-theme-menu button:nth-child(3){color:#174b85;border-color:#174b8544}
 .erp-theme-menu button:nth-child(4){color:#075e52;border-color:#075e5244}
 .erp-theme-menu button:nth-child(5){color:#6f1833;border-color:#6f183344}
+
+
+/* Cohesive light-mode palette across ERP surfaces */
+.app-shell[class*="erp-theme-"] .main{background:color-mix(in srgb,var(--mw-theme) 2.8%,#f3f7f8)}
+.app-shell[class*="erp-theme-"] header{background:color-mix(in srgb,var(--mw-theme) 3.5%,#fff)}
+.app-shell[class*="erp-theme-"] footer{background:color-mix(in srgb,var(--mw-theme) 2%,#fff);border-color:var(--palette-line)}
+.app-shell[class*="erp-theme-"] .panel,.app-shell[class*="erp-theme-"] .stat,.app-shell[class*="erp-theme-"] .form-panel,.app-shell[class*="erp-theme-"] .rental-return-panel{background:color-mix(in srgb,var(--mw-theme) 1.5%,#fff);border-color:var(--palette-line)}
+.app-shell[class*="erp-theme-"] .date,.app-shell[class*="erp-theme-"] .quick{border-color:var(--palette-line)}
+.app-shell[class*="erp-theme-"] .quick{background:color-mix(in srgb,var(--mw-theme) 2%,#fff)}
+.app-shell[class*="erp-theme-"] .content a{color:var(--mw-theme)}
+.app-shell[class*="erp-theme-"] .content button:not(.nav-item):not(.theme-toggle):not(.menu-btn):not(.close-menu){accent-color:var(--mw-theme)}
+.app-shell[class*="erp-theme-"] .content button:not(.nav-item):not(.theme-toggle):not(.menu-btn):not(.close-menu):hover{border-color:var(--mw-theme)}
+.app-shell[class*="erp-theme-"] .content input[type="checkbox"],.app-shell[class*="erp-theme-"] .content input[type="radio"]{accent-color:var(--mw-theme)}
+.app-shell[class*="erp-theme-"] .content th{background:var(--palette-soft)}
+.app-shell[class*="erp-theme-"] .content table{border-color:var(--palette-line)}
+.app-shell[class*="erp-theme-"] .content tr:hover td{background:color-mix(in srgb,var(--mw-theme) 4%,transparent)}
+.app-shell[class*="erp-theme-"] .module-icon{border:1px solid var(--palette-line)}
+.app-shell[class*="erp-theme-"] .note{background:var(--palette-soft);border-color:var(--palette-line)}
