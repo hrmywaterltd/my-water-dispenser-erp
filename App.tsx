@@ -74,8 +74,8 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      <path d="M90 196 Q215 154 345 184 Q278 218 92 240Z" fill="#080c0b" stroke="var(--lamp-accent)" strokeWidth="5"/>
      <path d="M112 218 L38 474 Q215 524 370 474 L304 218 Q214 199 112 218Z" fill="url(#lampShade)" opacity=".9" className="lamp-shade"/>
      <path d="M138 220 L95 476 M286 218 L331 476" stroke="#fff0a4" strokeOpacity=".22" strokeWidth="4"/>
-     <path d="M215 207 L143 393 L202 490" fill="none" stroke="#081515" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/><path d="M215 207 L143 393 L202 490" fill="none" stroke="#344444" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><circle cx="143" cy="393" r="11" fill="#0b1515" stroke="var(--lamp-accent)" strokeWidth="4"/>
-     <path d="M276 210 L276 312" stroke="var(--lamp-accent)" strokeWidth="3"/><circle cx="276" cy="316" r="12" fill="#090d0d" stroke="var(--lamp-accent)" strokeWidth="4"/><circle cx="276" cy="316" r="4" fill="var(--lamp-soft)"/>
+     <path className="lamp-main-cord" d="M215 207 L143 393 L202 490" fill="none" stroke="#081515" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/><path className="lamp-main-cord-highlight" d="M215 207 L143 393 L202 490" fill="none" stroke="#344444" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><circle cx="143" cy="393" r="11" fill="#0b1515" stroke="var(--lamp-accent)" strokeWidth="4"/>
+     <path className="lamp-pull-string" d="M276 210 L276 312" stroke="var(--lamp-accent)" strokeWidth="3"/><circle cx="276" cy="316" r="12" fill="#090d0d" stroke="var(--lamp-accent)" strokeWidth="4"/><circle cx="276" cy="316" r="4" fill="var(--lamp-soft)"/>
      <ellipse cx="205" cy="492" rx="145" ry="20" fill="#10191b" stroke="#4b5550" strokeWidth="5"/>
      <ellipse cx="205" cy="490" rx="18" ry="5" fill="var(--lamp-accent)"/>
     </svg>
