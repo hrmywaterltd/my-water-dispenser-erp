@@ -104,10 +104,7 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      <path d="M377 184 L377 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
      <circle cx="380" cy="301" r="8" fill="#090d0b" stroke="#657068" strokeWidth="2"/>
      <circle cx="380" cy="301" r="2.5" fill="#ffe5a0"/>
-     {/* Beam begins along the bulb's full transformed lower contour (not beside the shade). */}
-     <path className="lamp-light-beam" d="M367 94 Q375 111 383 112 C397 222 430 370 470 492 Q385 520 286 492 C326 360 352 220 367 94Z" fill="url(#lampBeam)"/>
-     <path className="lamp-light-core" d="M367 96 Q375 111 383 112 C389 235 399 375 412 490 Q380 501 344 490 C356 365 365 232 367 96Z" fill="url(#lampBeam)"/>
-     <ellipse className="lamp-floor-glow" cx="378" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
+
     </g>
    </svg>
     <button type="button" className="lamp-rope-hit" onClick={pullLamp} aria-label={lampMode<0?"Pull the lamp cord to turn on the light":"Pull the lamp cord to change light colour"}></button>
