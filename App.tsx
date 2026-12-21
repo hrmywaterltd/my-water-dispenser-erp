@@ -85,29 +85,26 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      {/* lower fixed-height support column and articulated arm */}
      <path d="M220 513 L220 390" stroke="#070b0a" strokeWidth="18" strokeLinecap="round"/>
      <path d="M216 508 L216 393" stroke="#657068" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round"/>
-     <circle cx="220" cy="390" r="18" fill="url(#lampBlack)" stroke="url(#lampBrass)" strokeWidth="4"/>
-     <circle cx="220" cy="390" r="6" fill="#080c0b" stroke="#7e8a7f" strokeWidth="2"/>
-     {/* slanted single support arm, matching the reference silhouette */}
-     <path d="M220 390 L288 205" stroke="#080d0c" strokeWidth="19" strokeLinecap="round"/>
-     <path d="M217 382 L283 207" stroke="#68736b" strokeOpacity=".65" strokeWidth="3.2" strokeLinecap="round"/>
-     <circle cx="288" cy="205" r="12" fill="url(#lampBlack)" stroke="url(#lampBrass)" strokeWidth="3"/>
-     {/* compact dome head */}
-     <path d="M207 153 C210 93 245 64 291 64 C337 64 370 93 374 153 L367 176 Q290 198 213 176Z" fill="url(#lampBlack)" stroke="#29342e" strokeWidth="3"/>
-     <path d="M207 155 Q289 123 378 151 Q365 177 291 184 Q222 180 207 155Z" fill="#050807" stroke="url(#lampBrass)" strokeWidth="5"/>
-     <path d="M216 154 Q290 132 369 151" fill="none" stroke="#fff0b5" strokeOpacity=".42" strokeWidth="2"/>
-     <path d="M220 169 Q291 192 363 169 L354 181 Q289 203 228 181Z" fill="url(#lampInner)" opacity=".24"/>
-     {/* real-size bulb/socket under shade; dark until switched on */}
-     <path d="M291 180 L291 191" stroke="#b38a3d" strokeWidth="5"/>
-     <path className="lamp-bulb" d="M280 197 Q280 183 291 183 Q302 183 302 197 L299 209 Q291 215 283 209Z" fill="url(#lampBulb)" stroke="var(--lamp-accent)" strokeWidth="2.5"/>
-     <path d="M284 210 L298 210 L296 216 L286 216Z" fill="#9b7a3d"/>
-     {/* light is emitted only from bulb, directed down in a real shade cone */}
-     <path className="lamp-light-beam" d="M281 213 L190 501 Q291 520 391 493 L301 213Z" fill="url(#lampBeam)"/>
-     <ellipse className="lamp-floor-glow" cx="290" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
-     {/* pull chain, attached to shade rim, with weighted finial */}
-     <path className="lamp-pull-string" d="M355 174 C357 220 357 257 357 294" fill="none" stroke="#c5a45b" strokeWidth="2.5"/>
-     <path d="M353 174 C355 221 355 258 355 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
-     <circle cx="357" cy="301" r="8" fill="#090d0b" stroke="url(#lampBrass)" strokeWidth="3"/>
-     <circle cx="357" cy="301" r="2.5" fill="#ffe5a0"/>
+     {/* Continuous bent support with no decorative ring at the elbow */}
+     <path d="M220 513 L220 390 Q220 378 224 367 L288 205" fill="none" stroke="#070b0a" strokeWidth="19" strokeLinecap="round" strokeLinejoin="round"/>
+     <path d="M216 508 L216 393 Q216 380 220 368 L283 207" fill="none" stroke="#68736b" strokeOpacity=".65" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/>
+     <g className="lamp-head-aim">
+      <circle cx="288" cy="205" r="7" fill="url(#lampBlack)" stroke="#657068" strokeWidth="2"/>
+      <path d="M207 153 C210 93 245 64 291 64 C337 64 370 93 374 153 L367 176 Q290 198 213 176Z" fill="url(#lampBlack)" stroke="#29342e" strokeWidth="3"/>
+      <path d="M207 155 Q289 123 378 151 Q365 177 291 184 Q222 180 207 155Z" fill="#050807" stroke="url(#lampBrass)" strokeWidth="5"/>
+      <path d="M216 154 Q290 132 369 151" fill="none" stroke="#fff0b5" strokeOpacity=".42" strokeWidth="2"/>
+      <path d="M220 169 Q291 192 363 169 L354 181 Q289 203 228 181Z" fill="url(#lampInner)" opacity=".24"/>
+      <path d="M291 178 L291 188" stroke="#b38a3d" strokeWidth="5"/>
+      <path className="lamp-bulb" d="M276 199 Q276 180 291 180 Q306 180 306 199 L302 215 Q291 222 280 215Z" fill="url(#lampBulb)" stroke="var(--lamp-accent)" strokeWidth="2.5"/>
+      <path d="M280 215 L302 215 L299 222 L283 222Z" fill="#9b7a3d"/>
+      <path className="lamp-light-beam" d="M278 211 C254 276 204 374 143 492 Q291 526 397 492 C354 384 318 280 304 211Z" fill="url(#lampBeam)"/>
+      <path className="lamp-light-core" d="M286 215 Q291 211 296 215 L332 488 Q291 500 250 488Z" fill="url(#lampBeam)"/>
+      <ellipse className="lamp-floor-glow" cx="290" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
+      <path className="lamp-pull-string" d="M355 174 C357 220 357 257 357 294" fill="none" stroke="#c5a45b" strokeWidth="2.5"/>
+      <path d="M353 174 C355 221 355 258 355 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
+      <circle cx="357" cy="301" r="8" fill="#090d0b" stroke="url(#lampBrass)" strokeWidth="3"/>
+      <circle cx="357" cy="301" r="2.5" fill="#ffe5a0"/>
+     </g>
     </g>
    </svg>
     <button type="button" className="lamp-rope-hit" onClick={pullLamp} aria-label={lampMode<0?"Pull the lamp cord to turn on the light":"Pull the lamp cord to change light colour"}></button>
