@@ -97,13 +97,15 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
       <path className="lamp-bulb" d="M278 190 C278 179 284 173 291 173 C298 173 304 179 304 190 C304 200 299 207 291 211 C283 207 278 200 278 190Z" fill="url(#lampBulb)" stroke="#d8c99b" strokeWidth="1.8"/>
       <path d="M284 207 L298 207 L296 214 L286 214Z" fill="#8d8063"/>
      </g>
-     <path className="lamp-pull-string" d="M376 157 L376 294" fill="none" stroke="#c5a45b" strokeWidth="2.5"/>
-     <path d="M373 157 L373 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
-     <circle cx="374.5" cy="301" r="8" fill="#090d0b" stroke="#657068" strokeWidth="2"/>
-     <circle cx="374.5" cy="301" r="2.5" fill="#ffe5a0"/>
-     <path className="lamp-light-beam" d="M356 253 C346 326 279 421 207 492 Q337 516 432 492 C390 411 367 326 356 253Z" fill="url(#lampBeam)"/>
-     <path className="lamp-light-core" d="M356 253 C352 333 334 415 310 490 Q347 498 383 490 C371 414 361 333 356 253Z" fill="url(#lampBeam)"/>
-     <ellipse className="lamp-floor-glow" cx="337" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
+     {/* Cord exits from the rear underside of the angled shade, then hangs vertically under gravity. */}
+     <path className="lamp-pull-string" d="M380 184 L380 294" fill="none" stroke="#c5a45b" strokeWidth="2.5"/>
+     <path d="M377 184 L377 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
+     <circle cx="380" cy="301" r="8" fill="#090d0b" stroke="#657068" strokeWidth="2"/>
+     <circle cx="380" cy="301" r="2.5" fill="#ffe5a0"/>
+     {/* Wide, feathered light starts across the bulb's glowing lower surface, not the shade or a pin-point. */}
+     <path className="lamp-light-beam" d="M374 247 C360 310 292 420 210 492 Q338 520 432 492 C407 410 391 314 390 247 Q382 258 374 247Z" fill="url(#lampBeam)"/>
+     <path className="lamp-light-core" d="M375 250 C365 325 337 418 302 490 Q346 501 390 490 C401 410 391 326 389 250 Q382 258 375 250Z" fill="url(#lampBeam)"/>
+     <ellipse className="lamp-floor-glow" cx="340" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
     </g>
    </svg>
     <button type="button" className="lamp-rope-hit" onClick={pullLamp} aria-label={lampMode<0?"Pull the lamp cord to turn on the light":"Pull the lamp cord to change light colour"}></button>
