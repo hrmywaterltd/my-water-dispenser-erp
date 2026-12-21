@@ -1388,3 +1388,10 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .lamp-rope-hit:hover{background:#ffffff0a;outline:1px solid #ffffff25}
 @media(max-width:760px){.lamp-rope-hit{top:calc(50% + 56px);left:calc(50% + 27vw);width:60px;height:60px}}
 .lamp-light-beam,.lamp-light-core{transform:none!important;transform-origin:center top}
+
+
+/* Final lamp alignment: support terminates flush at the outer shade corner; beam starts at the rotated bulb tip. */
+.lamp-head-aim{transform-box:view-box;transform-origin:374px 153px;transform:rotate(-45deg)}
+.lamp-light-beam,.lamp-light-core{transform:none!important;transform-origin:356px 253px!important}
+.lamp-on .lamp-light-beam{opacity:.78;animation:lamp-beam-open 1.25s cubic-bezier(.2,.8,.2,1) both}
+.lamp-on .lamp-light-core{opacity:.22}
