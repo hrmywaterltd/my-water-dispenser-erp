@@ -1470,3 +1470,12 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .app-shell[class*="erp-theme-"] .employee-id-brand{color:var(--p-muted)!important}
 .app-shell[class*="erp-theme-"] .premium-employee-id .employee-id-photo{background:var(--p-raised)!important;border-color:var(--p-border)!important}
 .app-shell[class*="erp-theme-"] .employee-id-details{border-color:var(--p-border)!important}
+
+
+/* Minimal bulb-only glow: no projected beam or floor light. */
+.lamp-light-beam,
+.lamp-light-core,
+.lamp-floor-glow{display:none!important;opacity:0!important;filter:none!important;animation:none!important}
+.lamp-bulb{opacity:.28!important;filter:none!important;transition:opacity .35s ease,filter .35s ease!important}
+.lamp-on .lamp-bulb{opacity:1!important;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lamp-glow) 48%,transparent)) drop-shadow(0 0 7px color-mix(in srgb,var(--lamp-glow) 32%,transparent))!important}
+.lamp-login-screen.lamp-off .lamp-bulb{opacity:.18!important;filter:none!important}
