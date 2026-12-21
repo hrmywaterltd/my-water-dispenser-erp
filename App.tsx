@@ -61,42 +61,55 @@ function PublicEmployeeProfile({employee,loading,error}:{employee:any;loading:bo
 function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[lampMode,setLampMode]=useState(-1),[pulling,setPulling]=useState(false);
  const palettes=[{name:"gold",glow:"#ffd36a",deep:"#090806",accent:"#c99a32",soft:"#ffe5a0",panel:"#100f0b"},{name:"blue",glow:"#4d9fff",deep:"#050d1c",accent:"#2463a6",soft:"#a9d0ff",panel:"#091629"},{name:"teal",glow:"#38c8ae",deep:"#041513",accent:"#147c6c",soft:"#9be9d8",panel:"#09231f"},{name:"burgundy",glow:"#e36b8b",deep:"#17050d",accent:"#85223e",soft:"#f1aabd",panel:"#210b14"}];
  const palette=palettes[Math.max(0,lampMode)] ;
- const pullLamp=()=>{setPulling(true);setLampMode(v=>v<0?0:(v+1)%palettes.length);setError("");setNotice("");window.setTimeout(()=>setPulling(false),1050)};
+ const pullLamp=()=>{setPulling(true);setLampMode(v=>v<0?0:(v+1)%palettes.length);setError("");setNotice("");window.setTimeout(()=>setPulling(false),1150)};
  const submit=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError("");setNotice("");try{const{error}=await supabase!.auth.signInWithPassword({email:email.trim(),password});if(error)throw error}catch(err:any){setError(err?.message||"Authentication failed. Please try again.")}finally{setBusy(false)}};
  return <main className={`lamp-login-screen ${lampMode<0?"lamp-off":`lamp-on theme-${palette.name}`} ${pulling?"cord-pulling":""}`} style={{"--lamp-glow":palette.glow,"--lamp-accent":palette.accent,"--lamp-soft":palette.soft,"--lamp-panel":palette.panel} as React.CSSProperties}>
   <div className="lamp-atmosphere"/><div className="lamp-layout">
    <section className="lamp-stage" aria-label="Interactive lamp">
     <div className="lamp-brand">MY WATER <span>DISPENSER &amp; CO.</span></div>
-    <div className="lamp-halo"/><svg className="designer-lamp" viewBox="0 0 440 600" role="img" aria-label="Interactive hanging lamp">
-     <defs>
-      <linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#26302e"/><stop offset=".48" stopColor="#080d0d"/><stop offset="1" stopColor="#39413a"/></linearGradient>
-      <linearGradient id="lampShade" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#161d1b"/><stop offset=".5" stopColor="#090d0c"/><stop offset="1" stopColor="#303832"/></linearGradient>
-      <linearGradient id="lampRim" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff0ad"/><stop offset=".4" stopColor="var(--lamp-accent)"/><stop offset="1" stopColor="#493311"/></linearGradient>
-      <linearGradient id="lampBeam" x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--lamp-glow)" stopOpacity=".8"/><stop offset="1" stopColor="var(--lamp-glow)" stopOpacity="0"/></linearGradient>
-      <radialGradient id="lampBulb"><stop stopColor="#fff" /><stop offset=".42" stopColor="var(--lamp-soft)"/><stop offset="1" stopColor="var(--lamp-glow)" stopOpacity=".2"/></radialGradient>
-     </defs>
-     <g className="lamp-body">
-      <path className="lamp-light-beam" d="M204 198 L58 492 Q218 540 382 492 L236 198Z" fill="url(#lampBeam)"/>
-      <ellipse className="lamp-floor-glow" cx="220" cy="500" rx="185" ry="35" fill="var(--lamp-glow)"/>
-      <path d="M113 175 Q108 91 211 78 Q313 76 326 176 Q318 206 286 217 L147 217 Q117 207 113 175Z" fill="url(#lampShade)" stroke="#26302d" strokeWidth="4"/>
-      <path d="M104 185 Q216 145 337 178 Q281 208 105 218 Q85 207 104 185Z" fill="#050909" stroke="url(#lampRim)" strokeWidth="6"/>
-      <path d="M118 190 Q216 160 322 181" fill="none" stroke="#f4dc91" strokeOpacity=".45" strokeWidth="2"/>
-      <path d="M206 210 L206 226" stroke="#333c35" strokeWidth="5"/>
-      <path className="lamp-bulb" d="M194 226 Q194 213 206 213 Q218 213 218 226 Q218 236 206 240 Q194 236 194 226Z" fill="url(#lampBulb)" stroke="var(--lamp-accent)" strokeWidth="2"/>
-      <path d="M200 238 L212 238" stroke="#c4a65a" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M206 243 L206 255" stroke="#343b33" strokeWidth="3"/>
-      <path d="M108 474 L145 488 Q218 510 298 488 L333 474" fill="none" stroke="#080c0b" strokeWidth="4"/>
-      <ellipse cx="220" cy="506" rx="157" ry="23" fill="url(#lampMetal)" stroke="#3b4540" strokeWidth="5"/>
-      <ellipse cx="220" cy="501" rx="142" ry="13" fill="#101716"/>
-      <ellipse cx="220" cy="496" rx="13" ry="3.5" fill="#4b5144"/>
-     </g>
-     <g className="lamp-cord-assembly">
-      <path className="lamp-pull-string" d="M292 203 C292 245 292 279 292 318" fill="none" stroke="#9d8449" strokeWidth="3"/>
-      <path d="M290 203 C290 245 290 279 290 318" fill="none" stroke="#e5ce83" strokeOpacity=".45" strokeWidth="1"/>
-      <circle cx="292" cy="324" r="12" fill="#070c0b" stroke="var(--lamp-accent)" strokeWidth="4"/>
-      <circle cx="292" cy="324" r="4" fill="var(--lamp-soft)"/>
-     </g>
-    </svg>
+    <div className="lamp-halo"/><svg className="designer-lamp" viewBox="0 0 440 600" role="img" aria-label="Articulated desk lamp">
+    <defs>
+     <linearGradient id="lampBlack" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#39423e"/><stop offset=".28" stopColor="#151c1a"/><stop offset=".7" stopColor="#050908"/><stop offset="1" stopColor="#46504a"/></linearGradient>
+     <linearGradient id="lampBrass" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#61471b"/><stop offset=".25" stopColor="#f2d27c"/><stop offset=".5" stopColor="#9b712a"/><stop offset=".78" stopColor="#f5d98c"/><stop offset="1" stopColor="#594018"/></linearGradient>
+     <linearGradient id="lampInner" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff8d8"/><stop offset="1" stopColor="#b88936"/></linearGradient>
+     <linearGradient id="lampBeam" x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--lamp-glow)" stopOpacity=".86"/><stop offset="1" stopColor="var(--lamp-glow)" stopOpacity="0"/></linearGradient>
+     <radialGradient id="lampBulb"><stop stopColor="#fff"/><stop offset=".45" stopColor="var(--lamp-soft)"/><stop offset="1" stopColor="var(--lamp-glow)" stopOpacity=".3"/></radialGradient>
+     <linearGradient id="lampBase" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#414b45"/><stop offset=".3" stopColor="#171e1b"/><stop offset=".85" stopColor="#080c0b"/><stop offset="1" stopColor="#020404"/></linearGradient>
+    </defs>
+    <!-- Grounded weighted base: deliberately outside the moving assembly -->
+    <ellipse cx="220" cy="536" rx="112" ry="18" fill="#000" opacity=".42"/>
+    <ellipse cx="220" cy="524" rx="91" ry="18" fill="url(#lampBase)" stroke="#536058" strokeWidth="3"/>
+    <ellipse cx="220" cy="519" rx="77" ry="11" fill="#101614" stroke="#29332e" strokeWidth="2"/>
+    <ellipse cx="220" cy="516" rx="22" ry="4" fill="#59645a" opacity=".6"/>
+    <g className="lamp-upper-assembly">
+     <!-- lower fixed-height support column and articulated arm -->
+     <path d="M220 513 L220 390" stroke="#070b0a" strokeWidth="18" strokeLinecap="round"/>
+     <path d="M216 508 L216 393" stroke="#657068" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round"/>
+     <circle cx="220" cy="390" r="18" fill="url(#lampBlack)" stroke="url(#lampBrass)" strokeWidth="4"/>
+     <circle cx="220" cy="390" r="6" fill="#080c0b" stroke="#7e8a7f" strokeWidth="2"/>
+     <!-- slanted single support arm, matching the reference silhouette -->
+     <path d="M220 390 L288 205" stroke="#080d0c" strokeWidth="19" strokeLinecap="round"/>
+     <path d="M217 382 L283 207" stroke="#68736b" strokeOpacity=".65" strokeWidth="3.2" strokeLinecap="round"/>
+     <circle cx="288" cy="205" r="12" fill="url(#lampBlack)" stroke="url(#lampBrass)" strokeWidth="3"/>
+     <!-- compact dome head -->
+     <path d="M207 153 C210 93 245 64 291 64 C337 64 370 93 374 153 L367 176 Q290 198 213 176Z" fill="url(#lampBlack)" stroke="#29342e" strokeWidth="3"/>
+     <path d="M207 155 Q289 123 378 151 Q365 177 291 184 Q222 180 207 155Z" fill="#050807" stroke="url(#lampBrass)" strokeWidth="5"/>
+     <path d="M216 154 Q290 132 369 151" fill="none" stroke="#fff0b5" strokeOpacity=".42" strokeWidth="2"/>
+     <path d="M220 169 Q291 192 363 169 L354 181 Q289 203 228 181Z" fill="url(#lampInner)" opacity=".24"/>
+     <!-- real-size bulb/socket under shade; dark until switched on -->
+     <path d="M291 180 L291 191" stroke="#b38a3d" strokeWidth="5"/>
+     <path className="lamp-bulb" d="M280 197 Q280 183 291 183 Q302 183 302 197 L299 209 Q291 215 283 209Z" fill="url(#lampBulb)" stroke="var(--lamp-accent)" strokeWidth="2.5"/>
+     <path d="M284 210 L298 210 L296 216 L286 216Z" fill="#9b7a3d"/>
+     <!-- light is emitted only from bulb, directed down in a real shade cone -->
+     <path className="lamp-light-beam" d="M281 213 L190 501 Q291 520 391 493 L301 213Z" fill="url(#lampBeam)"/>
+     <ellipse className="lamp-floor-glow" cx="290" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
+     <!-- pull chain, attached to shade rim, with weighted finial -->
+     <path className="lamp-pull-string" d="M355 174 C357 220 357 257 357 294" fill="none" stroke="#c5a45b" strokeWidth="2.5"/>
+     <path d="M353 174 C355 221 355 258 355 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
+     <circle cx="357" cy="301" r="8" fill="#090d0b" stroke="url(#lampBrass)" strokeWidth="3"/>
+     <circle cx="357" cy="301" r="2.5" fill="#ffe5a0"/>
+    </g>
+   </svg>
     <button type="button" className="lamp-rope-hit" onClick={pullLamp} aria-label={lampMode<0?"Pull the lamp cord to turn on the light":"Pull the lamp cord to change light colour"}></button>
     
    </section>
@@ -117,7 +130,7 @@ function Workspace({user,signOut}:{user:any;signOut:()=>void}){
  const[active,setActive]=useState("dashboard"),[menu,setMenu]=useState(false),[profile,setProfile]=useState<any>(null),[appTheme,setAppTheme]=useState(()=>localStorage.getItem("mw-palette")||"default"),[themeMenu,setThemeMenu]=useState(false),[logoUrl,setLogoUrl]=useState(""),[language,setLanguage]=useState<"en"|"bn">(()=>localStorage.getItem("mw-language")==="bn"?"bn":"en");
  const current=modules.find(m=>m.id===active)||modules[0];
 
- useEffect(()=>{const root=document.documentElement;root.setAttribute("data-theme","light");root.setAttribute("data-palette",appTheme);root.style.setProperty("--mw-theme",({default:"#0b7180",gold:"#a67c20",blue:"#2866a8",teal:"#147c6c",burgundy:"#85223e"} as Record<string,string>)[appTheme]||"#0b7180");localStorage.setItem("mw-theme","light");localStorage.setItem("mw-palette",appTheme)},[appTheme]);
+ useEffect(()=>{const root=document.documentElement;root.setAttribute("data-theme",appTheme==="default"?"light":"dark");root.setAttribute("data-palette",appTheme);root.style.setProperty("--mw-theme",({default:"#0b7180",gold:"#9a6b13",blue:"#174b85",teal:"#075e52",burgundy:"#6f1833"} as Record<string,string>)[appTheme]||"#0b7180");localStorage.setItem("mw-theme",appTheme==="default"?"light":"dark");localStorage.setItem("mw-palette",appTheme)},[appTheme]);
  useEffect(()=>{supabase!.from("profiles").select("full_name,role").eq("id",user.id).maybeSingle().then(({data})=>setProfile(data))},[user.id]);
  useEffect(()=>{let alive=true;supabase!.from("employee_qr_settings").select("management_visible_fields").eq("id",true).maybeSingle().then(({data})=>{if(!alive)return;const font=data?.management_visible_fields?.__app_font_family||"Inter";document.documentElement.style.setProperty("--mw-app-font",font)});return()=>{alive=false}},[]);
  useEffect(()=>{(async()=>{const {data}=await supabase!.storage.from("company-assets").list("company",{limit:20});if((data||[]).some(x=>x.name==="logo"))setLogoUrl(supabase!.storage.from("company-assets").getPublicUrl("company/logo").data.publicUrl+"?v="+Date.now());else setLogoUrl("")})()},[]);
