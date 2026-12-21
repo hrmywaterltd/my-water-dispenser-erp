@@ -1062,3 +1062,54 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .technician-review-actions{display:flex;gap:7px;flex-wrap:wrap}.technician-review-actions button{border:0;border-radius:8px;padding:8px 11px;background:#e4f7ef;color:#087a5a;font-size:11px;font-weight:800;cursor:pointer}.technician-review-actions button.reject{background:#fff0ee;color:#bd4239}.technician-review-actions button:disabled{opacity:.55}.technician-review-status{padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800;text-transform:capitalize;background:#fff4dc;color:#966400}.technician-review-status.approved{background:#e4f7ef;color:#087a5a}.technician-review-status.rejected{background:#fff0ee;color:#bd4239}
 .technician-print-table{table-layout:fixed}.technician-print-table th:nth-child(1),.technician-print-table td:nth-child(1){width:13%}.technician-print-table th:nth-child(2),.technician-print-table td:nth-child(2){width:15%}.technician-print-table th:nth-child(3),.technician-print-table td:nth-child(3){width:13%}.technician-print-table th:nth-child(4),.technician-print-table td:nth-child(4){width:34%}.technician-print-table th:nth-child(5),.technician-print-table td:nth-child(5){width:15%}.technician-print-table th:nth-child(6),.technician-print-table td:nth-child(6){width:10%}
 @media(max-width:700px){.technician-detail-day{grid-template-columns:58px 30px minmax(0,1fr)!important}.technician-detail-summary{gap:6px}.technician-review-row{display:block}.technician-review-actions{margin-top:8px}}
+
+
+/* Interactive pull-cord lamp authentication */
+.lamp-login-screen{--lamp-glow:#f5c95b;--lamp-accent:#e7bd50;--lamp-soft:#fff0b8;--lamp-panel:#151713;position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#050708;color:#f8f5e9;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vw,56px);transition:background .8s ease,color .6s ease}
+.lamp-login-screen:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 28% 55%,color-mix(in srgb,var(--lamp-glow) 13%,transparent),transparent 46%),linear-gradient(125deg,#070909,#050708 55%,#090d0e);opacity:.5;transition:opacity .8s ease}
+.lamp-login-screen.lamp-on:before{opacity:1}
+.lamp-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 28% 53%,var(--lamp-glow),transparent 44%);opacity:0;filter:blur(35px);transition:opacity 1s ease}
+.lamp-on .lamp-atmosphere{opacity:.12}
+.lamp-layout{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);align-items:center;gap:clamp(22px,5vw,76px)}
+.lamp-stage{position:relative;min-height:min(690px,76vh);display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate}
+.lamp-brand{position:absolute;top:2%;left:50%;transform:translateX(-50%);font-family:Georgia,serif;font-size:clamp(19px,2.4vw,29px);font-weight:700;letter-spacing:.04em;color:var(--lamp-soft);white-space:nowrap;text-shadow:0 3px 22px var(--lamp-glow)}
+.lamp-brand span{display:block;text-align:center;margin-top:7px;font:600 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.34em;color:#a9aaa0}
+.lamp-halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--lamp-glow),transparent 66%);filter:blur(40px);opacity:0;transition:opacity 1s ease;z-index:-1}
+.lamp-on .lamp-halo{opacity:.23}
+.designer-lamp{width:min(76%,420px);max-height:590px;overflow:visible;filter:drop-shadow(0 18px 30px #000b);transition:filter .8s ease,transform .6s ease}
+.lamp-on .designer-lamp{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--lamp-glow) 40%,transparent)) drop-shadow(0 18px 30px #000b)}
+.lamp-floor-glow{opacity:0;transition:opacity .9s ease}.lamp-on .lamp-floor-glow{opacity:1}
+.lamp-shade{filter:brightness(.48);transition:filter .8s ease}.lamp-on .lamp-shade{filter:brightness(1.16) drop-shadow(0 0 22px var(--lamp-glow))}
+.lamp-rope-hit{position:absolute;z-index:3;top:25%;left:50%;width:80px;height:300px;transform:translateX(42px);border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation}
+.lamp-rope-hit svg{width:100%;height:100%;overflow:visible}
+.lamp-cord{fill:none;stroke:#182323;stroke-width:7;stroke-linecap:round;filter:drop-shadow(1px 2px 2px #000)}
+.lamp-cord-pull{fill:var(--lamp-accent);stroke:#f5e6a5;stroke-width:3;transition:fill .5s ease}
+.lamp-rope-hit:hover .lamp-cord-pull{filter:drop-shadow(0 0 9px var(--lamp-glow))}
+.lamp-rope-hit:active svg{animation:lamp-pull .38s ease}
+@keyframes lamp-pull{0%,100%{transform:translateY(0)}35%{transform:translateY(15px)}70%{transform:translateY(-4px)}}
+.lamp-rope-hint{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.2em;font-weight:800;color:#a9aaa0;white-space:nowrap;opacity:.8}
+.lamp-caption{position:absolute;bottom:3%;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#929b96}
+.lamp-auth-wrap{opacity:1;transform:translateY(0) scale(1);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
+.lamp-auth-wrap.is-hidden{opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;visibility:hidden}
+.lamp-auth-card{width:100%;max-width:420px;margin:auto;padding:clamp(25px,3.4vw,39px);border:1px solid color-mix(in srgb,var(--lamp-accent) 27%,#ffffff12);border-radius:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--lamp-panel) 94%,#fff 6%),color-mix(in srgb,var(--lamp-panel) 94%,#000 6%));box-shadow:0 24px 85px #0008,0 0 42px color-mix(in srgb,var(--lamp-glow) 9%,transparent);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:stretch;transition:background .7s ease,border-color .7s ease,box-shadow .7s ease}
+.lamp-card-top{display:flex;justify-content:space-between;align-items:center;color:var(--lamp-soft);font-size:9px;font-weight:800;letter-spacing:.2em}
+.lamp-card-top i{width:7px;height:7px;border-radius:50%;background:var(--lamp-glow);box-shadow:0 0 12px var(--lamp-glow)}
+.lamp-auth-card h1{font-family:Georgia,serif;font-size:clamp(30px,3vw,40px);font-weight:500;margin:22px 0 5px;color:#fff}
+.lamp-auth-card>p{font-size:12px;color:#9ca7a1;margin:0 0 21px;line-height:1.6}
+.lamp-auth-tabs{display:flex;gap:23px;border-bottom:1px solid #ffffff18;margin-bottom:12px}
+.lamp-auth-tabs button{position:relative;border:0;background:none;color:#87918c;padding:10px 0;font:600 12px Inter,Arial,sans-serif;cursor:pointer}
+.lamp-auth-tabs button.active{color:var(--lamp-soft)}
+.lamp-auth-tabs button.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--lamp-accent);box-shadow:0 0 10px var(--lamp-glow)}
+.lamp-auth-card label{font-size:10px;font-weight:700;color:#d4d9d3;margin:13px 0 7px}
+.lamp-auth-card input{width:100%;height:47px;border:1px solid #ffffff20;border-radius:10px;background:#050908a8;color:#fff;padding:0 14px;font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.lamp-auth-card input:focus{border-color:var(--lamp-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lamp-glow) 13%,transparent)}
+.lamp-auth-card input::placeholder{color:#77817c}
+.lamp-auth-submit{height:48px;margin:22px 0 15px;border:1px solid color-mix(in srgb,var(--lamp-accent) 75%,white 10%);border-radius:11px;background:linear-gradient(120deg,color-mix(in srgb,var(--lamp-accent) 90%,#fff 10%),var(--lamp-accent));color:#11150f;font:800 13px Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px color-mix(in srgb,var(--lamp-glow) 20%,transparent);transition:filter .2s,transform .2s,box-shadow .5s}
+.lamp-auth-submit:hover{filter:brightness(1.1);transform:translateY(-1px)}.lamp-auth-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.lamp-auth-foot{font-size:9px;letter-spacing:.08em;text-align:center;color:#8d9891}
+.lamp-auth-error,.lamp-auth-notice{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5}.lamp-auth-error{background:#481d1c;color:#ffd1cc}.lamp-auth-notice{background:#153b31;color:#c4f3df}
+.lamp-footer{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#68736d;font-size:8px;letter-spacing:.22em}.lamp-footer span{color:var(--lamp-accent);padding:0 7px}
+.theme-blue .lamp-brand,.theme-teal .lamp-brand,.theme-olive .lamp-brand{color:var(--lamp-soft)}
+@media(max-width:760px){.lamp-login-screen{padding:22px 17px 48px;min-height:100svh}.lamp-layout{grid-template-columns:1fr;gap:0;max-width:510px}.lamp-stage{min-height:45svh;max-height:430px}.lamp-brand{top:0;font-size:21px}.designer-lamp{width:min(58%,270px);max-height:360px}.lamp-rope-hit{top:23%;height:205px;width:56px;transform:translateX(25px)}.lamp-caption{bottom:0;font-size:8px}.lamp-auth-card{max-width:440px;padding:23px 22px}.lamp-auth-card h1{margin-top:15px;font-size:30px}.lamp-auth-card>p{margin-bottom:13px}.lamp-auth-card label{margin-top:10px}.lamp-auth-submit{margin-top:17px}.lamp-footer{bottom:12px}}
+@media(max-height:760px) and (min-width:761px){.lamp-stage{min-height:590px}.designer-lamp{width:65%;max-height:490px}.lamp-rope-hit{top:22%;height:250px}}
+@media(prefers-reduced-motion:reduce){.lamp-login-screen *{animation:none!important;transition:none!important}}
