@@ -86,8 +86,10 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      <path d="M220 513 L220 390" stroke="#070b0a" strokeWidth="18" strokeLinecap="round"/>
      <path d="M216 508 L216 393" stroke="#657068" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round"/>
      {/* Continuous bent support with no decorative ring at the elbow */}
-     <path d="M220 513 L220 390 Q220 378 224 367 L374 153" fill="none" stroke="#070b0a" strokeWidth="19" strokeLinecap="butt" strokeLinejoin="round"/>
-     <path d="M216 508 L216 393 Q216 380 220 368 L369 155" fill="none" stroke="#68736b" strokeOpacity=".65" strokeWidth="3.2" strokeLinecap="butt" strokeLinejoin="round"/>
+     <path d="M220 513 L220 390 Q220 378 224 367 L374 153" fill="none" stroke="#070b0a" strokeWidth="19" strokeLinecap="round" strokeLinejoin="round"/>
+     <path d="M216 508 L216 393 Q216 380 220 368 L374 153" fill="none" stroke="#68736b" strokeOpacity=".65" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/>
+     {/* Flush, dark pivot cap bridges the support end and the shade's outer corner without a decorative ring. */}
+     <circle cx="374" cy="153" r="8.5" fill="#111916" stroke="#4b5750" strokeWidth="1.5"/>
      <g className="lamp-head-aim">
       <path d="M207 153 C210 93 245 64 291 64 C337 64 370 93 374 153 L367 176 Q290 198 213 176Z" fill="url(#lampBlack)" stroke="#29342e" strokeWidth="3"/>
       <path d="M207 155 Q289 123 378 151 Q365 177 291 184 Q222 180 207 155Z" fill="#050807" stroke="#29342e" strokeWidth="4"/>
@@ -102,10 +104,10 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      <path d="M377 184 L377 294" fill="none" stroke="#fff0b7" strokeOpacity=".4" strokeWidth="1"/>
      <circle cx="380" cy="301" r="8" fill="#090d0b" stroke="#657068" strokeWidth="2"/>
      <circle cx="380" cy="301" r="2.5" fill="#ffe5a0"/>
-     {/* Wide, feathered light starts across the bulb's glowing lower surface, not the shade or a pin-point. */}
-     <path className="lamp-light-beam" d="M374 247 C360 310 292 420 210 492 Q338 520 432 492 C407 410 391 314 390 247 Q382 258 374 247Z" fill="url(#lampBeam)"/>
-     <path className="lamp-light-core" d="M375 250 C365 325 337 418 302 490 Q346 501 390 490 C401 410 391 326 389 250 Q382 258 375 250Z" fill="url(#lampBeam)"/>
-     <ellipse className="lamp-floor-glow" cx="340" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
+     {/* Beam begins along the bulb's full transformed lower contour (not beside the shade). */}
+     <path className="lamp-light-beam" d="M367 94 Q375 111 383 112 C397 222 430 370 470 492 Q385 520 286 492 C326 360 352 220 367 94Z" fill="url(#lampBeam)"/>
+     <path className="lamp-light-core" d="M367 96 Q375 111 383 112 C389 235 399 375 412 490 Q380 501 344 490 C356 365 365 232 367 96Z" fill="url(#lampBeam)"/>
+     <ellipse className="lamp-floor-glow" cx="378" cy="500" rx="108" ry="17" fill="var(--lamp-glow)"/>
     </g>
    </svg>
     <button type="button" className="lamp-rope-hit" onClick={pullLamp} aria-label={lampMode<0?"Pull the lamp cord to turn on the light":"Pull the lamp cord to change light colour"}></button>
