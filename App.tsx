@@ -86,7 +86,7 @@ function Login(){const[email,setEmail]=useState(""),[password,setPassword]=useSt
      <label htmlFor="lamp-email">Email address</label><input id="lamp-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@company.com"/>
      <label htmlFor="lamp-password">Password</label><input id="lamp-password" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password"/>
      {error&&<div className="lamp-auth-error">{error}</div>}{notice&&<div className="lamp-auth-notice">{notice}</div>}
-     <button className="lamp-auth-submit" disabled={busy}>{busy?(mode==="login"?"Signing in…":"Creating…"):(mode==="login"?"Sign In":"Create Account")}</button>
+     <button className="lamp-auth-submit" disabled={busy}>{busy?"Signing in…":"Sign In"}</button>
      <small className="lamp-auth-foot">Secure access · My Water Dispenser &amp; Co.</small>
     </form>
    </section>
