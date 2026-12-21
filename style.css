@@ -1368,12 +1368,12 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .app-shell[class*="erp-theme-"] .content .entry-form,.app-shell[class*="erp-theme-"] .content .quick,.app-shell[class*="erp-theme-"] .content .date{background:var(--p-raised)!important}
 .app-shell[class*="erp-theme-"] .content .quick span,.app-shell[class*="erp-theme-"] .content .module-icon{color:var(--p-accent)!important}
 .app-shell[class*="erp-theme-"] .content .module-icon{background:var(--p-raised)!important}
-.lamp-head-aim{transform-box:view-box;transform-origin:288px 205px;transform:rotate(-45deg)}
+.lamp-head-aim{transform-box:view-box;transform-origin:355px 160px;transform:rotate(-45deg)}
 .lamp-light-beam{opacity:0;transform-origin:291px 215px;transition:opacity 1s ease}
 .lamp-on .lamp-light-beam{opacity:.8;animation:lamp-beam-open 1.25s cubic-bezier(.2,.8,.2,1) both}
 .lamp-light-core{opacity:0;transition:opacity 1.1s ease}
 .lamp-on .lamp-light-core{opacity:.2}
-.lamp-bulb{transform:scale(1.12);transform-origin:291px 200px}
+.lamp-bulb{transform:scale(1.18);transform-origin:291px 192px}
 .lamp-rope-hit{top:calc(50% - 9px);left:calc(50% + min(23.4vw,118px));width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:transparent}
 .lamp-rope-hit:hover{background:#ffffff0a;outline:1px solid #ffffff22}
 @media(max-width:760px){.lamp-rope-hit{top:calc(50% - 5px);left:calc(50% + 23.4vw);width:36px;height:36px}}
@@ -1382,3 +1382,9 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .lamp-rope-hit{top:calc(50% - min(17vw,66px));left:calc(50% + min(32vw,159px));width:34px;height:34px;transform:translate(-50%,-50%);border:0;background:transparent;outline-offset:2px}
 .lamp-rope-hit:hover{background:#ffffff08;outline:1px solid #ffffff20}
 @media(max-width:760px){.lamp-rope-hit{top:calc(50% - 17vw);left:calc(50% + 32vw);width:32px;height:32px}}
+
+/* Vertical pull cord, larger touch target, and naturally downward-spreading light */
+.lamp-rope-hit{top:calc(50% + 55px);left:calc(50% + min(27vw,135px));width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+.lamp-rope-hit:hover{background:#ffffff0a;outline:1px solid #ffffff25}
+@media(max-width:760px){.lamp-rope-hit{top:calc(50% + 56px);left:calc(50% + 27vw);width:60px;height:60px}}
+.lamp-light-beam,.lamp-light-core{transform:none!important;transform-origin:center top}
