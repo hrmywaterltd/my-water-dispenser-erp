@@ -1573,3 +1573,45 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .project-member-card .member-card-info b{font-size:13px}
 .project-member-card .member-card-info small{font-size:10px}
 @media(max-width:650px){.mr-stat{min-height:102px!important;padding:10px!important}.mr-stat b{font-size:16px!important}.project-danger-zone{align-items:flex-start;flex-direction:column}.project-detail-hero>img{width:58px;height:58px}}
+
+/* Rental project details and monthly ledger refinements */
+.project-preview-backdrop{z-index:10050!important}
+.project-preview-modal{position:relative;width:min(94vw,1100px);height:min(90vh,900px);display:flex;align-items:center;justify-content:center;padding:18px;border-radius:16px;background:var(--mw-surface);border:1px solid var(--mw-line);overflow:hidden}
+.project-preview-modal>.icon-btn{position:absolute;right:10px;top:10px;z-index:2}
+.project-preview-modal>img{max-width:100%;max-height:100%;object-fit:contain}
+.project-preview-modal>iframe{width:100%;height:100%;border:0;background:#fff}
+.project-documents-grid{align-items:start}
+.project-doc-item{min-width:0;display:grid;gap:7px}
+.project-doc-preview{width:100%;padding:7px;border:1px solid var(--mw-line);border-radius:10px;background:var(--mw-raised);color:var(--mw-ink);cursor:pointer}
+.project-doc-preview img{display:block;width:100%;height:112px;object-fit:contain;border-radius:6px}
+.project-doc-item p{margin:0;padding:8px 9px;border:1px solid var(--mw-line);border-radius:8px;background:var(--mw-surface);color:var(--mw-ink);font-size:11px;overflow-wrap:anywhere}
+.mr-collection-gauge{border-width:1px!important;border-color:var(--mw-line)!important;background:var(--mw-surface)!important}
+.mr-collection-gauge span{background:var(--mw-accent)!important}
+.mr-year-btn{width:29px!important;height:29px!important;min-width:29px!important;border-radius:8px!important;border:1px solid var(--mw-line)!important;background:var(--mw-surface)!important;color:var(--mw-ink)!important;font-size:17px!important;line-height:1!important;box-shadow:none!important}
+.mr-year-btn:hover{background:var(--mw-raised)!important}
+.mr-ledger-card{min-width:0}
+.mr-table-wrap{overflow:visible!important}
+.mr-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.mr-table th,.mr-table td{padding:5px 4px!important;font-size:9px!important;overflow-wrap:anywhere}
+.mr-table th{white-space:normal!important}
+@media print{
+ @page{size:A4 landscape;margin:7mm}
+ body *{visibility:hidden!important}
+ .monthly-rent-page,.monthly-rent-page *{visibility:visible!important}
+ .monthly-rent-page{position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important}
+ .monthly-rent-page .mr-heading,.monthly-rent-page .mr-project-toolbar,.monthly-rent-page .mr-stats,.monthly-rent-page .mr-customer-card,.monthly-rent-page .mr-ledger-actions,.monthly-rent-page .mr-ledger-foot{display:none!important}
+ .monthly-rent-page .mr-workspace,.monthly-rent-page .mr-ledger-card{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ .monthly-rent-page .mr-ledger-head{padding:0 0 7px!important;border:0!important}
+ .monthly-rent-page .mr-ledger-head h3{font-size:14px!important;color:#111!important}
+ .monthly-rent-page .mr-ledger-head span{font-size:9px!important;color:#333!important}
+ .monthly-rent-page .mr-table-wrap{overflow:visible!important}
+ .monthly-rent-page .mr-table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+ .monthly-rent-page .mr-table th,.monthly-rent-page .mr-table td{border:1px solid #555!important;padding:5px 3px!important;font-size:8px!important;color:#111!important;background:#fff!important;white-space:normal!important}
+ .monthly-rent-page .mr-print-signatures{display:flex!important;justify-content:space-between!important;align-items:end!important;margin-top:18px!important;color:#111!important}
+ .monthly-rent-page .mr-print-signatures>div{width:27%;border-top:1px solid #222;padding-top:5px;text-align:center;font-size:9px}
+ .monthly-rent-page .mr-print-seal{width:68px!important;height:68px!important;border:1px solid #222!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+}
+.mr-print-signatures{display:none}
+@media(max-width:700px){.mr-table-wrap{overflow-x:auto!important}.mr-table{min-width:760px}}
+.project-detail-sections,.project-form-sections{min-width:0;overflow:visible!important}
+.project-detail-sections>section,.project-form-sections>section{min-width:0;overflow:visible!important}
