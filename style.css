@@ -1615,3 +1615,20 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 @media(max-width:700px){.mr-table-wrap{overflow-x:auto!important}.mr-table{min-width:760px}}
 .project-detail-sections,.project-form-sections{min-width:0;overflow:visible!important}
 .project-detail-sections>section,.project-form-sections>section{min-width:0;overflow:visible!important}
+
+.project-edit-documents{display:grid;gap:8px;margin-top:9px}
+.project-edit-documents>div{display:grid;grid-template-columns:minmax(90px,1fr) minmax(120px,1.5fr) auto;align-items:center;gap:8px;padding:8px;border:1px solid var(--mw-line);border-radius:9px;background:var(--mw-raised)}
+.project-edit-documents span{font-size:11px;color:var(--mw-ink);overflow-wrap:anywhere}
+.project-edit-documents input{min-width:0;width:100%;padding:8px 10px;border:1px solid var(--mw-line);border-radius:7px;background:var(--mw-surface);color:var(--mw-ink)}
+.project-edit-documents .danger-btn{padding:7px 10px;font-size:10px}
+.project-preview-modal .icon-btn{background:var(--mw-surface)!important;color:var(--mw-ink)!important;border:1px solid var(--mw-line)!important}
+.mr-collection-gauge{height:15px!important;padding:2px!important;border-width:1px!important;border-color:var(--mw-line)!important;background:#fff!important}
+.mr-collection-gauge span{height:100%!important;background:var(--mw-accent)!important;border-radius:99px!important}
+.mr-stat:first-child{border-radius:18px 0 0 18px!important}
+.mr-stat:last-child{border-radius:0 18px 18px 0!important}
+.mr-stats{border-radius:18px!important;overflow:hidden!important}
+.mr-year-btn{border-radius:7px!important}
+.project-form-sections,.project-detail-sections{display:block!important}
+.project-form-sections>section,.project-detail-sections>section{display:block!important;max-height:none!important;min-height:0!important}
+.project-edit-documents input{font-size:11px}
+@media(max-width:600px){.project-edit-documents>div{grid-template-columns:1fr}.mr-stat:first-child,.mr-stat:last-child{border-radius:0!important}}
