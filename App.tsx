@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, Building2, CalendarDays, ClipboardList, CreditCard, LayoutDashboard, Menu, Mic, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2, Pencil, Printer } from "lucide-react";
+import { Activity, Banknote, Bell, Boxes, BriefcaseBusiness, Building2, CalendarDays, ClipboardList, CreditCard, FolderKanban, LayoutDashboard, Menu, Mic, PackagePlus, Receipt, Settings, ShoppingCart, Truck, Users, Wrench, X, RefreshCw, Plus, Search, Trash2, Pencil, Printer } from "lucide-react";
 import { isCloudConfigured, supabase } from "./lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
 
@@ -24,7 +24,7 @@ const modules:ModuleDef[]=[
 {id:"attendance",name:"Attendance",group:"People",desc:"Daily attendance and work hours",table:"attendance",icon:CalendarDays,fields:[{key:"employee_id",label:"Employee",type:"select",ref:"employees",required:true},{key:"attendance_date",label:"Date",type:"date",required:true},{key:"status",label:"Status",type:"select",options:["present","absent","late","leave","half_day"],required:true},{key:"check_in",label:"Check in",type:"time"},{key:"check_out",label:"Check out",type:"time"},{key:"notes",label:"Notes",type:"textarea"}],columns:["attendance_date","employee_id","status","check_in","check_out"]},
 {id:"payroll",name:"Payroll",group:"People",desc:"Salary, advances, deductions and payments",table:"payroll",icon:BriefcaseBusiness,fields:[{key:"employee_id",label:"Employee",type:"select",ref:"employees",required:true},{key:"payroll_month",label:"Payroll month",type:"date",required:true},{key:"base_salary",label:"Base salary (৳)",type:"number",required:true},{key:"allowance",label:"Allowance (৳)",type:"number"},{key:"deduction",label:"Deduction (৳)",type:"number"},{key:"advance_adjustment",label:"Advance adjustment (৳)",type:"number"},{key:"paid",label:"Paid (৳)",type:"number"},{key:"payment_date",label:"Payment date",type:"date"},{key:"payment_method",label:"Payment method"}],columns:["payroll_month","employee_id","base_salary","net_pay","paid","payment_date"]},
 {id:"advances",name:"Employee Advances",group:"People",desc:"Employee advances and recovery",table:"employee_advances",icon:Banknote,fields:[{key:"employee_id",label:"Employee",type:"select",ref:"employees",required:true},{key:"advance_date",label:"Date",type:"date",required:true},{key:"amount",label:"Advance amount (৳)",type:"number",required:true},{key:"paid_back",label:"Repaid (৳)",type:"number"},{key:"notes",label:"Notes",type:"textarea"}],columns:["advance_date","employee_id","amount","paid_back","notes"]},
-{id:"projects",name:"Projects",group:"Rental",desc:"Create and manage rental projects",icon:FolderKanban}
+{id:"projects",name:"Projects",group:"Rental",desc:"Create and manage rental projects",icon:FolderKanban},
 ];
 const groups=["Overview","Accounts","Rental","People"];
 const money=(v:any)=>new Intl.NumberFormat("en-BD",{style:"currency",currency:"BDT",maximumFractionDigits:0}).format(Number(v||0));
