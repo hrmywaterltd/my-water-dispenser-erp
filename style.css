@@ -1711,3 +1711,15 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 
 /* Compact year navigation */
 .mr-year-btn{width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--mw-muted)!important;font-size:15px!important;font-weight:500!important;box-shadow:none!important}.mr-year-btn:hover{background:var(--mw-raised)!important;color:var(--mw-ink)!important}
+
+
+/* Monthly rent print corrections: two signatures and a geometrically circular seal. */
+.mr-print-project-details{display:none}
+.mr-print-signatures{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 92px!important;align-items:end!important;gap:34px!important}
+.mr-print-signatures .mr-print-seal{width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;aspect-ratio:1/1!important;box-sizing:border-box!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;overflow:hidden!important}
+.renewal-add-btn{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+@media print{
+ .monthly-rent-page .mr-print-project-details{display:grid!important;gap:2px!important;margin-top:5px!important;text-align:center!important;font-size:7.5px!important;line-height:1.3!important;color:#222!important}
+ .monthly-rent-page .mr-print-signatures{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 86px!important;gap:28px!important}
+ .monthly-rent-page .mr-print-signatures .mr-print-seal{width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;aspect-ratio:1/1!important;border-radius:50%!important;border:1px solid #222!important}
+}
