@@ -1534,3 +1534,7 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .projects-manage-page .project-member-card{min-width:0}
 @media(max-width:760px){.project-members-grid{grid-template-columns:1fr!important}.project-member-card{align-items:flex-start!important;min-height:0}.project-member-card .project-manage-actions{flex-direction:row;flex-wrap:wrap;align-self:center}}
 @media(max-width:520px){.mr-stats{border-radius:20px!important}.mr-stat{min-height:138px;padding:14px!important}.mr-stat b{white-space:normal!important;overflow-wrap:anywhere}.project-member-card{gap:9px!important;padding:11px!important}.project-member-card .member-card-top{flex-basis:42px;width:42px;height:42px}.project-logo-avatar{flex-basis:42px}}
+
+.mr-collection-gauge{height:20px;padding:3px;background:#07113b;border-color:#20b6d0}
+.mr-collection-gauge span{background:linear-gradient(90deg,#153b80 0%,#12699f 55%,#12a9c9 100%)}
+.mr-collection-gauge i{display:block;position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:#22c8e6;box-shadow:0 0 5px rgba(34,200,230,.3)}
