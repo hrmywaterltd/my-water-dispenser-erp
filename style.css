@@ -1499,3 +1499,38 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .mr-stat .mr-overdue-note{display:block;margin-top:8px;color:#c62828;font-size:10px;font-style:normal;font-weight:750;white-space:normal}
 .mr-stat:has(.mr-overdue-note) b{color:#c62828}
 @media(max-width:650px){.project-members-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-member-card{padding:12px}.project-member-card .member-card-badges{flex-wrap:wrap}}
+
+/* Monthly rent summary: soft blue lead tile and pill-shaped collection gauge. */
+.mr-stats{border-radius:28px!important;overflow:hidden;border-color:#dce8ee!important;box-shadow:0 1px 2px rgba(17,42,58,.035)}
+.mr-stat{min-height:158px;padding:22px 24px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.mr-stat:first-child{background:#eaf5fb!important}
+.mr-stat:first-child span{color:#547184}
+.mr-stat:first-child b{color:#102c3b}
+.mr-stat:not(:first-child){background:var(--mw-surface)!important}
+.mr-stat b{margin:20px 0 7px!important}
+.mr-collection-gauge{position:relative;width:100%;height:17px;margin:12px 0 7px;border:2px solid #16a9c4;border-radius:999px;padding:3px;overflow:hidden;background:#07133c;box-sizing:border-box}
+.mr-collection-gauge span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#143c83,#1689b7,#20c6dc);transition:width .35s ease}
+.mr-collection-gauge i{display:none}
+.mr-collection-percent{font-size:11px!important;font-weight:750;color:var(--mw-muted)!important;margin:0!important;line-height:1.3}
+.mr-stat .mr-overdue-note{color:#c62828!important;font-size:10px!important;line-height:1.35}
+.mr-project-logo{object-fit:cover;flex:0 0 38px;border-radius:50%;padding:0;background:#fff}
+.project-logo-avatar{object-fit:cover;padding:0!important;border-radius:13px!important;overflow:hidden;flex:0 0 52px}
+.project-logo-upload{display:flex;flex-direction:column;gap:7px;margin:0 0 15px;padding:12px;border:1px dashed var(--mw-line);border-radius:10px;color:var(--mw-ink);font-size:12px}
+.project-logo-upload input{max-width:100%;color:var(--mw-ink)}
+.project-logo-upload small{color:var(--mw-muted)}
+/* Two wide project profiles per row; keep card contents in a stable horizontal layout in Manage too. */
+.project-members-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.project-member-card{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;min-height:118px;padding:16px!important;overflow:hidden}
+.project-member-card .member-card-top{flex:0 0 52px;width:52px;height:52px;align-self:center}
+.project-member-card .member-card-body{flex:1 1 auto;min-width:0;display:flex!important;flex-direction:column;align-items:flex-start;gap:10px}
+.project-member-card .member-card-info{min-width:0;width:100%}
+.project-member-card .member-card-info b,.project-member-card .member-card-info small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.project-member-card .member-card-badges{display:flex;flex-wrap:wrap;gap:5px;max-width:100%}
+.project-member-card .member-mini-badge{white-space:normal;overflow-wrap:anywhere}
+.project-member-card .project-manage-actions{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0!important}
+.project-member-card .project-manage-actions button{white-space:nowrap}
+.projects-manage-page .members-filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.projects-manage-page .members-filter-hint{font-size:11px;color:var(--mw-muted)}
+.projects-manage-page .project-member-card{min-width:0}
+@media(max-width:760px){.project-members-grid{grid-template-columns:1fr!important}.project-member-card{align-items:flex-start!important;min-height:0}.project-member-card .project-manage-actions{flex-direction:row;flex-wrap:wrap;align-self:center}}
+@media(max-width:520px){.mr-stats{border-radius:20px!important}.mr-stat{min-height:138px;padding:14px!important}.mr-stat b{white-space:normal!important;overflow-wrap:anywhere}.project-member-card{gap:9px!important;padding:11px!important}.project-member-card .member-card-top{flex-basis:42px;width:42px;height:42px}.project-logo-avatar{flex-basis:42px}}
