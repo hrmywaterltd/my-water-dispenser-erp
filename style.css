@@ -1538,3 +1538,38 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .mr-collection-gauge{height:20px;padding:3px;background:#07113b;border-color:#20b6d0}
 .mr-collection-gauge span{background:linear-gradient(90deg,#153b80 0%,#12699f 55%,#12a9c9 100%)}
 .mr-collection-gauge i{display:block;position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:#22c8e6;box-shadow:0 0 5px rgba(34,200,230,.3)}
+
+/* Remove the decorative green status dot from member and project profile cards. */
+.member-status-dot{display:none!important}
+/* Compact, theme-aware rent summary. */
+.mr-stat{min-height:116px!important;padding:13px 17px!important}
+.mr-stat b{margin:8px 0 4px!important;line-height:1.25!important}
+.mr-stat:first-child{background:color-mix(in srgb,var(--mw-accent) 9%,var(--mw-surface))!important}
+.mr-stat:first-child span,.mr-stat:first-child b{color:var(--mw-ink)!important}
+.mr-collection-gauge{height:18px!important;margin:7px 0 4px!important;padding:2px!important;background:#fff!important;border:1px solid var(--mw-line)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)!important}
+.mr-collection-gauge span{background:var(--mw-accent)!important;border-radius:999px!important}
+.mr-collection-gauge i{display:none!important}
+.mr-collection-percent{color:var(--mw-ink)!important;font-size:10px!important}
+.project-detail-hero{display:flex;align-items:center;gap:16px}
+.project-detail-hero>img{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1px solid var(--mw-line)}
+.project-detail-hero>div{flex:1;min-width:0}
+.project-detail-hero h3{margin:0 0 5px!important;font-size:17px!important}
+.project-detail-hero p{margin:0 0 9px;color:var(--mw-muted);font-size:11px}
+.project-progress-track{height:7px;border-radius:99px;background:var(--mw-raised);overflow:hidden}
+.project-progress-track span{display:block;height:100%;border-radius:99px;background:var(--mw-accent)}
+.project-history-list{display:grid;gap:8px;margin-top:12px}
+.project-history-list>div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 12px;border:1px solid var(--mw-line);border-radius:9px;background:var(--mw-raised)}
+.project-history-list b{font-size:12px;color:var(--mw-ink)}
+.project-history-list span,.project-history-list small{font-size:10px;color:var(--mw-muted)}
+.project-history-list small{grid-column:1/-1}
+.project-documents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.project-documents-grid a{min-width:0;display:grid;gap:6px;padding:8px;border:1px solid var(--mw-line);border-radius:9px;color:var(--mw-ink);text-decoration:none;font-size:11px;overflow-wrap:anywhere}
+.project-documents-grid img{width:100%;height:105px;object-fit:cover;border-radius:6px}
+.project-danger-zone{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 4px;padding:14px;border:1px solid color-mix(in srgb,#c62828 35%,var(--mw-line));border-radius:12px;background:color-mix(in srgb,#c62828 5%,var(--mw-surface))}
+.project-danger-zone>div{display:grid;gap:4px;min-width:0}
+.project-danger-zone b{font-size:12px;color:#c62828}
+.project-danger-zone small{font-size:10px;color:var(--mw-muted)}
+.project-manage-actions{margin-left:10px!important}
+.project-member-card .member-card-info b{font-size:13px}
+.project-member-card .member-card-info small{font-size:10px}
+@media(max-width:650px){.mr-stat{min-height:102px!important;padding:10px!important}.mr-stat b{font-size:16px!important}.project-danger-zone{align-items:flex-start;flex-direction:column}.project-detail-hero>img{width:58px;height:58px}}
