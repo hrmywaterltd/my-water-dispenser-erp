@@ -1708,3 +1708,6 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  .monthly-rent-page .mr-print-signatures>div{color:#111!important}
  .monthly-rent-page .mr-print-signatures .mr-print-seal{width:86px;height:86px;min-height:86px}
 }
+
+/* Compact year navigation */
+.mr-year-btn{width:22px!important;height:22px!important;min-width:22px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--mw-muted)!important;font-size:15px!important;font-weight:500!important;box-shadow:none!important}.mr-year-btn:hover{background:var(--mw-raised)!important;color:var(--mw-ink)!important}
