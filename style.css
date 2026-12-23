@@ -1773,3 +1773,6 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .app-shell .content .management-card small{font-size:10px!important;line-height:1.5!important;color:var(--mw-muted)!important}
 .app-shell .content .management-card span{margin-top:auto!important;color:var(--mw-accent)!important;font-size:10px!important;font-weight:700!important}
 .app-shell .content .management-card:hover{border-color:var(--mw-accent)!important;transform:translateY(-2px)!important}
+
+.app-shell[class*="erp-theme-"] .erp-theme-menu button{color:var(--theme-color,var(--p-text))!important}
+.app-shell[class*="erp-theme-"] .erp-theme-menu button:first-child{color:#fff!important}
