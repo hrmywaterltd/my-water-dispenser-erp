@@ -1807,3 +1807,11 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .mr-manage-danger p{max-width:650px;margin:6px 0 0;color:var(--mw-muted);font-size:11px;line-height:1.6}
 .mr-manage-danger .danger-btn{flex-shrink:0}
 @media(max-width:760px){.monthly-rent-page .mr-project-toolbar{justify-content:center!important;gap:9px!important;padding:10px!important}.monthly-rent-page .mr-project-toolbar>select,.monthly-rent-page .mr-search{flex:1 1 100%!important;margin:0!important}.monthly-rent-page .mr-project-chips{order:0;flex-basis:100%;justify-content:flex-start!important}.mr-collect-form-full .mr-collect-grid{grid-template-columns:1fr!important}.mr-collect-form-full .mr-collect-notes{grid-column:auto!important}.mr-manage-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-manage-danger{align-items:flex-start;flex-direction:column}.mr-manage-card{padding:15px}}
+
+.mr-manage-payment-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mr-payment-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--mw-line)}
+.mr-payment-edit>label{display:grid;gap:6px;color:var(--mw-muted);font-size:11px;font-weight:650}
+.mr-payment-edit input,.mr-payment-edit select{width:100%;min-height:40px;padding:9px 11px;border:1px solid var(--mw-line);border-radius:9px;background:var(--mw-raised);color:var(--mw-ink)}
+.mr-payment-edit-note{grid-column:1/-1}
+.mr-payment-edit>div{grid-column:1/-1;display:flex;justify-content:flex-end;gap:9px}
+@media(max-width:600px){.mr-manage-payment-top{align-items:flex-start;flex-direction:column}.mr-payment-edit{grid-template-columns:1fr}.mr-payment-edit-note{grid-column:auto}}
