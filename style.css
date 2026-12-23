@@ -1776,3 +1776,34 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 
 .app-shell[class*="erp-theme-"] .erp-theme-menu button{color:var(--theme-color,var(--p-text))!important}
 .app-shell[class*="erp-theme-"] .erp-theme-menu button:first-child{color:#fff!important}
+
+/* Monthly rent toolbar spacing and full-page collection / management workspaces */
+.monthly-rent-page .mr-project-toolbar{display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;padding:12px 18px!important;min-height:66px!important}
+.monthly-rent-page .mr-project-toolbar>select{margin-left:10px!important;flex:0 1 220px!important}
+.monthly-rent-page .mr-project-chips{align-items:center!important;justify-content:center!important}
+.monthly-rent-page .mr-search{margin-right:10px!important;flex:0 1 220px!important}
+.mr-collect-page,.mr-manage-page{min-height:calc(100vh - 112px)!important;width:100%!important}
+.mr-collect-form-full{width:100%!important;max-width:none!important;margin:18px 0!important;padding:clamp(20px,3vw,36px)!important;min-height:calc(100vh - 255px)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.mr-collect-form-full .mr-collect-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
+.mr-collect-form-full .mr-collect-grid>label{font-size:12px!important;gap:9px!important}
+.mr-collect-form-full .mr-collect-grid input,.mr-collect-form-full .mr-collect-grid select,.mr-collect-form-full .mr-collect-grid textarea{min-height:48px!important;padding:12px 14px!important;border-radius:11px!important;font-size:14px!important}
+.mr-collect-form-full .mr-collect-grid textarea{min-height:105px!important;resize:vertical!important}
+.mr-collect-form-full .mr-collect-notes{grid-column:1/-1!important}
+.mr-collect-form-full .mr-collect-actions{margin-top:32px!important}
+.mr-manage-card{width:100%;padding:24px;border:1px solid var(--mw-line);border-radius:16px;background:var(--mw-surface);box-shadow:var(--mw-shadow);display:grid;gap:20px}
+.mr-manage-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mr-manage-summary>div{padding:15px;border:1px solid var(--mw-line);border-radius:11px;background:var(--mw-raised);min-width:0}
+.mr-manage-summary span,.mr-manage-summary b{display:block}
+.mr-manage-summary span{font-size:11px;color:var(--mw-muted);margin-bottom:7px}
+.mr-manage-summary b{font-size:16px;color:var(--mw-ink);overflow-wrap:anywhere}
+.mr-manage-rent-label{display:grid;gap:8px;max-width:420px;font-size:12px;font-weight:650;color:var(--mw-muted)}
+.mr-manage-rent-label input{min-height:44px;padding:10px 12px;border:1px solid var(--mw-line);border-radius:9px;background:var(--mw-raised);color:var(--mw-ink)}
+.mr-manage-payment{padding:13px 15px;border:1px solid var(--mw-line);border-radius:10px;background:var(--mw-raised)}
+.mr-manage-payment b,.mr-manage-payment small{display:block}
+.mr-manage-payment b{font-size:15px;color:var(--mw-ink)}
+.mr-manage-payment small{margin-top:5px;color:var(--mw-muted);font-size:11px}
+.mr-manage-danger{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:12px;padding:18px;border:1px solid #e7b7b7;border-radius:12px;background:color-mix(in srgb,#dc2626 5%,var(--mw-surface))}
+.mr-manage-danger b{color:#b42318;font-size:14px}
+.mr-manage-danger p{max-width:650px;margin:6px 0 0;color:var(--mw-muted);font-size:11px;line-height:1.6}
+.mr-manage-danger .danger-btn{flex-shrink:0}
+@media(max-width:760px){.monthly-rent-page .mr-project-toolbar{justify-content:center!important;gap:9px!important;padding:10px!important}.monthly-rent-page .mr-project-toolbar>select,.monthly-rent-page .mr-search{flex:1 1 100%!important;margin:0!important}.monthly-rent-page .mr-project-chips{order:0;flex-basis:100%;justify-content:flex-start!important}.mr-collect-form-full .mr-collect-grid{grid-template-columns:1fr!important}.mr-collect-form-full .mr-collect-notes{grid-column:auto!important}.mr-manage-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-manage-danger{align-items:flex-start;flex-direction:column}.mr-manage-card{padding:15px}}
