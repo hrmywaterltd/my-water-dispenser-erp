@@ -1892,3 +1892,11 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
  html[data-erp-print-mode="custom"][data-erp-print-signatures="hide"] body .mr-report-sign-footer,html[data-erp-print-mode="custom"][data-erp-print-signatures="hide"] body .employee-id-signatures{display:none!important}
  html[data-erp-print-mode="custom"] body .erp-print-editor-backdrop,html[data-erp-print-mode="custom"] body .erp-print-menu{display:none!important}
 }
+
+@media print{
+ html[data-erp-print-mode="custom"][data-erp-print-header="hide"] body .mr-print-header,
+ html[data-erp-print-mode="custom"][data-erp-print-header="hide"] body .mr-report-print-heading,
+ html[data-erp-print-mode="custom"][data-erp-print-header="hide"] body .employee-id-brand{display:none!important}
+ html[data-erp-print-mode="custom"] body .erp-print-runtime-footer{display:block!important;position:fixed;left:0;right:0;bottom:0;text-align:center;color:var(--erp-print-heading,#17384e)!important;font-size:9px!important;border-top:1px solid var(--erp-print-border,#aebdc7);padding-top:5px}
+}
+.erp-print-runtime-footer{display:none}
