@@ -1841,3 +1841,21 @@ body,body *,.auth-screen,.auth-screen *{font-family:var(--mw-app-font)!important
 .mr-report-table-wrap{width:100%;overflow-x:auto}.mr-report-table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}.mr-report-table th,.mr-report-table td{border:1px solid #d9e2e9;padding:12px 10px;text-align:center;vertical-align:middle}.mr-report-table thead th{background:#edf5fa;color:#23475e;font-size:11px;font-weight:800;white-space:normal}.mr-report-table tbody tr:nth-child(even){background:#f9fbfc}.mr-report-table tbody td:nth-child(2){text-align:left;min-width:150px}.mr-report-table tbody td:nth-child(3){white-space:nowrap}.mr-report-table tfoot th{background:#f0f5f8;color:#193b50;font-weight:800}.mr-owner-sign-line{display:block;width:105px;height:25px;border-bottom:1px solid #657887;margin:0 auto}.mr-report-empty{text-align:center;padding:24px;color:#718392}.mr-report-sign-footer{display:flex;justify-content:space-between;gap:24px;margin:34px 8px 8px;color:#40596a;font-size:12px}
 @media(max-width:700px){.mr-monthly-report-page .mr-report-card{padding:14px;border-radius:15px}.mr-report-toolbar{align-items:flex-start;flex-direction:column}.mr-report-month-switch{width:100%;flex-wrap:wrap}.mr-report-month-switch strong{flex:1}.mr-report-sign-footer{flex-direction:column;gap:28px}}
 @media print{body:has(.mr-monthly-report-page) *{visibility:hidden!important}body:has(.mr-monthly-report-page) .mr-monthly-report-page,body:has(.mr-monthly-report-page) .mr-monthly-report-page *{visibility:visible!important}body:has(.mr-monthly-report-page) .mr-monthly-report-page{position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important}body:has(.mr-monthly-report-page) .mr-heading,body:has(.mr-monthly-report-page) .mr-report-toolbar{display:none!important}body:has(.mr-monthly-report-page) .mr-monthly-report-page .mr-report-card{border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}body:has(.mr-monthly-report-page) .mr-report-print-heading{display:block!important}body:has(.mr-monthly-report-page) .mr-report-table-wrap{overflow:visible!important}body:has(.mr-monthly-report-page) .mr-report-table{min-width:0!important;font-size:10px!important}body:has(.mr-monthly-report-page) .mr-report-table th,body:has(.mr-monthly-report-page) .mr-report-table td{padding:8px 5px!important}body:has(.mr-monthly-report-page) .mr-report-sign-footer{margin-top:48px!important}}
+
+
+/* Global print mode selector: custom preserves each section's designed print layout;
+   standard applies a restrained, printer-friendly document treatment. */
+.erp-print-options{position:relative;display:inline-flex;align-items:center}
+.erp-print-menu{position:absolute;z-index:1000;right:0;top:calc(100% + 7px);min-width:190px;padding:6px;background:var(--surface,#fff);border:1px solid var(--mw-line,#dbe3e8);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);display:grid;gap:4px}
+.erp-print-menu button{width:100%;padding:9px 11px;border:0;border-radius:8px;background:transparent;color:var(--mw-ink,#17384e);text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.erp-print-menu button:hover{background:var(--mw-soft,#edf4f6)}
+@media print{
+ html[data-erp-print-mode="standard"] body,
+ html[data-erp-print-mode="standard"] body *{font-family:Arial,Helvetica,sans-serif!important;color:#111!important;box-shadow:none!important;text-shadow:none!important}
+ html[data-erp-print-mode="standard"] body table{border-collapse:collapse!important;width:100%!important}
+ html[data-erp-print-mode="standard"] body th,
+ html[data-erp-print-mode="standard"] body td{background:#fff!important;color:#111!important;border:1px solid #777!important}
+ html[data-erp-print-mode="standard"] body h1,
+ html[data-erp-print-mode="standard"] body h2,
+ html[data-erp-print-mode="standard"] body h3{color:#111!important}
+}
