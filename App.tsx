@@ -45,9 +45,13 @@ function printWithMode(mode:"custom"|"standard",design:PrintDesign){
  root.dataset.erpPrintSignatures=design.showSignatures?"show":"hide";
  const pageStyle=document.createElement("style");
  pageStyle.id="erp-print-page-style";
- pageStyle.textContent="@page{size:"+design.paper+" "+design.orientation+";margin:"+design.margin+"mm}";
+ const hidden=(design.hiddenColumns||"").split(",").map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0&&x<100);
+ const widths=(design.columnWidths||"").split(",").map(x=>x.trim()).filter(Boolean);
+ const columnCss=hidden.map(n=>"table th:nth-child("+n+"),table td:nth-child("+n+"){display:none!important}").join("");
+ const widthCss=widths.map((w,i)=>"table th:nth-child("+(i+1)+"),table td:nth-child("+(i+1)+"){width:"+w+"!important}").join("");
+ pageStyle.textContent="@page{size:"+design.paper+" "+design.orientation+";margin:"+design.margin+"mm}"+(design.showPageNumbers?"@page{@bottom-right{content:'Page ' counter(page);font-size:8pt}}":"")+"@media print{body{font-family:"+design.fontFamily+"!important;font-size:"+design.fontSize+"px!important}table th,table td{min-height:"+design.rowHeight+"px!important;padding:"+design.cellPadding+"px!important;border-width:"+design.borderWidth+"px!important;font-size:"+design.tableFontSize+"px!important}table th{background:"+design.tableHeader+"!important;color:"+design.headingColor+"!important}table td,table th{border-color:"+design.borderColor+"!important}"+(design.showAlternateRows?"table tbody tr:nth-child(even){background:"+design.accentColor+"!important}":"")+columnCss+widthCss+"}";
  document.head.appendChild(pageStyle);
- const cleanup=()=>{delete root.dataset.erpPrintMode;delete root.dataset.erpPrintLogo;delete root.dataset.erpPrintHeader;delete root.dataset.erpPrintSignatures;["--erp-print-font","--erp-print-font-size","--erp-print-heading","--erp-print-accent","--erp-print-table-head","--erp-print-border"].forEach(k=>root.style.removeProperty(k));pageStyle.remove();footer.remove();window.removeEventListener("afterprint",cleanup)};
+ const cleanup=()=>{delete root.dataset.erpPrintMode;delete root.dataset.erpPrintLogo;delete root.dataset.erpPrintHeader;delete root.dataset.erpPrintSignatures;["--erp-print-font","--erp-print-font-size","--erp-print-heading","--erp-print-accent","--erp-print-table-head","--erp-print-border"].forEach(k=>root.style.removeProperty(k));pageStyle.remove();window.removeEventListener("afterprint",cleanup)};
  window.addEventListener("afterprint",cleanup);
  window.print();
 }
